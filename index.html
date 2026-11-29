@@ -229,6 +229,7 @@ details:hover{border-color:color-mix(in srgb,var(--accent) 30%,var(--rule))}
     <li><a href="#rec">Recitations</a></li>
     <li><a href="#ps">Problem set guide</a></li>
     <li><a href="#ps3">Problem Set 3</a></li>
+    <li><a href="#ps4">Problem Set 4</a></li>
   </ul>
   <h4>Practice</h4>
   <ul>
@@ -2511,7 +2512,7 @@ wald(tw, "year")</code></pre>
 </section>
 
 <section class="block" id="ps3">
-  <p class="eyebrow">Problem Set 3 · due Mon Nov 16 <span class="pill">New</span></p>
+  <p class="eyebrow">Problem Set 3 · due Mon Nov 16</p>
   <h2>Problem Set 3: multiple regression, binary outcomes, instruments</h2>
   <p class="lede">Each problem starts with a concept check (what's being tested, which lecture taught it, the formula you need). Answers sit behind the dropdowns, built from the lecture notes on this page. Try each part before you open the answer. All numbers use robust SEs (Stata <code>, robust</code> / R HC1).</p>
   <div class="callout"><p><b>Before you submit.</b> The PS wants the command and output pasted under each answer, plus the full do-file, so run everything yourself. Your numbers should match these to the digits shown (Problem 3 is a simulation, so yours will differ slightly in the 2nd–3rd decimal). The PS also asks you to <b>state if you used AI and what for</b>.</p></div>
@@ -2767,6 +2768,187 @@ ivregress 2sls lwage (educ = brthord), robust</code></pre>
   <div class="tip"><p>The IV questions on the final follow Problem 5's pattern: name Z, X, Y; state relevance (point to the first stage) and exogeneity (as good as random <i>and</i> exclusion, both argued); compute reduced form ÷ first stage; then say how exclusion could fail.</p></div>
 </section>
 
+<section class="block" id="ps4">
+  <p class="eyebrow">Problem Set 4 · 2SLS and panel data <span class="pill">New</span></p>
+  <h2>Problem Set 4: two-stage least squares, weak instruments, fixed effects</h2>
+  <p class="lede">Same layout as Problem Set 3: each problem starts with a concept check (what's being tested, which lecture taught it, the formula you need), then the code, then answers in the dropdowns. Write your own answer in the .Rmd first, then open the dropdown to check it. Robust SEs everywhere (R <code>vcovHC(type = "HC1")</code> = Stata <code>, robust</code>); Problem 3 is clustered by firm.</p>
+  <div class="callout"><p><b>Before you submit.</b> Paste each command and the output you used under the answer, and attach the full script. The numbers here come from R. Problem 2 is a simulation, so your numbers will differ a little with a different seed. In Problem 3, Stata's <code>xtreg, fe vce(cluster cusip)</code> makes a slightly different small-sample adjustment from R's <code>vcovCL</code>, so clustered SEs and F-statistics can differ in the 2nd digit. The PS also asks you to <b>state if you used AI and what for</b>.</p></div>
+
+  <h3>Problem 1 · Birth order, siblings and the return to schooling (with a control)</h3>
+  <div class="tw"><table>
+  <tr><th>Part</th><th>Concept being tested</th><th>Where taught</th><th>Formulas / tools</th></tr>
+  <tr><td>1</td><td>Relevance <i>holding the control fixed</i>; weak instruments</td><td><a href="#l15">L15</a> Stops 6, 8</td><td>One instrument: F = t² on brthord in the first stage that includes sibs; worry if F &lt; 10</td></tr>
+  <tr><td>2</td><td>2SLS by hand: the control goes in <b>both</b> stages</td><td><a href="#l15">L15</a> Stops 5–6</td><td>Stage 1: educ on brthord + sibs → \(\widehat{educ}\). Stage 2: lwage on \(\widehat{educ}\) + sibs</td></tr>
+  <tr><td>3</td><td>Why the by-hand SE is wrong; the precision of 2SLS</td><td><a href="#l15">L15</a> Stop 7</td><td><code>ivreg(lwage ~ educ + sibs | brthord + sibs)</code></td></tr>
+  <tr><td>4</td><td>Imperfect multicollinearity in the second stage</td><td><a href="#l11">L11</a></td><td>High corr(\(\widehat{educ}\), sibs) → little independent variation → large SEs</td></tr>
+  <tr><td>5</td><td>CI and tests for an IV coefficient; the bias–precision trade-off of a control</td><td><a href="#l9">L9</a>, <a href="#l15">L15</a></td><td>\(\hat\beta_1\pm1.96\,SE\); \(t=(\hat\beta_1-\beta_{1,0})/SE\)</td></tr>
+  </table></div>
+<pre><code>d &lt;- read.csv("wage2.csv")
+d &lt;- d[!is.na(d$brthord), ]                     # n = 852
+fs0 &lt;- lm(educ ~ brthord, data = d)             # first stage without sibs
+fs  &lt;- lm(educ ~ brthord + sibs, data = d)      # first stage (3)
+coeftest(fs, vcov = vcovHC(fs, type = "HC1"))   # F = t^2 on brthord
+d$educ_hat &lt;- fitted(fs)
+s2 &lt;- lm(lwage ~ educ_hat + sibs, data = d)     # stage 2 by hand (wrong SE)
+iv &lt;- ivreg(lwage ~ educ + sibs | brthord + sibs, data = d)
+coeftest(iv, vcov = vcovHC(iv, type = "HC1"))
+cor(d$educ_hat, d$sibs)
+# Stata: regress educ brthord sibs, robust / test brthord
+#        ivregress 2sls lwage sibs (educ = brthord), robust</code></pre>
+
+  <details><summary>1. Relevance condition and the first-stage F. Is brthord strong once sibs is held fixed?</summary><div class="body"><div class="ans">
+    <p><b>Relevance:</b> π₁ ≠ 0 in equation (3). Among men with the <b>same number of siblings</b>, birth order still moves education.</p>
+    <div class="tw"><table><tr><th>First stage</th><th>Coef. on brthord (robust SE)</th><th>t</th><th>F = t²</th></tr>
+    <tr><td>educ on brthord</td><td>−0.283 (0.042)</td><td>−6.66</td><td><b>44.4</b></td></tr>
+    <tr><td>educ on brthord + sibs</td><td>−0.153 (0.055)</td><td>−2.75</td><td><b>7.6</b></td></tr></table></div>
+    <p>π₁ is still significantly different from 0 (t = −2.75), so the instrument passes a 5% test. But <b>F = 7.6 &lt; 10: brthord is a weak instrument once sibs is held fixed</b>. Most of what birth order "knew" about education was family size: corr(brthord, sibs) = 0.59, since a 4th-born has at least 3 siblings. Holding sibs fixed removes that shared part, and what's left is the pure birth-order variation, which is much smaller.</p></div></div></details>
+  <details><summary>2. 2SLS by hand: coefficient on the fitted values and its SE.</summary><div class="body"><div class="ans">
+    <p>Stage 1: \(\widehat{educ}=14.30-0.153\,brthord-0.153\,sibs\). Stage 2: \(\widehat{lwage}=4.94+\mathbf{0.137}\,\widehat{educ}+0.002\,sibs\). Coefficient <b>0.137</b>, robust SE <b>0.068</b> (this SE is wrong, see part 3).</p></div></div></details>
+  <details><summary>3. One command: compare with part 2. Which SE to report? Comment on SE(β̂₁) and SE(β̂₂).</summary><div class="body"><div class="ans">
+    <p><code>ivreg</code>: educ <b>0.137</b> (robust SE <b>0.077</b>), sibs 0.002 (SE 0.018). Same coefficient as by hand, <b>different SE</b>.</p>
+    <p><b>Report 0.077.</b> By hand, stage 2 builds residuals from \(\widehat{educ}\); the true error uses the actual educ: \(\hat u_i=lwage_i-\hat\beta_0-\hat\beta_1educ_i-\hat\beta_2sibs_i\). <code>ivreg</code>/<code>ivregress</code> uses the right residuals (<a href="#l15">L15</a> Stop 7, the cigarettes 0.334 vs 0.319 case).</p>
+    <p><b>Both SEs are large.</b> SE(β̂₁) is 0.077, two and a half times the 0.031 from PS3 without sibs. SE(β̂₂) = 0.018 is three times the OLS SE on sibs (0.0058). Neither coefficient is significant at 5%. (Part 4 explains why.)</p></div></div></details>
+  <details><summary>4. corr(fitted values, sibs). Use it to explain part 3.</summary><div class="body"><div class="ans">
+    <p>corr(\(\widehat{educ}\), sibs) = <b>−0.93</b>. Stage 2 regresses lwage on two regressors that move almost one-for-one: regressing \(\widehat{educ}\) on sibs gives R² = 0.86, so only about 14% of the variation in \(\widehat{educ}\) is independent of sibs.</p>
+    <p>This is <b>imperfect multicollinearity</b> (<a href="#l11">L11</a>): β₁ is identified only from the part of \(\widehat{educ}\) that is not sibs, i.e. the pure birth-order variation. With so little of it, the regression can barely separate "more predicted education" from "fewer siblings", so the SEs of <b>both</b> β̂₁ and β̂₂ blow up. It's the stage-2 version of the weak first stage in part 1: the same fact, seen from the other side.</p></div></div></details>
+  <details><summary>5. 95% CI. Reject β₁ = 0? Reject β₁ = 0.060? What did sibs buy and cost?</summary><div class="body"><div class="ans">
+    <p>CI: 0.137 ± 1.96 × 0.077 = <b>[−0.013, 0.287]</b>.</p>
+    <ul>
+      <li>H₀: β₁ = 0: t = 1.78 (p = 0.075). 0 is inside the CI: <b>can't reject</b> at 5% (would at 10%).</li>
+      <li>H₀: β₁ = 0.060: t = (0.137 − 0.060)/0.077 = 1.00. 0.060 is inside the CI: <b>can't reject</b>. The data can't tell IV from OLS.</li>
+    </ul>
+    <p><b>Bought:</b> a more credible exclusion restriction. Family size (less money and time per child) was a likely path from brthord to wages that skips education (<a href="#ps3">PS3</a> 7b). Now men are compared at the same family size. The point estimate barely moved (0.131 → 0.137), which is mildly reassuring.</p>
+    <p><b>Cost:</b> precision and strength. The first-stage F fell from 44 to 7.6 (weak), the SE rose from 0.031 to 0.077, and with a weak instrument the usual CI isn't even reliable (Problem 2). A more believable estimate that tells us very little.</p></div></div></details>
+
+  <h3>Problem 2 · A weak instrument in a world you build</h3>
+  <div class="tw"><table>
+  <tr><th>Part</th><th>Concept being tested</th><th>Where taught</th><th>Formulas / tools</th></tr>
+  <tr><td>1</td><td>OLS bias from endogeneity; 2SLS with a strong instrument</td><td><a href="#l14">L14</a>, <a href="#l15">L15</a> Stop 8</td><td>F on Z in <code>lm(X ~ Z)</code></td></tr>
+  <tr><td>2</td><td>Probability limit of OLS from the model</td><td><a href="#l10">L10</a>, <a href="#l9">L9</a></td><td>\(\hat\beta_1^{OLS}\xrightarrow{p}\beta_1+\frac{\mathrm{cov}(X,u)}{\mathrm{var}(X)}\); var of a sum of independent terms adds</td></tr>
+  <tr><td>3–4</td><td>Sampling distribution of 2SLS: strong vs. weak; bias toward OLS; dividing by a noisy π̂₁</td><td><a href="#l15">L15</a> Stop 8</td><td>\(\hat\beta_1=\hat\gamma_1/\hat\pi_1=s_{ZY}/s_{ZX}\)</td></tr>
+  <tr><td>5</td><td>What drives instrument strength: F grows with n; OLS bias doesn't shrink</td><td><a href="#l15">L15</a>, <a href="#ps3">PS3</a> P3 (OVB isn't small-sample)</td><td>F ≈ n π₁² var(Z) / var(v)</td></tr>
+  </table></div>
+<pre><code>sim &lt;- function(pi1, n, reps = 1000) {
+  out &lt;- matrix(NA, reps, 3, dimnames = list(NULL, c("ols", "tsls", "F")))
+  for (r in 1:reps) {
+    Z &lt;- rnorm(n); u &lt;- rnorm(n)
+    X &lt;- pi1*Z + 0.8*u + 0.6*rnorm(n);  Y &lt;- X + u
+    out[r, ] &lt;- c(coef(lm(Y ~ X))[2], cov(Z, Y)/cov(Z, X),
+                  summary(lm(X ~ Z))$fstatistic[1])
+  }
+  as.data.frame(out)
+}
+set.seed(1234)
+strong &lt;- sim(0.5, 200); weak &lt;- sim(0.1, 200); weak_big &lt;- sim(0.1, 5000)
+quantile(weak$tsls, c(0.05, 0.5, 0.95)); mean(weak$ols); median(weak$F)</code></pre>
+
+  <details><summary>1. One sample (π₁ = 0.5): OLS, first-stage F, 2SLS. Which is closer to 1?</summary><div class="body"><div class="ans">
+    <p>Seed 1234, n = 200: OLS = <b>1.65</b> (SE 0.045). First stage π̂₁ = 0.55, F = <b>57.5</b> (strong). 2SLS = <b>1.19</b> (SE 0.13).</p>
+    <p><b>2SLS is closer</b> to the true β₁ = 1. OLS is far off and very precise: a tight estimate of the wrong number. 2SLS is less precise (SE three times larger) but centered on the truth; 1.19 is about 1.5 SEs from 1, which is ordinary sampling noise.</p></div></div></details>
+  <details><summary>2. cov(X, u), var(X) and what OLS converges to.</summary><div class="body"><div class="ans">
+    <p>Z, u, e independent with variance 1:</p>
+    \[\mathrm{cov}(X,u)=\mathrm{cov}(0.5Z+0.8u+0.6e,\,u)=0.8\,\mathrm{var}(u)=\mathbf{0.8}\]
+    \[\mathrm{var}(X)=0.5^2+0.8^2+0.6^2=0.25+0.64+0.36=\mathbf{1.25}\]
+    \[\hat\beta_1^{OLS}\xrightarrow{p}1+\frac{0.8}{1.25}=\mathbf{1.64}\]
+    <p>Matches part 1 (1.65). The bias is upward because u raises both X (+0.8) and Y (+1). With π₁ = 0.1: var(X) = 0.01 + 1 = 1.01, so OLS → 1 + 0.8/1.01 = <b>1.79</b>. A weaker Z means less "clean" variation in X, so the bias is <i>worse</i>.</p></div></div></details>
+  <details><summary>3. The 1,000-sample table.</summary><div class="body"><div class="ans">
+    <div class="tw"><table><tr><th>π₁ (n)</th><th>Median F</th><th>2SLS p5</th><th>2SLS median</th><th>2SLS p95</th><th>Mean OLS</th></tr>
+    <tr><td>0.5 (200)</td><td>48.6</td><td>0.71</td><td>1.00</td><td>1.19</td><td>1.64</td></tr>
+    <tr><td>0.1 (200)</td><td>1.8</td><td>−2.12</td><td>1.10</td><td>4.12</td><td>1.79</td></tr></table></div>
+    <p class="small">R, seed 1234. Theory: the first-stage F is about 1 + nπ₁²/var(v), with var(v) = 0.64 + 0.36 = 1. That gives about 51 (strong) and 3 (weak); F is skewed, so the medians sit a little lower. These match the L15 Stop 8 slide (F ≈ 50 vs. F ≈ 2).</p></div></div></details>
+  <details><summary>4(a). Centered on the truth in both cases? Which way does the weak case lean?</summary><div class="body"><div class="ans">
+    <p><b>Strong:</b> yes, the median is 1.00. <b>Weak:</b> no. The median is 1.10, pulled <b>toward the OLS value (1.79)</b>. Z is valid in both worlds; validity guarantees the right answer only when π̂₁ is estimated precisely. With F ≈ 2, 2SLS inherits part of OLS's bias (<a href="#l15">L15</a> Stop 8). (The mean of the weak 2SLS estimates isn't a useful summary: dividing by π̂₁ near 0 produces huge outliers.)</p></div></div></details>
+  <details><summary>4(b). Width of the 5th–95th range; share negative or above 3.</summary><div class="body"><div class="ans">
+    <p><b>Strong:</b> 1.19 − 0.71 = <b>0.49</b>. <b>Weak:</b> 4.12 − (−2.12) = <b>6.23</b>, about 13 times wider.</p>
+    <p>Weak samples with an estimate <b>below 0: 15.1%</b>; <b>above 3: 7.0%</b>; either: <b>22.1%</b>. More than one sample in five gives a wrong sign or an effect three times too big. In the strong case it's 0%.</p></div></div></details>
+  <details><summary>4(c). Explain with β̂₁ = γ̂₁ / π̂₁.</summary><div class="body"><div class="ans">
+    <p>The denominator π̂₁ is a noisy estimate with SE ≈ 1/√200 ≈ 0.07 in both worlds.</p>
+    <ul>
+      <li><b>Strong (π₁ = 0.5):</b> the noise is small relative to 0.5. π̂₁ stays in about [0.38, 0.62], never near 0, so the ratio is stable.</li>
+      <li><b>Weak (π₁ = 0.1):</b> the noise is as large as the signal. π̂₁ ranges over about [−0.02, 0.21], so it's often tiny or the wrong sign. Dividing by a number near 0 blows the ratio up, and a negative π̂₁ flips its sign. That makes the tails.</li>
+      <li><b>Lean toward OLS:</b> π̂₁ − π₁ is the sample covariance of Z with the first-stage error, which contains 0.8u. In samples where Z happens to line up with u, both γ̂₁ and π̂₁ pick up u. When the true π₁ is tiny, that chance correlation is a big share of π̂₁, so the ratio looks like cov(u, Y)/cov(u, X), the OLS bias direction.</li>
+    </ul></div></div></details>
+  <details><summary>5. Weak instrument with n = 5,000: is the classmate right?</summary><div class="body"><div class="ans">
+    <div class="tw"><table><tr><th>Case</th><th>Median F</th><th>2SLS p5</th><th>median</th><th>p95</th><th>Mean OLS</th></tr>
+    <tr><td>π₁ = 0.5, n = 200</td><td>48.6</td><td>0.71</td><td>1.00</td><td>1.19</td><td>1.64</td></tr>
+    <tr><td>π₁ = 0.1, n = 5,000</td><td>49.7</td><td>0.70</td><td>1.00</td><td>1.19</td><td>1.79</td></tr></table></div>
+    <p>Median F is now <b>≈ 50</b>, and the 2SLS distribution is <b>essentially identical</b> to the strong case at n = 200. That's not a coincidence: what matters is nπ₁², and 5,000 × 0.01 = 200 × 0.25 = 50.</p>
+    <p>The <b>OLS mean doesn't move (1.79)</b>: OLS bias is an inconsistency, so more data only make OLS a more precise estimate of the wrong number (<a href="#ps3">PS3</a> P3).</p>
+    <p><b>The classmate is right in this world, with caveats.</b> Weakness is a finite-sample problem: F grows with n, so enough data fixes it. Here that took 25 times the data. In real data you usually can't get 25× the observations, and more data never fixes an <b>invalid</b> instrument (exclusion failure is like OVB: it doesn't shrink with n).</p></div></div></details>
+
+  <h3>Problem 3 · Investment and Tobin's Q (panel data)</h3>
+  <div class="tw"><table>
+  <tr><th>Part</th><th>Concept being tested</th><th>Where taught</th><th>Formulas / tools</th></tr>
+  <tr><td>1</td><td>Interpreting a pooled slope; two kinds of omitted variables in a panel</td><td><a href="#l16">L16</a> Stops 1–2, <a href="#l10">L10</a></td><td>Entity-level (fixed over time) vs. time-level (common to all firms)</td></tr>
+  <tr><td>2</td><td>Within (demeaned) estimator = firm-dummy regression; reading the change as OVB</td><td><a href="#l16">L16</a> Stops 4–5</td><td>\(Y_{it}-\bar Y_i=\beta_1(X_{it}-\bar X_i)+(u_{it}-\bar u_i)\)</td></tr>
+  <tr><td>3</td><td>Serial correlation; clustered SEs</td><td><a href="#l16">L16</a> Stop 7</td><td><code>vcovCL(fit, cluster = ~cusip)</code>; independent units = 188 firms, not 2,068 rows</td></tr>
+  <tr><td>4–6</td><td>Time fixed effects; joint F-test of year dummies; reading them against history</td><td><a href="#l16">L16</a> Stop 6, <a href="#l12">L12</a> F-test</td><td>H₀: λ₁₉₇₆ = ⋯ = λ₁₉₈₅ = 0, q = 10</td></tr>
+  <tr><td>7</td><td>What two-way FE can't fix; time-invariant regressors are absorbed</td><td><a href="#l16">L16</a> common mistakes, <a href="#l11">L11</a> perfect multicollinearity</td><td>manuf is constant within each firm ⇒ collinear with the firm dummies</td></tr>
+  </table></div>
+<pre><code>p &lt;- read.csv("tobinq.csv")                          # 188 firms x 11 years = 2,068
+m1 &lt;- lm(ikb ~ qb, data = p)                         # pooled
+p$ikb_d &lt;- p$ikb - ave(p$ikb, p$cusip)
+p$qb_d  &lt;- p$qb  - ave(p$qb,  p$cusip)
+dm &lt;- lm(ikb_d ~ qb_d, data = p)                     # within (demeaned)
+fe &lt;- lm(ikb ~ qb + factor(cusip), data = p)         # firm dummies
+sqrt(diag(vcovHC(fe, type = "HC1")))["qb"]           # robust
+sqrt(diag(vcovCL(fe, cluster = ~cusip, type = "HC1")))["qb"]   # clustered
+aggregate(ikb ~ year, data = p, FUN = mean)
+tw &lt;- lm(ikb ~ qb + factor(cusip) + factor(year), data = p)
+V  &lt;- vcovCL(tw, cluster = ~cusip, type = "HC1")
+linearHypothesis(tw, paste0("factor(year)", 1976:1985, " = 0"), vcov. = V, test = "F")
+p$manuf &lt;- as.numeric(p$isic &gt;= 2000 &amp; p$isic &lt;= 3999)
+coef(lm(ikb ~ qb + factor(cusip) + factor(year) + manuf, data = p))["manuf"]   # NA
+# Stata: xtset cusip year / xtreg ikb qb, fe vce(cluster cusip)
+#        xtreg ikb qb i.year, fe vce(cluster cusip) / testparm i.year</code></pre>
+
+  <details><summary>1. Naïve regression: sign, size, causal? Omitted factors of each kind.</summary><div class="body"><div class="ans">
+    <p>\(\widehat{ikb}=0.109+\mathbf{0.0158}\,qb\) (robust SE 0.0014, t = 11.6, R² = 0.087).</p>
+    <p><b>Sign:</b> positive, as Q theory predicts: when the market values a firm's capital above its replacement cost (higher Q), investing is worth it. <b>Size:</b> one more unit of Q goes with an investment-to-capital ratio 0.016 higher. With the mean ikb at 0.113, that's about 14% of the average rate. A one-SD move in Q (1.53) goes with +0.024.</p>
+    <p><b>Not causal.</b> Q is a market valuation, and anything that raises both valuation and investment is in u.</p>
+    <ul>
+      <li><b>Vary across firms, not over time:</b> industry and technology (how capital-intensive the business is), management quality, accounting conventions for book value, market power, firm age or size class.</li>
+      <li><b>Vary over time, not across firms:</b> interest rates and monetary policy, the business cycle, oil shocks, tax changes to investment (e.g. the 1981 accelerated depreciation rules), inflation (which distorts book values), stock-market mood.</li>
+    </ul></div></div></details>
+  <details><summary>2. Demeaned vs. firm fixed effects. What happened to the qb coefficient, and what does it say about the omitted factors?</summary><div class="body"><div class="ans">
+    <p>Both give <b>0.0202</b> exactly: demeaned slope = firm-dummy slope (<a href="#l16">L16</a> Stop 5). Subtracting each firm's mean removes α<sub>i</sub>, just like giving each firm its own intercept.</p>
+    <p>The coefficient <b>rises</b>, from 0.0158 to 0.0202. So the pooled regression was biased <b>downward</b> by time-invariant firm traits: the omitted firm characteristics move Q and investment in <b>opposite directions</b>. For example, firms with valuable intangible assets (brands, R&amp;D) have a high Q because their book capital understates their value, but they invest little in physical capital. Within a firm, comparing its high-Q years with its low-Q years, the link is stronger. (Unlike beer taxes in L16, here the sign doesn't flip; it gets bigger.)</p>
+    <p class="small">The SE printed by the demeaned regression (0.0023) is slightly too small: it doesn't count the 188 firm means as estimated parameters. The dummy version handles the degrees of freedom correctly (0.0024).</p></div></div></details>
+  <details><summary>3. Robust vs. clustered SE. Which is larger, and why is clustered right?</summary><div class="body"><div class="ans">
+    <div class="tw"><table><tr><th>Firm FE, coef. on qb = 0.0202</th><th>SE</th><th>t</th></tr>
+    <tr><td>Robust (2,068 independent obs.)</td><td>0.0024</td><td>8.3</td></tr>
+    <tr><td>Clustered by firm</td><td><b>0.0035</b> (Stata xtreg: 0.0034)</td><td>5.7</td></tr></table></div>
+    <p>The <b>clustered SE is about 45% larger</b>. A firm's errors are correlated across years (serial correlation): whatever unobserved shock makes a firm over-invest relative to its Q one year tends to persist the next year. Eleven years of one firm are closer to one draw seen eleven times than eleven independent draws. Robust SEs pretend there are 2,068 independent pieces of information. Clustering treats the <b>188 firms</b> as the independent units and allows any correlation within a firm (<a href="#l16">L16</a> Stop 7). The coefficient is still clearly significant.</p></div></div></details>
+  <details><summary>4. Average ikb by year: does investment vary a lot over time?</summary><div class="body"><div class="ans">
+    <div class="tw"><table><tr><th>Year</th><td>1975</td><td>1976</td><td>1977</td><td>1978</td><td>1979</td><td>1980</td><td>1981</td><td>1982</td><td>1983</td><td>1984</td><td>1985</td></tr>
+    <tr><th>Mean ikb</th><td>0.091</td><td>0.110</td><td>0.128</td><td>0.134</td><td><b>0.153</b></td><td>0.126</td><td>0.123</td><td><b>0.075</b></td><td>0.086</td><td>0.115</td><td>0.104</td></tr></table></div>
+    <p><b>Yes.</b> The average rate doubles from the 1982 low to the 1979 peak (0.075 vs. 0.153). That swing is large next to the qb effect, so shocks common to all firms each year are a serious candidate for omitted variables. The plot rises from 1975 to 1979, falls through 1982 and recovers in 1983–84.</p></div></div></details>
+  <details><summary>5(a)–(b). Add year fixed effects: qb coefficient and the year-effect plot.</summary><div class="body"><div class="ans">
+    <p><b>(a)</b> qb = <b>0.0195</b> (clustered SE 0.0033), barely changed from 0.0202. The national investment cycle isn't strongly correlated with the <i>within-firm</i> movements in Q, so the time effects cause little OVB in the slope (same as the beer-tax columns 2 vs. 4 in L16).</p>
+    <p><b>(b)</b> Year effects relative to 1975 (clustered SEs):</p>
+    <div class="tw"><table><tr><th>Year</th><td>1976</td><td>1977</td><td>1978</td><td>1979</td><td>1980</td><td>1981</td><td>1982</td><td>1983</td><td>1984</td><td>1985</td></tr>
+    <tr><th>λ̂</th><td>0.015</td><td>0.030</td><td>0.044</td><td><b>0.065</b></td><td>0.037</td><td>0.032</td><td><b>−0.011</b></td><td>−0.003</td><td>0.022</td><td>0.013</td></tr>
+    <tr><th>SE</th><td>0.007</td><td>0.007</td><td>0.009</td><td>0.009</td><td>0.008</td><td>0.007</td><td>0.008</td><td>0.009</td><td>0.009</td><td>0.010</td></tr></table></div>
+    <p>Each λ̂ reads: "in year t, every firm's investment rate was λ̂ higher than in 1975, holding its Q and its firm effect fixed." The plot has the same shape as part 4: a hump peaking in 1979, a trough in 1982.</p></div></div></details>
+  <details><summary>5(c). Test that all year effects are zero.</summary><div class="body"><div class="ans">
+    <p><b>H₀:</b> λ₁₉₇₆ = λ₁₉₇₇ = ⋯ = λ₁₉₈₅ = 0 (no year effects). <b>H₁:</b> at least one ≠ 0. <b>q = 10</b> restrictions (11 years, 1975 is the base).</p>
+    <p>Clustered F = <b>13.3</b> in R (Stata <code>testparm i.year</code> after xtreg: ≈ 14.6, F(10, 187)), p ≈ 0. Far above the 5% critical value (≈ 1.9): <b>reject</b>. The year effects belong in the regression.</p></div></div></details>
+  <details><summary>6. Are the time effects consistent with US economic history?</summary><div class="body"><div class="ans">
+    <ul>
+      <li><b>1975:</b> the trough of the 1973–75 recession (oil shock): the low base year.</li>
+      <li><b>1976–79:</b> recovery and expansion, investment rising every year to the 1979 peak.</li>
+      <li><b>1980–82:</b> the Volcker disinflation. The Fed pushed interest rates to record highs (prime rate near 20%), with recessions in 1980 and 1981–82, the deepest since the 1930s. Investment falls to its lowest point in <b>1982</b>.</li>
+      <li><b>1983–84:</b> strong recovery (rates falling, plus the 1981 tax law's accelerated depreciation), investment back up by 1984.</li>
+    </ul>
+    <p><b>Yes, consistent.</b> The year effects pick up exactly the economy-wide shocks (interest rates, the business cycle, tax policy) that hit all firms at once.</p></div></div></details>
+  <details><summary>7(a). An omitted variable that firm and year FE still don't control for.</summary><div class="body"><div class="ans"><p>Anything that varies <b>within a firm over time, differently across firms</b>. The classic one is <b>cash flow</b>: a firm with a good year has more internal funds (and borrowing-constrained firms invest more when they have cash) and a higher market value, so it raises both Q and investment. Others: a new CEO, a firm-specific demand shock or a new product, a merger, or an industry-specific shock like the oil price for energy firms. FE remove only α<sub>i</sub> (fixed per firm) and λ<sub>t</sub> (common per year), not u<sub>it</sub>.</p></div></div></details>
+  <details><summary>7(b). Add manuf. What does the software report, and why?</summary><div class="body"><div class="ans">
+    <p>88% of observations are manufacturing. R reports <b><code>NA</code></b> for manuf; Stata drops it ("<i>omitted because of collinearity</i>"). There's no estimate.</p>
+    <p><b>Why:</b> isic never changes within a firm (0 of 188 firms switch industry), so manuf is constant over time for each firm. It's an exact combination of the firm dummies (the sum of the dummies for the manufacturing firms): <b>perfect multicollinearity</b> (<a href="#l11">L11</a>). Its effect is absorbed into α<sub>i</sub>. Fixed effects can't estimate the effect of any time-invariant variable, the same reason a state FE regression can't give the effect of latitude (<a href="#l16">L16</a> concept checks). That's why the PS says put manuf <b>last</b>: R drops the last collinear regressor, so you see the NA on manuf rather than on a firm dummy.</p></div></div></details>
+
+  <div class="tip"><p>PS4 patterns for the final. <b>IV with a control:</b> the control goes in both stages; check relevance with F <i>holding the control fixed</i>; report the one-command SE. <b>Weak instruments:</b> F &lt; 10 ⇒ wide, non-normal estimates that lean toward OLS; strength depends on nπ₁², not validity. <b>Panel:</b> pooled → firm FE (what moved tells you about time-invariant OVB) → add year FE → joint F on the year dummies → cluster by entity → time-invariant regressors are absorbed.</p></div>
+</section>
+
 <section class="block" id="review">
   <p class="eyebrow">Practice · in-class review, Mon Oct 26</p>
   <h2>Midterm review session: worked answers</h2>
@@ -3000,8 +3182,8 @@ Linear regression                       Number of obs =    420
 <section class="block quizbox" id="quiz">
   <p class="eyebrow">Practice</p>
   <h2>T/F quiz: every lecture, small details</h2>
-  <p class="lede">80 statements. Click True, False or Uncertain, then read why. Before you click, say the one-line reason out loud; on the exam the reason is what earns the points.</p>
-  <div class="qz-bar"><div class="qz-f"><button type="button" class="on" data-f="all">All</button><button type="button" data-f="L1">L1</button><button type="button" data-f="L2">L2</button><button type="button" data-f="L3">L3</button><button type="button" data-f="L4">L4</button><button type="button" data-f="L5">L5</button><button type="button" data-f="L6">L6</button><button type="button" data-f="L7">L7</button><button type="button" data-f="L8">L8</button><button type="button" data-f="L9">L9</button><button type="button" data-f="L10">L10</button><button type="button" data-f="L11">L11</button><button type="button" data-f="L12">L12</button><button type="button" data-f="L13">L13</button></div><div class="qz-sc">Score: <b class="qz-score">0 / 0</b> <button type="button" class="qz-reset">Reset</button></div></div>
+  <p class="lede">94 statements (the PS4 filter has 14 from Problem Set 4). Click True, False or Uncertain, then read why. Before you click, say the one-line reason out loud; on the exam the reason is what earns the points.</p>
+  <div class="qz-bar"><div class="qz-f"><button type="button" class="on" data-f="all">All</button><button type="button" data-f="L1">L1</button><button type="button" data-f="L2">L2</button><button type="button" data-f="L3">L3</button><button type="button" data-f="L4">L4</button><button type="button" data-f="L5">L5</button><button type="button" data-f="L6">L6</button><button type="button" data-f="L7">L7</button><button type="button" data-f="L8">L8</button><button type="button" data-f="L9">L9</button><button type="button" data-f="L10">L10</button><button type="button" data-f="L11">L11</button><button type="button" data-f="L12">L12</button><button type="button" data-f="L13">L13</button><button type="button" data-f="PS4">PS4</button></div><div class="qz-sc">Score: <b class="qz-score">0 / 0</b> <button type="button" class="qz-reset">Reset</button></div></div>
   <div class="qz" data-l="L1" data-a="F"><p class="qz-s"><span class="qz-n">L1 · 1</span> The Mozart study (36 college students, one spatial task, effect gone within 15 minutes) supports giving classical-music CDs to the parents of newborns.</p><div class="qz-b"><button type="button" data-v="T">True</button><button type="button" data-v="F">False</button><button type="button" data-v="U">Uncertain</button></div><div class="qz-x" hidden><p><b class="qz-v"></b> Answer: False. External validity fails three ways: different population (newborns vs. college students), different outcome (general intelligence vs. one spatial task), different horizon (lasting vs. 15 minutes).</p></div></div>
   <div class="qz" data-l="L1" data-a="F"><p class="qz-s"><span class="qz-n">L1 · 2</span> Internal validity asks whether a study&#x27;s results carry over to other people, places or times.</p><div class="qz-b"><button type="button" data-v="T">True</button><button type="button" data-v="F">False</button><button type="button" data-v="U">Uncertain</button></div><div class="qz-x" hidden><p><b class="qz-v"></b> Answer: False. That&#x27;s external validity. Internal validity asks whether the estimate is the causal effect for the people actually studied.</p></div></div>
   <div class="qz" data-l="L2" data-a="F"><p class="qz-s"><span class="qz-n">L2 · 3</span> If X and Y are independent, var(X − Y) = var(X) − var(Y).</p><div class="qz-b"><button type="button" data-v="T">True</button><button type="button" data-v="F">False</button><button type="button" data-v="U">Uncertain</button></div><div class="qz-x" hidden><p><b class="qz-v"></b> Answer: False. Variances add even for a difference: var(X − Y) = var(X) + (−1)²var(Y) = var(X) + var(Y).</p></div></div>
@@ -3082,6 +3264,20 @@ Linear regression                       Number of obs =    420
   <div class="qz" data-l="L13" data-a="T"><p class="qz-s"><span class="qz-n">L13 · 78</span> The sign and the z-statistic of a probit coefficient can be read straight from the output.</p><div class="qz-b"><button type="button" data-v="T">True</button><button type="button" data-v="F">False</button><button type="button" data-v="U">Uncertain</button></div><div class="qz-x" hidden><p><b class="qz-v"></b> Answer: True. Positive β̂ ⇒ probability rises with X; β̂/SE vs. 1.96 tests significance. Only the size needs predicted probabilities.</p></div></div>
   <div class="qz" data-l="L13" data-a="U"><p class="qz-s"><span class="qz-n">L13 · 79</span> Holding P/I, credit history and loan characteristics fixed, Black applicants were 8.4 points more likely to be denied, so this proves discrimination.</p><div class="qz-b"><button type="button" data-v="T">True</button><button type="button" data-v="F">False</button><button type="button" data-v="U">Uncertain</button></div><div class="qz-x" hidden><p><b class="qz-v"></b> Answer: Uncertain. Strong evidence, but anything the loan officer saw that isn't in the data and differs by race on average would still be in u and bias β̂. Multiple regression only removes bias from included variables.</p></div></div>
   <div class="qz" data-l="L13" data-a="T"><p class="qz-s"><span class="qz-n">L13 · 80</span> The probit marginal effect of X is largest where the predicted probability is near one half.</p><div class="qz-b"><button type="button" data-v="T">True</button><button type="button" data-v="F">False</button><button type="button" data-v="U">Uncertain</button></div><div class="qz-x" hidden><p><b class="qz-v"></b> Answer: True. The slope is φ(z)β₁, and the normal density φ is tallest at z = 0, i.e. Pr = Φ(0) = 0.5.</p></div></div>
+  <div class="qz" data-l="PS4" data-a="F"><p class="qz-s"><span class="qz-n">PS4 · 81</span> In a 2SLS regression with a control W, W goes only in the second stage.</p><div class="qz-b"><button type="button" data-v="T">True</button><button type="button" data-v="F">False</button><button type="button" data-v="U">Uncertain</button></div><div class="qz-x" hidden><p><b class="qz-v"></b> Answer: False. W goes in <b>both</b> stages. Leaving it out of stage 1 makes X̂ correlated with W only by accident, and stage 2 can be biased (L15 Stop 6; PS4 P1.2).</p></div></div>
+  <div class="qz" data-l="PS4" data-a="F"><p class="qz-s"><span class="qz-n">PS4 · 82</span> Running stage 2 by hand gives the correct 2SLS standard error, just a less convenient one.</p><div class="qz-b"><button type="button" data-v="T">True</button><button type="button" data-v="F">False</button><button type="button" data-v="U">Uncertain</button></div><div class="qz-x" hidden><p><b class="qz-v"></b> Answer: False. Same coefficient, wrong SE: by hand the residuals use X̂ instead of X. PS4 P1: 0.068 by hand vs. 0.077 from ivreg; report the one-command SE.</p></div></div>
+  <div class="qz" data-l="PS4" data-a="T"><p class="qz-s"><span class="qz-n">PS4 · 83</span> An instrument can be strong on its own and weak once a control is added.</p><div class="qz-b"><button type="button" data-v="T">True</button><button type="button" data-v="F">False</button><button type="button" data-v="U">Uncertain</button></div><div class="qz-x" hidden><p><b class="qz-v"></b> Answer: True. Yes. In PS4 P1, brthord's first-stage F fell from 44 to 7.6 once sibs was held fixed, because birth order and family size share most of their variation (corr 0.59).</p></div></div>
+  <div class="qz" data-l="PS4" data-a="T"><p class="qz-s"><span class="qz-n">PS4 · 84</span> High correlation between X̂ and a control in stage 2 inflates the SEs of both coefficients.</p><div class="qz-b"><button type="button" data-v="T">True</button><button type="button" data-v="F">False</button><button type="button" data-v="U">Uncertain</button></div><div class="qz-x" hidden><p><b class="qz-v"></b> Answer: True. Imperfect multicollinearity (L11). PS4 P1: corr(educ-hat, sibs) = −0.93, and the SEs of β̂₁ and β̂₂ were both 2.5–3× larger than without the control.</p></div></div>
+  <div class="qz" data-l="PS4" data-a="F"><p class="qz-s"><span class="qz-n">PS4 · 85</span> With a valid instrument, 2SLS is centered on the true β₁ whatever the first-stage F.</p><div class="qz-b"><button type="button" data-v="T">True</button><button type="button" data-v="F">False</button><button type="button" data-v="U">Uncertain</button></div><div class="qz-x" hidden><p><b class="qz-v"></b> Answer: False. Validity guarantees consistency, not good behavior at a given n. With F ≈ 2 (PS4 P2, π₁ = 0.1, n = 200) the median was 1.10 instead of 1, leaning toward OLS (1.79), and 22% of estimates were negative or above 3.</p></div></div>
+  <div class="qz" data-l="PS4" data-a="T"><p class="qz-s"><span class="qz-n">PS4 · 86</span> A weak instrument's 2SLS estimates lean toward the OLS estimate.</p><div class="qz-b"><button type="button" data-v="T">True</button><button type="button" data-v="F">False</button><button type="button" data-v="U">Uncertain</button></div><div class="qz-x" hidden><p><b class="qz-v"></b> Answer: True. When π₁ is tiny, the chance correlation of Z with u is a big share of π̂₁, so γ̂₁/π̂₁ behaves like cov(u, Y)/cov(u, X), the OLS direction (L15 Stop 8).</p></div></div>
+  <div class="qz" data-l="PS4" data-a="U"><p class="qz-s"><span class="qz-n">PS4 · 87</span> A weak instrument can always be cured with more data.</p><div class="qz-b"><button type="button" data-v="T">True</button><button type="button" data-v="F">False</button><button type="button" data-v="U">Uncertain</button></div><div class="qz-x" hidden><p><b class="qz-v"></b> Answer: Uncertain. Uncertain. Strength depends on nπ₁², so more data raises F (PS4 P2: π₁ = 0.1 with n = 5,000 behaves like π₁ = 0.5 with n = 200). But that needed 25× the data, and more data never fixes an invalid instrument.</p></div></div>
+  <div class="qz" data-l="PS4" data-a="F"><p class="qz-s"><span class="qz-n">PS4 · 88</span> Increasing the sample size reduces the bias of OLS when X is endogenous.</p><div class="qz-b"><button type="button" data-v="T">True</button><button type="button" data-v="F">False</button><button type="button" data-v="U">Uncertain</button></div><div class="qz-x" hidden><p><b class="qz-v"></b> Answer: False. OLS converges to β₁ + cov(X, u)/var(X), which doesn't depend on n. PS4 P2: the mean OLS slope was 1.79 at both n = 200 and n = 5,000.</p></div></div>
+  <div class="qz" data-l="PS4" data-a="T"><p class="qz-s"><span class="qz-n">PS4 · 89</span> Regressing entity-demeaned Y on entity-demeaned X gives the same slope as including a dummy for every entity but one.</p><div class="qz-b"><button type="button" data-v="T">True</button><button type="button" data-v="F">False</button><button type="button" data-v="U">Uncertain</button></div><div class="qz-x" hidden><p><b class="qz-v"></b> Answer: True. Both remove α_i. PS4 P3: 0.0202 both ways (L16 Stop 5).</p></div></div>
+  <div class="qz" data-l="PS4" data-a="F"><p class="qz-s"><span class="qz-n">PS4 · 90</span> If adding firm fixed effects raises the coefficient, the omitted firm traits must have been positively correlated with both X and Y.</p><div class="qz-b"><button type="button" data-v="T">True</button><button type="button" data-v="F">False</button><button type="button" data-v="U">Uncertain</button></div><div class="qz-x" hidden><p><b class="qz-v"></b> Answer: False. A rise means the pooled estimate was biased <b>down</b>, so the omitted traits move X and Y in opposite directions (+,− or −,+). PS4 P3: qb went from 0.0158 to 0.0202.</p></div></div>
+  <div class="qz" data-l="PS4" data-a="T"><p class="qz-s"><span class="qz-n">PS4 · 91</span> In a panel, standard errors clustered by entity are usually larger than heteroskedasticity-robust ones.</p><div class="qz-b"><button type="button" data-v="T">True</button><button type="button" data-v="F">False</button><button type="button" data-v="U">Uncertain</button></div><div class="qz-x" hidden><p><b class="qz-v"></b> Answer: True. Errors within an entity are positively correlated over time, so robust SEs overstate the information. PS4 P3: 0.0024 robust vs. 0.0035 clustered by firm (L16 Stop 7).</p></div></div>
+  <div class="qz" data-l="PS4" data-a="F"><p class="qz-s"><span class="qz-n">PS4 · 92</span> With firm and year fixed effects you can estimate the effect of a firm's industry (which never changes) on investment.</p><div class="qz-b"><button type="button" data-v="T">True</button><button type="button" data-v="F">False</button><button type="button" data-v="U">Uncertain</button></div><div class="qz-x" hidden><p><b class="qz-v"></b> Answer: False. A time-invariant variable is perfectly collinear with the firm dummies; R reports NA and Stata drops it. PS4 P3.7(b): manuf.</p></div></div>
+  <div class="qz" data-l="PS4" data-a="F"><p class="qz-s"><span class="qz-n">PS4 · 93</span> Firm and year fixed effects control for a firm-specific cash-flow shock in one year.</p><div class="qz-b"><button type="button" data-v="T">True</button><button type="button" data-v="F">False</button><button type="button" data-v="U">Uncertain</button></div><div class="qz-x" hidden><p><b class="qz-v"></b> Answer: False. FE remove only what's constant within a firm (α_i) or common to all firms in a year (λ_t). A firm-year shock stays in u_it (PS4 P3.7a).</p></div></div>
+  <div class="qz" data-l="PS4" data-a="T"><p class="qz-s"><span class="qz-n">PS4 · 94</span> Testing that ten year fixed effects are all zero is an F-test with q = 10.</p><div class="qz-b"><button type="button" data-v="T">True</button><button type="button" data-v="F">False</button><button type="button" data-v="U">Uncertain</button></div><div class="qz-x" hidden><p><b class="qz-v"></b> Answer: True. H₀ restricts ten coefficients at once. PS4 P3: F ≈ 13–15, p ≈ 0, reject (L12 F-test, L16 Stop 6).</p></div></div>
 </section>
 
 <section class="block quizbox" id="wsquiz">
