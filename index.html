@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>UN3412 Midterm Guide</title>
+<title>UN3412 Final Guide</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,650&family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
@@ -192,14 +192,14 @@ details:hover{border-color:color-mix(in srgb,var(--accent) 30%,var(--rule))}
 
 <div class="shell">
 <nav class="rail" aria-label="Contents">
-  <p class="brand">ECON UN3412<br>Midterm Guide</p>
+  <p class="brand">ECON UN3412<br>Final Guide</p>
   <p class="sub">Intro to Econometrics · Fall 2026 · Sec. 2</p>
   <h4>Start here</h4>
   <ul>
     <li><a href="#overview">Exam overview</a></li>
     <li><a href="#plan">Study schedule</a></li>
     <li><a href="#formulas">Formula sheet</a></li>
-    <li><a href="ECON_UN3412_Midterm_Cheat_Sheet.pdf">Cheat sheet (PDF)</a></li>
+    <li><a href="ECON_UN3412_Midterm_Cheat_Sheet.pdf">Midterm cheat sheet (PDF)</a></li>
     <li><a href="#output">Reading R output</a></li>
   </ul>
   <h4>Lecture notes</h4>
@@ -232,60 +232,66 @@ details:hover{border-color:color-mix(in srgb,var(--accent) 30%,var(--rule))}
     <li><a href="#ps3">Problem Set 3</a></li>
     <li><a href="#ps4">Problem Set 4</a></li>
   </ul>
-  <h4>Practice</h4>
+  <h4>Practice for the final</h4>
   <ul>
-    <li><a href="#review">Review session (Oct 26)</a></li>
-    <li><a href="#practice">Practice exam</a></li>
-    <li><a href="#mock">Mock midterm (Oct 27)</a></li>
     <li><a href="#finalmc"><span class="n">★</span>Final MC + which test</a></li>
     <li><a href="#quiz">T/F quiz (all lectures)</a></li>
     <li><a href="#wsquiz">Worksheet quizzes</a></li>
     <li><a href="#tf">True / False drill</a></li>
   </ul>
+  <h4>Midterm archive</h4>
+  <ul>
+    <li><a href="#review">Review session (Oct 26)</a></li>
+    <li><a href="#practice">Practice midterm</a></li>
+    <li><a href="#mock">Mock midterm (Oct 27)</a></li>
+  </ul>
 </nav>
 <main>
 <header class="masthead" id="overview">
-  <p class="eyebrow">Midterm · Wednesday, October 28, 2026 · in class</p>
-  <h1>Introduction to Econometrics: midterm study guide</h1>
-  <p class="lede">Every lecture so far written out as notes, concept checks, worked answers to the worksheets and recitations, a formula sheet, and a practice exam. Built from the Fall 2026 course files for Prof. Otero's section.</p>
+  <p class="eyebrow">Final · Registrar's exam period Thu Dec 17 – Wed Dec 23, 2026 · exact slot TBA</p>
+  <h1>Introduction to Econometrics: final study guide</h1>
+  <p class="lede">Every lecture written out as notes, concept checks, worked answers to the worksheets and recitations, problem-set guides, a formula sheet and a final multiple-choice bank. Built from the Fall 2026 course files for Prof. Otero's section. The midterm practice is kept at the bottom as an archive.</p>
   <div class="facts">
-    <div><b>Days left</b><span class="count" id="days">16</span></div>
-    <div><b>When</b><span>Wed Oct 28, 2:40–3:55 pm</span></div>
-    <div><b>Covers</b><span>S&amp;W ch. 1–9, 13.1–13.2 · A&amp;P ch. 1–2</span></div>
+    <div><b>Days to finals</b><span class="count" id="days">17</span></div>
+    <div><b>When</b><span>Dec 17–23 (check the Registrar's exam schedule for the slot)</span></div>
+    <div><b>Covers</b><span>S&amp;W ch. 10–14 · Mastering 'Metrics ch. 3–5</span></div>
     <div><b>Weight</b><span>40% or 50% of grade</span></div>
-    <div><b>Review lecture</b><span>Mon Oct 26</span></div>
+    <div><b>Last class</b><span>Mon Dec 14</span></div>
   </div>
 </header>
 
 <section class="block" aria-label="How the exam fits the grade">
-  <h2>What to know about the exam</h2>
+  <h2>What to know about the final</h2>
   <ul>
-    <li><b>Grade formula:</b> \(CG = 0.1\,PS + 0.4\min\{MT,FI\} + 0.5\max\{MT,FI\}\). The better of the midterm and final counts 50%, the other 40%. There is no make-up midterm.</li>
+    <li><b>Grade formula:</b> \(CG = 0.1\,PS + 0.4\min\{MT,FI\} + 0.5\max\{MT,FI\}\). The better of the midterm and final counts 50%, the other 40%, so a strong final can outweigh a weak midterm.</li>
+    <li><b>Final material:</b> Lectures 11–17 (multiple regression onward): F-tests and interactions, binary outcomes, IV and 2SLS, panel data and fixed effects, differences in differences. Readings S&amp;W ch. 10–14 and Mastering 'Metrics ch. 3–5. Confirm with Prof. Otero whether earlier material is tested directly.</li>
     <li><b>No AI on exams.</b> The syllabus warns that some exam questions may look like problem-set questions. Work the problem-set answers on this page yourself before reading them.</li>
     <li><b>What the course rewards:</b> reading regression output, interpreting coefficients in words with units, computing t-stats, p-values and CIs by hand, and deciding whether a comparison is causal (selection bias, \(E[u_i\mid X_i]=0\)).</li>
     <li><b>Bring the critical values in your head:</b> 1.645 (10%), 1.96 (5%), 2.576 (1%). Know \(\Phi(1.96)=0.975\), \(\Phi(1.645)=0.95\), \(\Phi(1)=0.841\), \(\Phi(2)=0.977\).</li>
   </ul>
-  <div class="callout"><p><b>Concepts over math.</b> The exam leans on understanding, not computation. Start with <a href="#story">"The one story"</a>, which connects every lecture, then use the "In plain words" boxes and concept checks. Notes now cover Lectures 1–17; <a href="#ahead">"Still to come"</a> previews what follows from the textbook.</p></div>
+  <div class="callout"><p><b>Concepts over math.</b> The exam leans on understanding, not computation. Start with <a href="#story">"The one story"</a>, which connects every lecture, then use the "In plain words" boxes and concept checks. Notes cover Lectures 1–17; <a href="#ahead">"Still to come"</a> previews the next lecture. For the final, drill the <a href="#finalmc">final multiple choice</a> and its <b>Which test?</b> filter.</p></div>
 </section>
 
 <section class="block" id="plan">
-  <h2>Study schedule: Wed Oct 21 → exam Wed Oct 28</h2>
-  <p class="lede">Three phases, in order: <span class="phase ph1">Notes</span> rewrite the lectures in your own words, <span class="phase ph2">Practice sets</span> redo worksheets and problem sets, <span class="phase ph3">Test</span> practice questions and a timed exam. Tick items off; checks are saved in this browser.</p>
+  <h2>Study schedule: Tue Dec 1 → finals Dec 17–23</h2>
+  <p class="lede">Three phases, in order: <span class="phase ph1">Notes</span> rewrite the lectures in your own words, <span class="phase ph2">Practice sets</span> redo worksheets and problem sets, <span class="phase ph3">Test</span> practice questions under time. Tick items off; checks are saved in this browser.</p>
   <div class="plan" id="planlist">
-    <label><input type="checkbox" id="s1"><span class="d">Wed Oct 21</span><span><span class="phase ph1">Notes</span> Lectures 1–4 (causality vs. association, probability, inference). Read each section here, then write your own one-page summary without looking. Do the concept checks. Go to lecture.</span></label>
-    <label><input type="checkbox" id="s2"><span class="d">Thu Oct 22</span><span><span class="phase ph1">Notes</span> Lectures 5–8 (potential outcomes, selection bias, regression on a dummy, OLS, R² and logs). Fix the spots flagged in "Fix in your notes."</span></label>
-    <label><input type="checkbox" id="s3"><span class="d">Fri Oct 23</span><span><span class="phase ph1">Notes</span> Lectures 9–12 (properties of OLS, omitted variable bias, multiple regression, interactions and polynomials). Then read "The one story" at the top and explain it out loud in five minutes.</span></label>
-    <label><input type="checkbox" id="s4"><span class="d">Sat Oct 24</span><span><span class="phase ph2">Practice sets</span> Worksheets 2, 3, 4, 7, 9, 10 and 11 and the recitation problems, without peeking. Check against the worksheet solutions; redo anything you missed.</span></label>
-    <label><input type="checkbox" id="s5"><span class="d">Sun Oct 25</span><span><span class="phase ph2">Practice sets</span> Redo PS1 and PS2 from a blank page. Use the problem-set guide to check you picked the right concept and formula for each question. List your three weakest topics.</span></label>
-    <label><input type="checkbox" id="s6"><span class="d">Mon Oct 26</span><span><span class="phase ph3">Test</span> Review lecture (bring your weak-topic list). Evening: all concept checks and the True/False drill; for each miss, reread that lecture section.</span></label>
-    <label><input type="checkbox" id="s7"><span class="d">Tue Oct 27</span><span><span class="phase ph3">Test</span> Practice midterm, timed at 75 minutes, closed notes. Grade it, redo every miss, reread the formula sheet. Stop early and sleep.</span></label>
-    <label><input type="checkbox" id="s8"><span class="d">Wed Oct 28</span><span><span class="phase ph0">Exam</span> 2:40–3:55 pm. Morning: skim "The one story" and the formula sheet only.</span></label>
+    <label><input type="checkbox" id="f1"><span class="d">Tue Dec 1</span><span><span class="phase ph1">Notes</span> Lectures 11–12: multiple regression, the dummy variable trap, F-tests for joint nulls, interactions (difference in <b>gaps</b> vs difference in <b>slopes</b>), polynomials. Do the concept checks.</span></label>
+    <label><input type="checkbox" id="f2"><span class="d">Thu Dec 3</span><span><span class="phase ph1">Notes</span> Lecture 13: LPM, probit, logit. Practice turning a probit index into a probability and reading LPM coefficients as percentage points.</span></label>
+    <label><input type="checkbox" id="f3"><span class="d">Sat Dec 5</span><span><span class="phase ph1">Notes</span> Lectures 14–15: IV and 2SLS. Write the three equations (first stage, reduced form, structural) from memory; relevance vs exogeneity; first-stage F &gt; 10.</span></label>
+    <label><input type="checkbox" id="f4"><span class="d">Sun Dec 6</span><span><span class="phase ph1">Notes</span> Lectures 16–17: fixed effects and diff-in-diff. Then read "The one story" and explain, out loud, what counterfactual each tool uses. Add the Dec 2 and Dec 7 lectures here when posted.</span></label>
+    <label><input type="checkbox" id="f5"><span class="d">Tue Dec 8</span><span><span class="phase ph2">Practice sets</span> Worksheets 11, 13, 14, 15 and 16 without peeking; check against the solutions and redo every miss.</span></label>
+    <label><input type="checkbox" id="f6"><span class="d">Thu Dec 10</span><span><span class="phase ph2">Practice sets</span> Redo Problem Sets 3 and 4 from a blank page; use the concept checks to confirm you picked the right tool and formula. Read Mastering 'Metrics ch. 3–5. List your three weakest topics.</span></label>
+    <label><input type="checkbox" id="f7"><span class="d">Sat Dec 12</span><span><span class="phase ph3">Test</span> Final multiple choice, all filters, then the <b>Which test?</b> filter twice. For each miss, reread that lecture stop.</span></label>
+    <label><input type="checkbox" id="f8"><span class="d">Mon Dec 14</span><span><span class="phase ph3">Test</span> Last class. Bring your weak-topic list and ask about the exam format and what earlier material is fair game. Look up your exact exam slot on the Registrar's schedule.</span></label>
+    <label><input type="checkbox" id="f9"><span class="d">Tue–Wed Dec 15–16</span><span><span class="phase ph3">Test</span> Study days. A timed run of the final MC bank plus the T/F drill, closed notes. Reread the formula sheet and "The one story." Stop early and sleep.</span></label>
+    <label><input type="checkbox" id="f10"><span class="d">Dec 17–23</span><span><span class="phase ph0">Exam</span> Your Registrar slot. Morning of: skim "The one story" and the formula sheet only.</span></label>
   </div>
 </section>
 
 <section class="block" id="formulas">
   <h2>Formula sheet</h2>
-  <p class="lede">Everything you need to compute by hand on the midterm, in one place.</p>
+  <p class="lede">Everything you need to compute by hand, in one place. Midterm material first, then the final material (Lectures 11–17).</p>
   <div class="grid2">
     <div class="card"><h4>One random variable</h4>
       <p>\(E(X)=\sum_i x_i\,\Pr(X=x_i)\)</p>
@@ -334,6 +340,30 @@ details:hover{border-color:color-mix(in srgb,var(--accent) 30%,var(--rule))}
       <p>\(\hat\beta_1=\beta_1+\dfrac{\sum(X_i-\bar X)u_i}{\sum(X_i-\bar X)^2}\)</p>
       <p>\(\hat\beta_1\xrightarrow{p}\beta_1+\dfrac{\mathrm{cov}(X_i,u_i)}{\mathrm{var}(X_i)}\)</p>
       <p>Homoskedastic \(SE(\hat\beta_1)\approx SER/(\sqrt n\,s_X)\); always report robust SEs</p></div>
+    <div class="card"><h4>Final · F-test (L12)</h4>
+      <p>Joint null with q restrictions: compare \(F\) with \(F_{q,\infty}\) critical values</p>
+      <p>5% critical values: q = 2 → 3.00, q = 3 → 2.60, q = 4 → 2.37</p>
+      <p>Never replace a joint F-test with several t-tests</p></div>
+    <div class="card"><h4>Final · Interactions (L12)</h4>
+      <p>Two dummies: coefficient on \(D_1\times D_2\) = difference in <b>gaps</b></p>
+      <p>Dummy × continuous X: coefficient on \(D\times X\) = difference in <b>slopes</b></p>
+      <p>Quadratic: \(\partial Y/\partial X=\beta_1+2\beta_2X\)</p></div>
+    <div class="card"><h4>Final · Binary Y (L13)</h4>
+      <p>LPM: \(\Pr(Y=1\mid X)=\beta_0+\beta_1X\), β₁ in percentage points</p>
+      <p>Probit: \(\Pr(Y=1\mid X)=\Phi(\beta_0+\beta_1X)\); logit: \(1/(1+e^{-(\beta_0+\beta_1X)})\)</p>
+      <p>Effect of X: difference of two predicted probabilities</p></div>
+    <div class="card"><h4>Final · IV and 2SLS (L14–15)</h4>
+      <p>First stage \(X=\pi_0+\pi_1Z+v\); reduced form \(Y=\gamma_0+\gamma_1Z+e\)</p>
+      <p>\(\hat\beta_1^{IV}=\hat\gamma_1/\hat\pi_1=s_{ZY}/s_{ZX}\)</p>
+      <p>Relevance: \(\mathrm{corr}(Z,X)\neq0\), first-stage F &gt; 10 · Exogeneity: \(\mathrm{corr}(Z,u)=0\)</p></div>
+    <div class="card"><h4>Final · Fixed effects (L16)</h4>
+      <p>\(Y_{it}=\alpha_i+\lambda_t+\beta_1X_{it}+u_{it}\)</p><p>n − 1 entity dummies with an intercept</p>
+      <p>Two periods: \(\Delta Y_i=\beta_1\Delta X_i+\Delta u_i\)</p>
+      <p>Within: subtract each entity's mean from Y and X, then OLS</p><p>Cluster SEs by entity</p></div>
+    <div class="card"><h4>Final · Diff-in-diff (L17)</h4>
+      <p>\(\hat d^{DiD}=\Delta\bar Y_T-\Delta\bar Y_C\) (change in treated − change in control)</p>
+      <p>Regression: the coefficient on \(Treat\times Post\) is the DiD</p>
+      <p>Card–Krueger: (21.03 − 20.44) − (21.17 − 23.33) = 2.75 (SE 1.31)</p></div>
   </div>
 </section>
 
@@ -498,7 +528,7 @@ Residuals 17868 1.2812e+13 7.1702e+08</code></pre>
 <section class="block" id="story">
   <p class="eyebrow">Read this first</p>
   <h2>The one story the whole course tells</h2>
-  <p class="lede">The midterm tests concepts more than math. Every lecture so far answers one question: <b>when does a comparison in data tell us what causes what?</b> Here is the path, one step at a time.</p>
+  <p class="lede">The exams test concepts more than math. Every lecture answers one question: <b>when does a comparison in data tell us what causes what?</b> Here is the path, one step at a time.</p>
   <div class="journey">
     <div class="stop"><p class="sl">L1 · The question</p><p>Data shows things moving together (association). Policy needs to know what happens if we <i>change</i> something (causation). These are different, and confusing them leads to bad policy, like handing out Mozart CDs.</p></div>
     <div class="stop"><p class="sl">L2–L3 · The language of uncertainty</p><p>We describe the world with random variables. The expected value is the long-run average, the variance is the spread, and covariance says whether two things move together. Our estimators are random too: a different sample gives a different number.</p></div>
@@ -511,6 +541,10 @@ Residuals 17868 1.2812e+13 7.1702e+08</code></pre>
     <div class="stop"><p class="sl">L11 · The fix we can try: multiple regression</p><p>Put the omitted variable into the regression and compare observations that share its value. This removes bias from the variables we include, never from the ones we leave out.</p></div>
     <div class="stop"><p class="sl">L12 · Effects that differ</p><p>The effect of X may differ across groups (interactions: X × D lets each group have its own slope) or across values of X itself (polynomials: X² lets the slope bend). These are still ordinary regressions, tested with the same t-test.</p></div>
     <div class="stop"><p class="sl">L13 · When Y is yes or no</p><p>With a 0/1 outcome the regression line is a probability. OLS (the linear probability model) reads as percentage points but can leave [0, 1]; probit and logit bend the line into an S. The causal question is unchanged: the mortgage race gap shrinks as we hold more of the loan file fixed, but what's still in u decides whether the rest is discrimination.</p></div>
+    <div class="stop"><p class="sl">L14 · Outside variation: instruments</p><p>When X is tangled up with u, find a Z that moves X but has no other route to Y. Then the effect of X = (effect of Z on Y) ÷ (effect of Z on X). Everything rests on relevance (Z moves X) and exogeneity (Z is unrelated to u).</p></div>
+    <div class="stop"><p class="sl">L15 · Two-stage least squares</p><p>2SLS does the IV calculation for any instrument and with controls: predict X from Z, then regress Y on the prediction. Weak instruments (first-stage F below 10) make the estimate unreliable.</p></div>
+    <div class="stop"><p class="sl">L16 · Watch the same units over time</p><p>With panel data, entity fixed effects remove everything about a unit that never changes, measured or not; time fixed effects remove shocks common to everyone. What's left in u is anything that varies by unit <i>and</i> over time.</p></div>
+    <div class="stop"><p class="sl">L17 · Differences in differences</p><p>When a policy changes for one group and not another, the control group's change stands in for what the treated group would have done. Valid if the two would have moved in parallel (parallel trends). New Jersey's minimum wage: +2.75 workers per restaurant relative to Pennsylvania.</p></div>
   </div>
   <div class="tip"><p>Almost any concept question can be answered by asking three things in order: (1) What is being compared? (2) What else differs between the groups being compared (what is in u)? (3) Does that make the estimate too big or too small?</p></div>
 </section>
@@ -2468,7 +2502,7 @@ coeftest(ch, vcov = vcovHC(ch, type = "HC1"))</code></pre>
     <li><b>Looking at trends before the policy:</b> with several pre-periods you can see whether treated and control moved together (<a href="#l17">Lecture 17, Stop 4</a>).</li>
     <li>Review <a href="#l16">Lecture 16, Stops 6–7</a> (time FE, clustering) beforehand.</li>
   </ul>
-  <div class="callout"><p><b>Syllabus check (Sep 7 version).</b> Problem Set 3 is listed as posted Mon Nov 9, due Mon Nov 16. Final exam: Registrar's period Dec 17–23, covering <b>S&amp;W chs 10–14 and Mastering 'Metrics chs 3–5</b>. Grade = 0.1·PS + 0.4·min(MT, FI) + 0.5·max(MT, FI), so a strong final counts for more than the midterm.</p></div>
+  <div class="callout"><p><b>Syllabus check (Sep 7 version).</b> Final exam: Registrar's period Dec 17–23 (confirmed on the Columbia College academic calendar), covering <b>S&amp;W chs 10–14 and Mastering 'Metrics chs 3–5</b>. Grade = 0.1·PS + 0.4·min(MT, FI) + 0.5·max(MT, FI), so a strong final counts for more than the midterm.</p></div>
 </section>
 
 <section class="block" id="ws">
@@ -3322,7 +3356,7 @@ coef(lm(ikb ~ qb + factor(cusip) + factor(year) + manuf, data = p))["manuf"]   #
 </section>
 
 <section class="block" id="review">
-  <p class="eyebrow">Practice · in-class review, Mon Oct 26</p>
+  <p class="eyebrow">Midterm archive · in-class review, Mon Oct 26</p>
   <h2>Midterm review session: worked answers</h2>
   <p class="lede">The review packet's questions (<a href="review-session-oct26.pdf">original PDF</a>) in the midterm's format: 11 short questions and one long question. Key numbers from each Stata/R output are restated so you can work from this page. Try each one first; answers are folded.</p>
   <div class="toolbar"><button type="button" data-open="review">Open all answers</button><button type="button" data-close="review">Close all</button></div>
@@ -3363,7 +3397,7 @@ coef(lm(ikb ~ qb + factor(cusip) + factor(year) + manuf, data = p))["manuf"]   #
     <p>(b) Level-log: 1% more undergrads ↔ earnings higher by 2,745.7/100 ≈ <b>$27</b> (10% ↔ about $275). Log-log: an elasticity, so 1% more undergrads ↔ about <b>0.05% higher</b> earnings.</p>
     <p>(c) (1) <b>Arithmetic:</b> 10% × 0.0496 ≈ <b>0.5%</b>, not 5%. (2) <b>Causality:</b> this compares different colleges at one time; bigger colleges differ in other ways (flagship status, resources, majors), so there is omitted variable bias, and it says nothing about what happens when one college grows.</p></div></div></details>
 
-  <p class="q"><span class="skip">Not on the midterm</span> (6) Interaction: earnings on public (11,186), sat100 (7,801), public_sat (−1,021, p = 0.049), cons −32,817. (a) Lines for private and public. (b) Interpret sat100 and public_sat. (c) Is the payoff to 100 SAT points different at 5%? (d) Interpret public.</p>
+  <p class="q"><span class="pill">On the final</span> (6) Interaction: earnings on public (11,186), sat100 (7,801), public_sat (−1,021, p = 0.049), cons −32,817. (a) Lines for private and public. (b) Interpret sat100 and public_sat. (c) Is the payoff to 100 SAT points different at 5%? (d) Interpret public.</p>
   <details><summary>Answer</summary><div class="body"><div class="ans">
     <p>(a) Private (public = 0): \(\widehat{earnings}=-32{,}817+7{,}801\,sat100\). Public: \((-32{,}817+11{,}186)+(7{,}801-1{,}021)sat100=-21{,}632+6{,}780\,sat100\).</p>
     <p>(b) sat100: at <b>private</b> colleges, 100 more average SAT points ↔ $7,801 higher median earnings. public_sat: at public colleges that payoff is <b>$1,021 smaller</b> (so $6,780 per 100 points).</p>
@@ -3419,7 +3453,7 @@ coef(lm(ikb ~ qb + factor(cusip) + factor(year) + manuf, data = p))["manuf"]   #
     <p>female: holding education fixed, women earn about <b>18% less</b> per hour. bachelor: holding gender fixed, a bachelor's degree goes with about <b>46 log points</b> higher hourly pay (≈ 59%) than a high school diploma.</p>
     <p>OVB = \(\hat\beta_{bach}\times\hat\delta=0.4620\times0.1506=\mathbf{0.0696}\). A = C + bias: −0.1822 + 0.0696 = <b>−0.1126</b> ✓. Women's higher education was hiding part of the gap.</p></div></div></details>
 
-  <p class="q"><span class="skip">Not on the midterm</span> (16) Panel D: gap without a bachelor's; with one; is the difference significant at 5%?</p>
+  <p class="q"><span class="pill">On the final</span> (16) Panel D: gap without a bachelor's; with one; is the difference significant at 5%?</p>
   <details><summary>Answer</summary><div class="body"><div class="ans">
     <p>Without a bachelor's: <b>−0.189</b> (about 19% less). With one: −0.189 + 0.013 = <b>−0.176</b> (about 18% less). The difference is the interaction, 0.013, with t = 0.56, p = 0.575: <b>not significant</b>. The gap is about the same for both education groups.</p></div></div></details>
 
@@ -3429,7 +3463,7 @@ coef(lm(ikb ~ qb + factor(cusip) + factor(year) + manuf, data = p))["manuf"]   #
 </section>
 
 <section class="block" id="practice">
-  <p class="eyebrow">Practice · 75 minutes, closed notes</p>
+  <p class="eyebrow">Midterm archive · 75 minutes, closed notes</p>
   <h2>Practice midterm</h2>
   <p class="lede">Written in the style of the problem sets and worksheets, covering Lectures 2–9. Not an official exam. Do it timed, then check.</p>
 
@@ -3485,7 +3519,7 @@ Linear regression                       Number of obs =    420
 </section>
 
 <section class="block" id="mock">
-  <p class="eyebrow">Practice</p>
+  <p class="eyebrow">Midterm archive</p>
   <h2>Mock midterm (Oct 27)</h2>
   <p class="lede">60 minutes, cheat sheet only. New contexts, same ideas. Write a verdict and a one-line reason for every part, then open the answers.</p>
   <div class="toolbar"><button type="button" data-open="mock">Open all answers</button><button type="button" data-close="mock">Close all</button></div>
@@ -3533,11 +3567,11 @@ Linear regression                       Number of obs =    420
   <details><summary>(e) In ln(earnings) = β₀ + 0.08·educ + u, one more year of schooling goes with about 8% higher earnings.</summary><div class="body"><div class="ans"><p><b>True</b> (approximately). Log-level: 1 unit of X ↔ 100 × β % = 8%. Exactly, e^0.08 − 1 ≈ 8.3%. It's an association, not necessarily causal.</p></div></div></details>
 
   <h3>Problem 3 · Curves and interactions (12 min)</h3>
-  <p class="small">Professor Otero said interactions won't be on the midterm: do (a)–(b) (quadratic), skip (c)–(d).</p>
+  <p class="small">Professor Otero said interactions wouldn't be on the midterm. They are final material, so now do all four parts.</p>
   <p>Pay = 500 + 40·Exp − 0.6·Exp² (pay in $/week, Exp = years of experience)</p>
   <details><summary>(a) How much does pay change going from 10 to 11 years of experience?</summary><div class="body"><div class="ans"><p>β₁ + β₂(2a + 1) = 40 − 0.6 × 21 = 40 − 12.6 = <b>+$27.40 per week</b>. (Check: Exp² goes from 100 to 121, so the change is 40 − 0.6 × 21.)</p></div></div></details>
   <details><summary>(b) At what experience level does predicted pay peak?</summary><div class="body"><div class="ans"><p>Exp* = −β₁/(2β₂) = 40/(2 × 0.6) = <b>33.3 years</b>. β₁ &gt; 0 and β₂ &lt; 0, so pay rises then falls.</p></div></div></details>
-  <p>Score = 60 + 5·Female + 0.5·Practice + 0.3·(Female × Practice) <span class="skip">Not on the midterm</span></p>
+  <p>Score = 60 + 5·Female + 0.5·Practice + 0.3·(Female × Practice) <span class="pill">On the final</span></p>
   <details><summary>(c) What is the female − male gap for students who do 0 practice problems? For 10 problems?</summary><div class="body"><div class="ans"><p>Gap = 5 + 0.3 × Practice. At 0 problems: <b>5 points</b> (the coefficient on Female = the gap when Practice = 0). At 10: 5 + 3 = <b>8 points</b>.</p></div></div></details>
   <details><summary>(d) What is the slope on practice for women? Interpret β₃ = 0.3 in words.</summary><div class="body"><div class="ans"><p>Men: 0.5 points per problem. Women: 0.5 + 0.3 = <b>0.8 points per problem</b>. β₃: each practice problem goes with 0.3 more points for women than for men; the payoff to practice is bigger for women.</p></div></div></details>
 
@@ -3797,8 +3831,8 @@ Linear regression                       Number of obs =    420
   <div class="qz" data-l="L11" data-a="T"><p class="qz-s"><span class="qz-n">L11 · 63</span> Adjusted R² is always less than or equal to R².</p><div class="qz-b"><button type="button" data-v="T">True</button><button type="button" data-v="F">False</button><button type="button" data-v="U">Uncertain</button></div><div class="qz-x" hidden><p><b class="qz-v"></b> Answer: True. It multiplies SSR/TSS by (n − 1)/(n − k − 1) ≥ 1, so it&#x27;s never above R².</p></div></div>
   <div class="qz" data-l="L11" data-a="F"><p class="qz-s"><span class="qz-n">L11 · 64</span> Re-running a dummy regression with private = 1 − public instead of public changes the R² and the SE of the slope.</p><div class="qz-b"><button type="button" data-v="T">True</button><button type="button" data-v="F">False</button><button type="button" data-v="U">Uncertain</button></div><div class="qz-x" hidden><p><b class="qz-v"></b> Answer: False. Same two groups, same fitted values. The intercept becomes the other group&#x27;s mean and the slope flips sign; SE, |t| and R² are unchanged.</p></div></div>
   <div class="qz" data-l="L12" data-a="T"><p class="qz-s"><span class="qz-n">L12 · 65</span> The t-test for one coefficient in a multiple regression uses the same formula as in a simple regression: (β̂ − β₀)/SE(β̂).</p><div class="qz-b"><button type="button" data-v="T">True</button><button type="button" data-v="F">False</button><button type="button" data-v="U">Uncertain</button></div><div class="qz-x" hidden><p><b class="qz-v"></b> Answer: True. Same formula and same critical values; only the SE comes from the multiple regression.</p></div></div>
-  <div class="qz" data-l="L12" data-a="F"><p class="qz-s"><span class="qz-n">L12 · 66</span> <span class="skip">Not on the midterm</span> In Pay = β₀ + β₁Age + β₂College + β₃(Age × College), β₂ is the college pay gap at every age.</p><div class="qz-b"><button type="button" data-v="T">True</button><button type="button" data-v="F">False</button><button type="button" data-v="U">Uncertain</button></div><div class="qz-x" hidden><p><b class="qz-v"></b> Answer: False. β₂ is the gap at Age = 0. At age a the gap is β₂ + β₃a.</p></div></div>
-  <div class="qz" data-l="L12" data-a="T"><p class="qz-s"><span class="qz-n">L12 · 67</span> <span class="skip">Not on the midterm</span> In Y = β₀ + β₁D₁ + β₂D₂ + β₃(D₁ × D₂), β₃ measures how much the D₁ gap differs between D₂ = 1 and D₂ = 0.</p><div class="qz-b"><button type="button" data-v="T">True</button><button type="button" data-v="F">False</button><button type="button" data-v="U">Uncertain</button></div><div class="qz-x" hidden><p><b class="qz-v"></b> Answer: True. The D₁ gap is β₁ when D₂ = 0 and β₁ + β₃ when D₂ = 1; β₃ is the difference (a difference in differences).</p></div></div>
+  <div class="qz" data-l="L12" data-a="F"><p class="qz-s"><span class="qz-n">L12 · 66</span> <span class="pill">On the final</span> In Pay = β₀ + β₁Age + β₂College + β₃(Age × College), β₂ is the college pay gap at every age.</p><div class="qz-b"><button type="button" data-v="T">True</button><button type="button" data-v="F">False</button><button type="button" data-v="U">Uncertain</button></div><div class="qz-x" hidden><p><b class="qz-v"></b> Answer: False. β₂ is the gap at Age = 0. At age a the gap is β₂ + β₃a.</p></div></div>
+  <div class="qz" data-l="L12" data-a="T"><p class="qz-s"><span class="qz-n">L12 · 67</span> <span class="pill">On the final</span> In Y = β₀ + β₁D₁ + β₂D₂ + β₃(D₁ × D₂), β₃ measures how much the D₁ gap differs between D₂ = 1 and D₂ = 0.</p><div class="qz-b"><button type="button" data-v="T">True</button><button type="button" data-v="F">False</button><button type="button" data-v="U">Uncertain</button></div><div class="qz-x" hidden><p><b class="qz-v"></b> Answer: True. The D₁ gap is β₁ when D₂ = 0 and β₁ + β₃ when D₂ = 1; β₃ is the difference (a difference in differences).</p></div></div>
   <div class="qz" data-l="L12" data-a="F"><p class="qz-s"><span class="qz-n">L12 · 68</span> Y = β₀ + β₁X + β₂X² cannot be estimated by OLS because the model is not linear.</p><div class="qz-b"><button type="button" data-v="T">True</button><button type="button" data-v="F">False</button><button type="button" data-v="U">Uncertain</button></div><div class="qz-x" hidden><p><b class="qz-v"></b> Answer: False. OLS needs linearity in the parameters, not in X. X² is just another regressor.</p></div></div>
   <div class="qz" data-l="L12" data-a="F"><p class="qz-s"><span class="qz-n">L12 · 69</span> In the quadratic pay model, the effect of one more year of age is β̂₁ at every age.</p><div class="qz-b"><button type="button" data-v="T">True</button><button type="button" data-v="F">False</button><button type="button" data-v="U">Uncertain</button></div><div class="qz-x" hidden><p><b class="qz-v"></b> Answer: False. Age² changes too. From age a to a + 1 the change is β̂₁ + β̂₂(2a + 1).</p></div></div>
   <div class="qz" data-l="L12" data-a="T"><p class="qz-s"><span class="qz-n">L12 · 70</span> With β₁ &gt; 0 and β₂ &lt; 0 in Y = β₀ + β₁X + β₂X², Y rises then falls, peaking at X = −β₁/(2β₂).</p><div class="qz-b"><button type="button" data-v="T">True</button><button type="button" data-v="F">False</button><button type="button" data-v="U">Uncertain</button></div><div class="qz-x" hidden><p><b class="qz-v"></b> Answer: True. An upside-down parabola; set the slope β₁ + 2β₂X to zero.</p></div></div>
@@ -4007,24 +4041,24 @@ Linear regression                       Number of obs =    420
   <details><summary>If omitting W makes the short slope too large, then β₂ and cov(X, W) must both be positive.</summary><div class="body"><div class="ans"><p>False. Upward bias only needs the two signs to match: both positive or both negative.</p></div></div></details>
 </section>
 
-<footer class="small" style="padding-block:28px">Built from the ECON UN3412 Fall 2026 course files (lectures 1–12, worksheets, recitations, PS1–PS2) and your own lecture notes. Answers written with Claude as a study aid; check them against posted solutions.</footer>
+<footer class="small" style="padding-block:28px">Built from the ECON UN3412 Fall 2026 course files (Lectures 1–17, worksheets, recitations, PS1–PS4) and your own lecture notes. Answers written with Claude as a study aid; check them against posted solutions.</footer>
 </main>
 </div>
 <script>
 (function(){
-  var exam = new Date(2026, 9, 28, 14, 40);
+  var exam = new Date(2026, 11, 17, 9, 0);
   var now = new Date();
   var d = Math.ceil((exam - now) / 86400000);
   var el = document.getElementById('days');
   if (el) el.textContent = d > 0 ? d : (d === 0 ? 'Today' : 'Done');
   var boxes = document.querySelectorAll('#planlist input[type=checkbox]');
   var saved = {};
-  try { saved = JSON.parse(localStorage.getItem('un3412-plan2') || '{}'); } catch (e) {}
+  try { saved = JSON.parse(localStorage.getItem('un3412-plan-final') || '{}'); } catch (e) {}
   boxes.forEach(function(b){
     if (saved[b.id]) b.checked = true;
     b.addEventListener('change', function(){
       saved[b.id] = b.checked;
-      try { localStorage.setItem('un3412-plan2', JSON.stringify(saved)); } catch (e) {}
+      try { localStorage.setItem('un3412-plan-final', JSON.stringify(saved)); } catch (e) {}
     });
   });
   document.querySelectorAll('[data-open],[data-close]').forEach(function(btn){
