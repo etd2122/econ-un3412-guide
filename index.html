@@ -222,7 +222,8 @@ details:hover{border-color:color-mix(in srgb,var(--accent) 30%,var(--rule))}
     <li><a href="#l15"><span class="n">L15</span>Two-stage least squares</a></li>
     <li><a href="#l16"><span class="n">L16</span>Panel data, fixed effects</a></li>
     <li><a href="#l17"><span class="n">L17</span>Differences in differences</a></li>
-    <li><a href="#ahead"><span class="n">→</span>Next: DiD, many periods</a></li>
+    <li><a href="#l18"><span class="n">L18</span>DiD with many periods</a></li>
+    <li><a href="#ahead"><span class="n">→</span>Next: regression discontinuity</a></li>
   </ul>
   <h4>Answers</h4>
   <ul>
@@ -264,12 +265,12 @@ details:hover{border-color:color-mix(in srgb,var(--accent) 30%,var(--rule))}
   <h2>What to know about the final</h2>
   <ul>
     <li><b>Grade formula:</b> \(CG = 0.1\,PS + 0.4\min\{MT,FI\} + 0.5\max\{MT,FI\}\). The better of the midterm and final counts 50%, the other 40%, so a strong final can outweigh a weak midterm.</li>
-    <li><b>Final material:</b> Lectures 11–17 (multiple regression onward): F-tests and interactions, binary outcomes, IV and 2SLS, panel data and fixed effects, differences in differences. Readings S&amp;W ch. 10–14 and Mastering 'Metrics ch. 3–5. Confirm with Prof. Otero whether earlier material is tested directly.</li>
+    <li><b>Final material:</b> Lectures 11 onward (multiple regression onward): F-tests and interactions, binary outcomes, IV and 2SLS, panel data and fixed effects, differences in differences (Lectures 17–18), and regression discontinuity (Mon Dec 7). Readings S&amp;W ch. 10–14 and Mastering 'Metrics ch. 3–5. Confirm with Prof. Otero whether earlier material is tested directly.</li>
     <li><b>No AI on exams.</b> The syllabus warns that some exam questions may look like problem-set questions. Work the problem-set answers on this page yourself before reading them.</li>
     <li><b>What the course rewards:</b> reading regression output, interpreting coefficients in words with units, computing t-stats, p-values and CIs by hand, and deciding whether a comparison is causal (selection bias, \(E[u_i\mid X_i]=0\)).</li>
     <li><b>Bring the critical values in your head:</b> 1.645 (10%), 1.96 (5%), 2.576 (1%). Know \(\Phi(1.96)=0.975\), \(\Phi(1.645)=0.95\), \(\Phi(1)=0.841\), \(\Phi(2)=0.977\).</li>
   </ul>
-  <div class="callout"><p><b>Concepts over math.</b> The exam leans on understanding, not computation. Start with <a href="#story">"The one story"</a>, which connects every lecture, then use the "In plain words" boxes and concept checks. Notes cover Lectures 1–17; <a href="#ahead">"Still to come"</a> previews the next lecture. For the final, drill the <a href="#finalmc">final multiple choice</a> and its <b>Which test?</b> filter.</p></div>
+  <div class="callout"><p><b>Concepts over math.</b> The exam leans on understanding, not computation. Start with <a href="#story">"The one story"</a>, which connects every lecture, then use the "In plain words" boxes and concept checks. Notes cover Lectures 1–18; <a href="#ahead">"Still to come"</a> previews the next lecture. For the final, drill the <a href="#finalmc">final multiple choice</a> and its <b>Which test?</b> filter.</p></div>
 </section>
 
 <section class="block" id="plan">
@@ -279,7 +280,7 @@ details:hover{border-color:color-mix(in srgb,var(--accent) 30%,var(--rule))}
     <label><input type="checkbox" id="g1"><span class="d">Wed Dec 2 · 1.5h</span><span><span class="phase ph1">Notes</span> Block 1, Lectures 11–12: multiple regression, the dummy variable trap, F-tests for joint nulls, interactions (difference in <b>gaps</b> vs difference in <b>slopes</b>), polynomials. Write a 1-page summary and do the concept checks.</span></label>
     <label><input type="checkbox" id="g2"><span class="d">Thu Dec 3 · 1.5h</span><span><span class="phase ph1">Notes</span> Block 2, Lectures 13–14: LPM, probit, logit, then IV. Work the examples: turn a probit index into a probability, read LPM coefficients as percentage points, write the first stage and reduced form.</span></label>
     <label><input type="checkbox" id="g3"><span class="d">Fri Dec 4 · 1.5h</span><span><span class="phase ph2">Practice sets</span> Finish and submit <b>Problem Set 4</b> (due 11:59pm). Use the <a href="#ps4">PS4 concept checks</a> to confirm the tool and formula for each part.</span></label>
-    <label><input type="checkbox" id="g4"><span class="d">Sat Dec 5 · 3h</span><span><span class="phase ph1">Notes</span> Block 3, finish all new material: Lecture 15 (2SLS, first-stage F &gt; 10), Lecture 16 (fixed effects), Lecture 17 (diff-in-diff). Then read <a href="#story">"The one story"</a> and say out loud what counterfactual each tool uses. Add the Dec 2 and Dec 7 lectures here when posted.</span></label>
+    <label><input type="checkbox" id="g4"><span class="d">Sat Dec 5 · 3h</span><span><span class="phase ph1">Notes</span> Block 3, finish all new material: Lecture 15 (2SLS, first-stage F &gt; 10), Lecture 16 (fixed effects), Lecture 17 (diff-in-diff), <a href="#l18">Lecture 18</a> (diff-in-diff with many periods: pre-trends and the event-study figure). Then read <a href="#story">"The one story"</a> and say out loud what counterfactual each tool uses. Lecture 19 (Dec 7, regression discontinuity) gets added when posted.</span></label>
     <label><input type="checkbox" id="g5"><span class="d">Sun Dec 6 · 2.5h</span><span><span class="phase ph2">Practice sets</span> Practice problems on the new topics: Worksheets 13–16 without peeking, check against the solutions, redo every miss. Then start the problem set due Wed Dec 9.</span></label>
     <label><input type="checkbox" id="g6"><span class="d">Wed Dec 9 · 1.5h</span><span><span class="phase ph2">Practice sets</span> Finish and submit the problem set (due today). Dutch final was yesterday, so this is your first Econ block back.</span></label>
     <label><input type="checkbox" id="g7"><span class="d">Fri Dec 11 · 1.5h</span><span><span class="phase ph2">Practice sets</span> Write your cheat sheet: handwritten, 1 page, formulas only. Build it from the <a href="#formulas">formula sheet</a>; if you can't explain a line, it goes on your weak-topic list.</span></label>
@@ -364,6 +365,11 @@ details:hover{border-color:color-mix(in srgb,var(--accent) 30%,var(--rule))}
       <p>\(\hat d^{DiD}=\Delta\bar Y_T-\Delta\bar Y_C\) (change in treated − change in control)</p>
       <p>Regression: the coefficient on \(Treat\times Post\) is the DiD</p>
       <p>Card–Krueger: (21.03 − 20.44) − (21.17 − 23.33) = 2.75 (SE 1.31)</p></div>
+    <div class="card"><h4>Final · DiD with many periods (L18)</h4>
+      <p>Event study: \(Y_{it}=\beta_0+\beta_1T_i+\sum_{k\neq k_0}\gamma_kYear^k_t+\sum_{k\neq k_0}\delta_k(T_i\times Year^k_t)+u_{it}\)</p>
+      <p>\(\hat\delta_k\) = DiD of year k vs reference year \(k_0\) (last pre-policy year). Pre-policy \(\hat\delta_k\approx0\) supports parallel trends</p>
+      <p>Two-way FE: \(Y_{it}=\alpha_i+\lambda_t+\beta D_{it}+u_{it}\); \(\hat\beta\) ≈ avg post dot − avg pre dot</p>
+      <p>SE from a 95% CI: (upper − lower)/(2×1.96). Facebook: 0.21 SD, CI 0.09–0.33, SE ≈ 0.061, t ≈ 3.4</p></div>
   </div>
 </section>
 
@@ -545,6 +551,7 @@ Residuals 17868 1.2812e+13 7.1702e+08</code></pre>
     <div class="stop"><p class="sl">L15 · Two-stage least squares</p><p>2SLS does the IV calculation for any instrument and with controls: predict X from Z, then regress Y on the prediction. Weak instruments (first-stage F below 10) make the estimate unreliable.</p></div>
     <div class="stop"><p class="sl">L16 · Watch the same units over time</p><p>With panel data, entity fixed effects remove everything about a unit that never changes, measured or not; time fixed effects remove shocks common to everyone. What's left in u is anything that varies by unit <i>and</i> over time.</p></div>
     <div class="stop"><p class="sl">L17 · Differences in differences</p><p>When a policy changes for one group and not another, the control group's change stands in for what the treated group would have done. Valid if the two would have moved in parallel (parallel trends). New Jersey's minimum wage: +2.75 workers per restaurant relative to Pennsylvania.</p></div>
+    <div class="stop"><p class="sl">L18 · Checking parallel trends</p><p>Parallel trends can never be tested for the policy period, but with several years before the policy you can compute a DiD for each one. If those sit at zero and the estimates jump exactly when the policy arrives, the assumption is believable. Facebook's rollout across colleges: poor mental health rose 0.21 SD at the first colleges relative to the last.</p></div>
   </div>
   <div class="tip"><p>Almost any concept question can be answered by asking three things in order: (1) What is being compared? (2) What else differs between the groups being compared (what is in u)? (3) Does that make the estimate too big or too small?</p></div>
 </section>
@@ -2246,7 +2253,7 @@ wald(tw, "year")</code></pre>
 </section>
 
 <section class="block" id="l17">
-  <p class="eyebrow">Lecture 17 · Mon Nov 30 · Final material <span class="pill">New</span></p>
+  <p class="eyebrow">Lecture 17 · Mon Nov 30 · Final material</p>
   <h2>Differences in differences</h2>
   <p class="lede">Lecture 16 removed anything constant about a unit and anything common to a period. Differences in differences (DiD) uses that same logic when a policy changes for one group and not another. The running question: does a higher minimum wage cost jobs? The study is Card and Krueger (1994), and the reading is Mastering 'Metrics ch. 5.</p>
 
@@ -2493,14 +2500,415 @@ coeftest(ch, vcov = vcovHC(ch, type = "HC1"))</code></pre>
   <details><summary>How is DiD related to Lecture 16's fixed effects?</summary><div class="body"><div class="ans"><p>DiD with two groups and two periods is a two-way FE regression: unit FE (α_i) absorb the NJ dummy, and time FE (λ_t) are the Post dummy. The treatment variable NJ × Post varies across units <b>and</b> over time, which is exactly what FE can identify. Taking each restaurant's change gives the same β̂₃.</p></div></div></details>
 </section>
 
+<section class="block" id="l18">
+  <p class="eyebrow">Lecture 18 · Wed Dec 2 · Final material <span class="pill">New</span></p>
+  <h2>Differences in differences with many periods: Facebook and mental health</h2>
+  <p class="lede">Lecture 17 had one period before the policy, so parallel trends could not even be checked. Today the data start four years before the policy. That lets us run the check Card and Krueger couldn't: compute a DiD estimate for each year and see whether the years before the policy sit at zero. The running question: did Facebook make college students' mental health worse? The study is Braghieri, Levy and Makarin (2022, <i>American Economic Review</i>), and the reading is Mastering 'Metrics ch. 5.</p>
+
+  <div class="journey">
+  <div class="stop"><p class="sl">Stop 1 · Does social media harm mental health?</p>
+    <p><b>The trend.</b> In the National Survey on Drug Use and Health, the share of 18–23-year-olds with a major depressive episode in the past year rose from about <b>8% in 2008 to about 15% in 2019</b>. For people 50 and over the line is flat. Those are the years social media spread among the young.</p>
+    <p><b>The tempting conclusion.</b> Two facts point the same way: young people's mental health worsened as social media spread, and in surveys, people who spend more time on social media report worse mental health.</p>
+    <details><summary>Slide question: does this show that social media harms mental health?</summary><div class="body"><div class="ans"><p><b>No.</b> Both facts are associations. The arrow can run backwards: someone who is <b>feeling low</b> may spend more time scrolling. And a third thing W can drive both: <b>a breakup</b> makes you sadder and also changes how you use social media. This is the omitted-variable problem from Lecture 10 and the selection problem from Lecture 5.</p></div></div></details>
+    <details><summary>Slide question: what experiment would measure the effect of social media on mental health?</summary><div class="body"><div class="ans"><p>A <b>lottery for access</b>: randomly give some people social media and not others, then compare their mental health. The lottery makes access unrelated to everything else that drives mental health. Nobody ran that lottery, so we look for a case where access arrived at some places earlier than others <b>for reasons unrelated to how people felt</b>.</p></div></div></details>
+    <p><b>The natural experiment: Facebook's rollout.</b> "Thefacebook" opened at Harvard on <b>February 4, 2004</b>, as a directory of profiles open to <b>one college at a time</b>. Signing up needed an email address from a college on the list. Columbia was college number 2 (February 25).</p>
+    <div class="tw"><table><tr><th>Date</th><th>Colleges with Facebook</th></tr>
+    <tr><td>June 2004</td><td>37</td></tr><tr><td>December 2004</td><td>294</td></tr><tr><td>May 2005</td><td>775</td></tr></table></div>
+    <p class="small">By September 2005 there were 86 accounts per 100 undergraduates at the first 100 colleges. So when Facebook arrived at a college, most students joined.</p>
+    <details><summary>Slide question: why does this help us learn about social media and mental health?</summary><div class="body"><div class="ans"><p>Facebook reached some colleges <b>more than a year before others</b>, and the order came from Facebook's expansion plan, not from how students at each college were feeling. That gives a group that got social media and a group that didn't yet, at the same moment in time.</p></div></div></details>
+    <p><b>The two groups.</b></p>
+    <div class="tw"><table><tr><th>Who has Facebook?</th><th>First colleges (treatment)</th><th>Last colleges (control)</th></tr>
+    <tr><td>2003</td><td>no</td><td>no</td></tr>
+    <tr><td>2004</td><td><b>yes</b> (spring 2004)</td><td>no (not until 2005)</td></tr></table></div>
+    <p>In 2003 neither group has it. In 2004 they differ in exactly one obvious way. That's the same 2×2 layout as New Jersey and Pennsylvania.</p>
+    <p><b>The data.</b> The National College Health Assessment (NCHA): about <b>430,000 student responses</b> in 17 survey waves, spring 2000 to spring 2008. Students say whether, in the last year, they felt hopeless, overwhelmed, very sad, or so depressed it was hard to function. The answers are combined into an <b>index of poor mental health</b>, scaled so that before Facebook it has <b>mean 0 and standard deviation 1</b>. <b>Higher means worse.</b> 40 of the first colleges and 136 of the last colleges are in the survey.</p>
+    <div class="plain"><p class="ph">In plain words</p><p>Because the index is standardized, every estimate today is in <b>standard deviations</b>. An effect of 0.21 means the average student moved 0.21 of a standard deviation toward worse mental health. Units matter for interpretation, as in every lecture.</p></div>
+  </div>
+
+  <div class="stop"><p class="sl">Stop 2 · The differences-in-differences estimate</p>
+    <p>Exactly the Lecture 17 recipe, with 2003 as "before" and 2004 as "after":</p>
+    \[\hat d^{\,DiD}=\underbrace{(\bar Y_{first,2004}-\bar Y_{first,2003})}_{\text{① change at the first colleges}}-\underbrace{(\bar Y_{last,2004}-\bar Y_{last,2003})}_{\text{② change at the last colleges}}=0.21\]
+    <ul>
+      <li>① contains the effect of Facebook <b>plus</b> everything else that changed for students between 2003 and 2004.</li>
+      <li>② contains <b>only</b> everything else, because the last colleges had no Facebook in either year.</li>
+      <li>So ② stands in for the <b>counterfactual</b>: the change at the first colleges if Facebook had not arrived. Subtracting it leaves the effect.</li>
+    </ul>
+    <p><b>Reading the number.</b> The index of poor mental health rose by <b>0.21 standard deviations more</b> at the first colleges than at the last.</p>
+    <details><summary>Slide question: the first colleges are more selective (93% have top incoming test scores, against 7% of the last). Does that bias the estimate?</summary><div class="body"><div class="ans"><p><b>Not by itself.</b> A difference in <b>levels</b> that stays constant over time cancels when you take each group's change. That's the Lecture 17 lesson: "NJ always had higher taxes" didn't bias Card and Krueger.</p><p>It biases the estimate only if selectivity makes mental health <b>change differently</b> between 2003 and 2004, for example if stress at selective colleges was rising faster anyway. Then that faster trend gets counted as the effect of Facebook. Whether that happened is exactly the parallel trends question (Stop 3).</p></div></div></details>
+  </div>
+
+  <div class="stop"><p class="sl">Stop 3 · Can we believe parallel trends?</p>
+    <div class="callout"><p><b>Parallel trends.</b> Without Facebook, the mental health of students at the first colleges would have <b>changed by as much as</b> it did at the last colleges.</p></div>
+    <ul>
+      <li>0.21 is the effect of Facebook <b>only if</b> this holds.</li>
+      <li>It is a statement about the first colleges in 2004 <b>without</b> Facebook. Nobody observes that world.</li>
+    </ul>
+    <details><summary>Slide question: with data for 2003 and 2004 only, can we test the assumption?</summary><div class="body"><div class="ans"><p><b>No.</b> With two periods, all four averages are used up making the estimate. There is nothing left over to check. That was Card and Krueger's situation in Lecture 17.</p></div></div></details>
+    <p><b>The years before Facebook.</b> The survey starts in 2000, so we see both groups <b>without Facebook for four years</b>:</p>
+    <div class="tw"><table><tr><th></th><th>2000</th><th>2001</th><th>2002</th><th>2003</th><th>2004</th></tr>
+    <tr><td>First colleges</td><td>no</td><td>no</td><td>no</td><td>no</td><td><b>Facebook</b></td></tr>
+    <tr><td>Last colleges</td><td>no</td><td>no</td><td>no</td><td>no</td><td>no</td></tr></table></div>
+    <p>Idea: compute a DiD estimate for <b>2002 against 2003</b>, exactly as we did for 2004 against 2003.</p>
+    \[\hat d_{2002}=(\bar Y_{first,2002}-\bar Y_{first,2003})-(\bar Y_{last,2002}-\bar Y_{last,2003})\]
+    <details><summary>Slide question: if the two groups move in parallel when neither has Facebook, what should that estimate be?</summary><div class="body"><div class="ans"><p><b>Zero</b> (up to sampling noise). Nobody had Facebook in 2002 or 2003, so there's no effect to find. If the groups moved together, the two changes are equal and their difference is zero. A pre-period DiD that is far from zero means the groups were already drifting apart without any treatment.</p></div></div></details>
+    <p><b>One estimate for each year</b> (this picture is called an <b>event study</b>). Each dot is a DiD estimate against <b>2003</b>, the last year before Facebook. Bars are 95% confidence intervals.</p>
+    <figure style="margin:12px 0">
+<svg viewBox="0 0 520 290" width="520" height="290" role="img" aria-label="Event study. DiD estimates for each year against 2003 with 95% confidence intervals. 2000: -0.02, 2001: 0.03, 2002: 0.01, all intervals covering zero. 2003 is fixed at 0. After Facebook arrives at the first colleges: 2004: 0.21 (0.09 to 0.33), 2005: 0.29." style="max-width:100%;height:auto">
+<rect x="65" y="30.0" width="266.0" height="220.0" fill="var(--tip)" opacity="0.08"/>
+<rect x="339.0" y="30.0" width="126.0" height="220.0" fill="var(--accent)" opacity="0.08"/>
+<g font-size="11" fill="var(--muted)">
+<line x1="65" y1="250.0" x2="465" y2="250.0" stroke="var(--rule)" stroke-width="0.6" stroke-dasharray="2 4"/>
+<text x="60" y="254.0" text-anchor="end">−0.4</text>
+<line x1="65" y1="206.0" x2="465" y2="206.0" stroke="var(--rule)" stroke-width="0.6" stroke-dasharray="2 4"/>
+<text x="60" y="210.0" text-anchor="end">−0.2</text>
+<line x1="65" y1="162.0" x2="465" y2="162.0" stroke="var(--rule)" stroke-width="1.4"/>
+<text x="60" y="166.0" text-anchor="end">0.0</text>
+<line x1="65" y1="118.0" x2="465" y2="118.0" stroke="var(--rule)" stroke-width="0.6" stroke-dasharray="2 4"/>
+<text x="60" y="122.0" text-anchor="end">0.2</text>
+<line x1="65" y1="74.0" x2="465" y2="74.0" stroke="var(--rule)" stroke-width="0.6" stroke-dasharray="2 4"/>
+<text x="60" y="78.0" text-anchor="end">0.4</text>
+<line x1="65" y1="30.0" x2="465" y2="30.0" stroke="var(--rule)" stroke-width="0.6" stroke-dasharray="2 4"/>
+<text x="60" y="34.0" text-anchor="end">0.6</text>
+<text x="90" y="270.0" text-anchor="middle">2000</text>
+<text x="160" y="270.0" text-anchor="middle">2001</text>
+<text x="230" y="270.0" text-anchor="middle">2002</text>
+<text x="300" y="270.0" text-anchor="middle">2003</text>
+<text x="370" y="270.0" text-anchor="middle">2004</text>
+<text x="440" y="270.0" text-anchor="middle">2005</text>
+<text x="14" y="140.0" transform="rotate(-90 14,140.0)" text-anchor="middle">first minus last, relative to 2003</text>
+</g>
+<line x1="335.0" y1="30.0" x2="335.0" y2="250.0" stroke="var(--fixc)" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="75" y="41.0" font-size="11" fill="var(--tip)" font-weight="700">nobody has Facebook:</text>
+<text x="75" y="55.0" font-size="11" fill="var(--tip)">a check on the assumption</text>
+<text x="345.0" y="223.6" font-size="11" fill="var(--fixc)" font-weight="700">first colleges have</text>
+<text x="345.0" y="237.6" font-size="11" fill="var(--fixc)" font-weight="700">Facebook: effects</text>
+<line x1="90" y1="135.6" x2="90" y2="197.2" stroke="var(--accent)" stroke-width="1.6"/>
+<line x1="85" y1="197.2" x2="95" y2="197.2" stroke="var(--accent)" stroke-width="1.6"/>
+<line x1="85" y1="135.6" x2="95" y2="135.6" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="90" cy="166.4" r="5" fill="var(--accent)"/>
+<line x1="160" y1="124.6" x2="160" y2="184.0" stroke="var(--accent)" stroke-width="1.6"/>
+<line x1="155" y1="184.0" x2="165" y2="184.0" stroke="var(--accent)" stroke-width="1.6"/>
+<line x1="155" y1="124.6" x2="165" y2="124.6" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="160" cy="155.4" r="5" fill="var(--accent)"/>
+<line x1="230" y1="140.0" x2="230" y2="177.4" stroke="var(--accent)" stroke-width="1.6"/>
+<line x1="225" y1="177.4" x2="235" y2="177.4" stroke="var(--accent)" stroke-width="1.6"/>
+<line x1="225" y1="140.0" x2="235" y2="140.0" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="230" cy="159.8" r="5" fill="var(--accent)"/>
+<circle cx="300" cy="162.0" r="5" fill="var(--accent)"/>
+<line x1="370" y1="89.4" x2="370" y2="142.2" stroke="var(--accent)" stroke-width="1.6"/>
+<line x1="365" y1="142.2" x2="375" y2="142.2" stroke="var(--accent)" stroke-width="1.6"/>
+<line x1="365" y1="89.4" x2="375" y2="89.4" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="370" cy="115.8" r="5" fill="var(--accent)"/>
+<line x1="440" y1="60.8" x2="440" y2="135.6" stroke="var(--accent)" stroke-width="1.6"/>
+<line x1="435" y1="135.6" x2="445" y2="135.6" stroke="var(--accent)" stroke-width="1.6"/>
+<line x1="435" y1="60.8" x2="445" y2="60.8" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="440" cy="98.2" r="5" fill="var(--accent)"/>
+<text x="379" y="119.8" font-size="11" fill="var(--accent)" font-weight="700">0.21</text>
+<text x="449" y="102.2" font-size="11" fill="var(--accent)" font-weight="700">0.29</text>
+<text x="239" y="153.8" font-size="11" fill="var(--accent)">0.01</text>
+</svg>
+    <figcaption class="small">Redrawn from the slide (adapted for teaching from Braghieri, Levy and Makarin 2022, online appendix Figure A.4; the years before 2004 are simplified). 2003 is 0 by construction: every year is compared with it, so it has no interval. Pre-period dots: 2000 −0.02, 2001 0.03, 2002 0.01. Post-period dots: 2004 0.21, 2005 0.29.</figcaption></figure>
+    <details><summary>Slide question: what do the dots before 2004 say?</summary><div class="body"><div class="ans"><p>They're all <b>close to zero</b> and every interval covers zero. When neither group had Facebook, the first and last colleges moved together. That's what parallel trends needs, so it <b>supports</b> the assumption.</p></div></div></details>
+    <details><summary>Slide question: and from 2004 on?</summary><div class="body"><div class="ans"><p>The dots <b>jump up exactly when Facebook arrives</b>: 0.21 in 2004 and 0.29 in 2005, and both intervals exclude zero. Mental health worsened at the first colleges relative to the last, and the gap grew in the second year. A jump timed exactly at the policy, after a flat line, is the pattern you hope to see.</p></div></div></details>
+
+    <p><b>What a failed check looks like</b> (a made-up example):</p>
+    <figure style="margin:12px 0">
+<svg viewBox="0 0 520 290" width="520" height="290" role="img" aria-label="Made-up failed check. Treatment minus control relative to 2003 rises steadily by 0.10 a year: -0.30 in 2000, -0.20, -0.10, 0 in 2003, then 0.10 in 2004 and 0.20 in 2005 after the policy. A dotted straight line runs through all the points." style="max-width:100%;height:auto">
+<g font-size="11" fill="var(--muted)">
+<line x1="65" y1="250.0" x2="465" y2="250.0" stroke="var(--rule)" stroke-width="0.6" stroke-dasharray="2 4"/>
+<text x="60" y="254.0" text-anchor="end">−0.4</text>
+<line x1="65" y1="206.0" x2="465" y2="206.0" stroke="var(--rule)" stroke-width="0.6" stroke-dasharray="2 4"/>
+<text x="60" y="210.0" text-anchor="end">−0.2</text>
+<line x1="65" y1="162.0" x2="465" y2="162.0" stroke="var(--rule)" stroke-width="1.4"/>
+<text x="60" y="166.0" text-anchor="end">0.0</text>
+<line x1="65" y1="118.0" x2="465" y2="118.0" stroke="var(--rule)" stroke-width="0.6" stroke-dasharray="2 4"/>
+<text x="60" y="122.0" text-anchor="end">0.2</text>
+<line x1="65" y1="74.0" x2="465" y2="74.0" stroke="var(--rule)" stroke-width="0.6" stroke-dasharray="2 4"/>
+<text x="60" y="78.0" text-anchor="end">0.4</text>
+<line x1="65" y1="30.0" x2="465" y2="30.0" stroke="var(--rule)" stroke-width="0.6" stroke-dasharray="2 4"/>
+<text x="60" y="34.0" text-anchor="end">0.6</text>
+<text x="90" y="270.0" text-anchor="middle">2000</text>
+<text x="160" y="270.0" text-anchor="middle">2001</text>
+<text x="230" y="270.0" text-anchor="middle">2002</text>
+<text x="300" y="270.0" text-anchor="middle">2003</text>
+<text x="370" y="270.0" text-anchor="middle">2004</text>
+<text x="440" y="270.0" text-anchor="middle">2005</text>
+<text x="14" y="140.0" transform="rotate(-90 14,140.0)" text-anchor="middle">treatment minus control, relative to 2003</text>
+</g>
+<line x1="75" y1="231.3" x2="455" y2="114.7" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="2 4"/>
+<line x1="335.0" y1="30.0" x2="335.0" y2="250.0" stroke="var(--fixc)" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="343.0" y="234.6" font-size="11" fill="var(--fixc)" font-weight="700">policy</text>
+<line x1="90" y1="212.6" x2="90" y2="243.4" stroke="var(--tip)" stroke-width="1.6"/>
+<line x1="85" y1="243.4" x2="95" y2="243.4" stroke="var(--tip)" stroke-width="1.6"/>
+<line x1="85" y1="212.6" x2="95" y2="212.6" stroke="var(--tip)" stroke-width="1.6"/>
+<circle cx="90" cy="228.0" r="5" fill="var(--tip)"/>
+<line x1="160" y1="190.6" x2="160" y2="221.4" stroke="var(--tip)" stroke-width="1.6"/>
+<line x1="155" y1="221.4" x2="165" y2="221.4" stroke="var(--tip)" stroke-width="1.6"/>
+<line x1="155" y1="190.6" x2="165" y2="190.6" stroke="var(--tip)" stroke-width="1.6"/>
+<circle cx="160" cy="206.0" r="5" fill="var(--tip)"/>
+<line x1="230" y1="168.6" x2="230" y2="199.4" stroke="var(--tip)" stroke-width="1.6"/>
+<line x1="225" y1="199.4" x2="235" y2="199.4" stroke="var(--tip)" stroke-width="1.6"/>
+<line x1="225" y1="168.6" x2="235" y2="168.6" stroke="var(--tip)" stroke-width="1.6"/>
+<circle cx="230" cy="184.0" r="5" fill="var(--tip)"/>
+<circle cx="300" cy="162.0" r="5" fill="var(--tip)"/>
+<line x1="370" y1="124.6" x2="370" y2="155.4" stroke="var(--tip)" stroke-width="1.6"/>
+<line x1="365" y1="155.4" x2="375" y2="155.4" stroke="var(--tip)" stroke-width="1.6"/>
+<line x1="365" y1="124.6" x2="375" y2="124.6" stroke="var(--tip)" stroke-width="1.6"/>
+<circle cx="370" cy="140.0" r="5" fill="var(--tip)"/>
+<line x1="440" y1="102.6" x2="440" y2="133.4" stroke="var(--tip)" stroke-width="1.6"/>
+<line x1="435" y1="133.4" x2="445" y2="133.4" stroke="var(--tip)" stroke-width="1.6"/>
+<line x1="435" y1="102.6" x2="445" y2="102.6" stroke="var(--tip)" stroke-width="1.6"/>
+<circle cx="440" cy="118.0" r="5" fill="var(--tip)"/>
+<text x="379" y="156.0" font-size="11" fill="var(--tip)" font-weight="700">0.10</text>
+<text x="75" y="52.0" font-size="11" fill="var(--muted)">a trend that was already there</text>
+</svg>
+    <figcaption class="small">Redrawn from the slide's made-up example. The dots climb by about 0.10 a year <b>before</b> the policy and keep climbing at the same rate after it.</figcaption></figure>
+    <details><summary>Slide question: a policy starts in 2004. The estimate for 2004 against 2003 is 0.10, and its interval excludes zero. Is 0.10 the effect of the policy?</summary><div class="body"><div class="ans"><p><b>No.</b> The treatment group was already gaining about 0.10 a year on the control group from 2000 to 2003, with no policy. 2004 just continues that line. The best guess of the effect is about <b>zero</b>: no break at the policy date. The 0.10 is the pre-existing trend.</p><p>The key point from the slide: <b>with 2003 and 2004 alone, this case and the Facebook figure look the same</b> (a significant positive estimate). Only the earlier years tell them apart.</p></div></div></details>
+
+    <p><b>What the earlier years can and cannot show.</b></p>
+    <div class="tw"><table><tr><th>The pre-period check…</th><th>Why</th></tr>
+    <tr><td><b>can</b> support parallel trends</td><td>dots near zero before the policy mean the groups moved together while neither was treated</td></tr>
+    <tr><td><b>cannot prove</b> it</td><td>the assumption is about 2004; the check uses 2000–2003. A change that <b>starts in 2004</b> leaves no trace before 2004</td></tr>
+    <tr><td><b>can mislead</b> if the intervals are wide</td><td>wide confidence intervals before the policy can hide a real trend. "Not significant" isn't "zero"</td></tr></table></div>
+    <details><summary>Slide question: suppose the first colleges all tightened their grading in 2004. Would the dots before 2004 reveal it?</summary><div class="body"><div class="ans"><p><b>No.</b> The grading change starts in 2004, the same year as Facebook. The pre-period dots would still sit at zero, and the 2004 dot would mix the effect of Facebook with the effect of harsher grading. The pre-trend check can only catch differences that were <b>already going on</b> before the policy.</p></div></div></details>
+
+    <div class="tip"><p><b>Your turn (from the slides).</b> 2004: 0.21, 95% CI 0.09 to 0.33. 2002: 0.01, 95% CI −0.07 to 0.10. (a) What is the SE of the 2004 estimate? (b) Test that Facebook had no effect in 2004. (c) What does the 2002 dot tell you?</p></div>
+    <details><summary>Concept check first: which tools does this need?</summary><div class="body"><div class="ans"><p>(a) A 95% CI is estimate ± 1.96·SE, so its <b>width is 2 × 1.96 × SE</b>. (b) A t-test: t = (estimate − 0)/SE, compared with 1.96; or check whether the CI contains 0 (same decision at 5%). (c) What a pre-period DiD should equal under parallel trends.</p></div></div></details>
+    <details><summary>Worked answer</summary><div class="body"><div class="ans"><p><b>(a)</b> SE = (0.33 − 0.09) / (2 × 1.96) = 0.24 / 3.92 ≈ <b>0.061</b>.</p><p><b>(b)</b> t = 0.21 / 0.061 ≈ <b>3.4 &gt; 1.96</b>, so reject "no effect in 2004" at 5% (also at 1%, since 3.4 &gt; 2.576). Equivalently, the 95% CI [0.09, 0.33] excludes 0.</p><p><b>(c)</b> 0.01 is tiny and its CI covers 0 (SE ≈ 0.17/3.92 ≈ 0.043, t ≈ 0.2). Between 2002 and 2003, before Facebook, the two groups changed by about the same amount. That supports parallel trends, but it doesn't prove it for 2004.</p></div></div></details>
+  </div>
+
+  <div class="stop"><p class="sl">Stop 4 · A regression with many periods</p>
+    <p><b>Two years: the coefficient on the product</b> (the Lecture 17 regression, with First and Post):</p>
+    \[Index_{it}=\beta_0+\beta_1First_i+\beta_2Post_t+\beta_3(First_i\times Post_t)+u_{it}\]
+<pre><code>* Stata
+keep if year == 2003 | year == 2004
+generate post = year == 2004
+generate first_post = first*post
+regress index first post first_post, vce(cluster college)
+
+# R
+library(lmtest); library(sandwich)
+d &lt;- subset(ncha, year %in% c(2003, 2004))
+d$post &lt;- as.numeric(d$year == 2004)
+dd &lt;- lm(index ~ first + post + first:post, data = d)
+coeftest(dd, vcov = vcovCL(dd, cluster = ~college))</code></pre>
+    <details><summary>Slide question: what does each coefficient measure?</summary><div class="body"><div class="ans">
+      <div class="tw"><table><tr><th>Coefficient</th><th>Meaning</th></tr>
+      <tr><td>β₀</td><td>average index at the <b>last</b> colleges in <b>2003</b></td></tr>
+      <tr><td>β₁</td><td>gap, first minus last, in <b>2003</b> (before Facebook)</td></tr>
+      <tr><td>β₂</td><td>change 2003→2004 at the <b>last</b> colleges: the counterfactual change</td></tr>
+      <tr><td><b>β₃</b></td><td><b>the DiD estimate, 0.21</b>: the change at the first colleges minus the change at the last</td></tr></table></div>
+      <p>Same four-cell logic as <a href="#l17">Lecture 17, Stop 5</a>. Only β₃ is the effect.</p></div></div></details>
+    <p><b>Why cluster by college?</b> The treatment is assigned to whole colleges, and students at the same college share shocks (a tough semester, a campus tragedy, a new counseling center). Their errors are correlated, so the 430,000 responses are not 430,000 independent pieces of information. Clustering by college treats the <b>colleges</b> as the independent units.</p>
+
+    <p><b>All years: one product for each year.</b> Replace the single Post dummy with a dummy for every year, and interact each with First:</p>
+    \[Index_{it}=\beta_0+\beta_1First_i+\sum_{k\neq2003}\gamma_k\,Year^k_t+\sum_{k\neq2003}\delta_k\,(First_i\times Year^k_t)+u_{it}\]
+    <ul>
+      <li>\(Year^k_t\) = 1 if the survey is from year k. One dummy for each year <b>except 2003</b>.</li>
+      <li>2003 has no dummy. It's the <b>reference year</b> every other year is compared with (the dummy-variable trap from Lecture 11).</li>
+      <li>\(\gamma_k\): change from 2003 to year k at the <b>last</b> colleges. \(\delta_k\): how much more the <b>first</b> colleges changed from 2003 to year k.</li>
+    </ul>
+<pre><code>* Stata  (ib2003 makes 2003 the base year)
+regress index i.first##ib2003.year, vce(cluster college)
+
+# R
+ncha$year &lt;- relevel(factor(ncha$year), ref = "2003")
+ev &lt;- lm(index ~ first * year, data = ncha)
+coeftest(ev, vcov = vcovCL(ev, cluster = ~college))</code></pre>
+    <details><summary>Slide question: what is δ₂₀₀₄? What is δ₂₀₀₂?</summary><div class="body"><div class="ans"><p><b>δ₂₀₀₄</b> is the DiD of 2004 against 2003: <b>0.21</b>, the effect estimate. <b>δ₂₀₀₂</b> is the DiD of 2002 against 2003: <b>0.01</b>, a pre-trend check (a "placebo" estimate, since nobody had Facebook in either year). <b>The dots in the event-study figure are exactly the δ̂ₖ</b>, each with its clustered 95% CI.</p></div></div></details>
+
+    <p><b>College and year fixed effects: one coefficient.</b></p>
+    \[Index_{it}=\alpha_i+\lambda_t+\beta\,Facebook_{it}+u_{it}\]
+    <ul>
+      <li>\(\alpha_i\): one intercept for each <b>college</b> (absorbs everything constant about a college, such as selectivity). \(\lambda_t\): one for each <b>year</b> (absorbs shocks common to all colleges).</li>
+      <li>\(Facebook_{it}\) = 1 at the first colleges <b>from 2004 on</b>, 0 otherwise. It is First × Post.</li>
+    </ul>
+<pre><code>* Stata
+areg index facebook i.year, absorb(college) vce(cluster college)
+
+# R
+fe &lt;- lm(index ~ facebook + factor(year) + factor(college), data = ncha)
+vc &lt;- vcovCL(fe, cluster = ~college)
+coeftest(fe, vcov = vc)["facebook", ]</code></pre>
+    <details><summary>Slide question: with 2003 and 2004 alone, what is β̂?</summary><div class="body"><div class="ans"><p><b>0.21.</b> With two groups and two periods, two-way FE is the same as the two-dummies-and-product regression (<a href="#l17">Lecture 17, Stop 6</a>). β̂ = β̂₃ = the DiD.</p></div></div></details>
+    <details><summary>Slide question: and with every year from 2000 to 2005?</summary><div class="body"><div class="ans"><p><b>0.245.</b> With many years, β̂ compares the <b>average</b> first-minus-last gap after Facebook with the <b>average</b> gap before:</p>
+      \[\hat\beta=\underbrace{\tfrac{0.21+0.29}{2}}_{\text{average dot after}=0.25}-\underbrace{\tfrac{-0.02+0.03+0.01+0}{4}}_{\text{average dot before}=0.005}=0.245\]
+      <p class="small">This exact "average after minus average before" reading is the slide's teaching simplification (it holds when every college is surveyed every year). The idea is what matters: one β̂ pools all the before years as the baseline and all the after years as the treated period.</p></div></div></details>
+    <figure style="margin:12px 0">
+<svg viewBox="0 0 520 290" width="520" height="290" role="img" aria-label="The same event-study dots with a dashed line at the average dot before Facebook, 0.005, and another at the average after, 0.25. The vertical distance between them, 0.245, is the two-way fixed effects coefficient." style="max-width:100%;height:auto">
+<g font-size="11" fill="var(--muted)">
+<line x1="65" y1="250.0" x2="465" y2="250.0" stroke="var(--rule)" stroke-width="0.6" stroke-dasharray="2 4"/>
+<text x="60" y="254.0" text-anchor="end">−0.4</text>
+<line x1="65" y1="206.0" x2="465" y2="206.0" stroke="var(--rule)" stroke-width="0.6" stroke-dasharray="2 4"/>
+<text x="60" y="210.0" text-anchor="end">−0.2</text>
+<line x1="65" y1="162.0" x2="465" y2="162.0" stroke="var(--rule)" stroke-width="1.4"/>
+<text x="60" y="166.0" text-anchor="end">0.0</text>
+<line x1="65" y1="118.0" x2="465" y2="118.0" stroke="var(--rule)" stroke-width="0.6" stroke-dasharray="2 4"/>
+<text x="60" y="122.0" text-anchor="end">0.2</text>
+<line x1="65" y1="74.0" x2="465" y2="74.0" stroke="var(--rule)" stroke-width="0.6" stroke-dasharray="2 4"/>
+<text x="60" y="78.0" text-anchor="end">0.4</text>
+<line x1="65" y1="30.0" x2="465" y2="30.0" stroke="var(--rule)" stroke-width="0.6" stroke-dasharray="2 4"/>
+<text x="60" y="34.0" text-anchor="end">0.6</text>
+<text x="90" y="270.0" text-anchor="middle">2000</text>
+<text x="160" y="270.0" text-anchor="middle">2001</text>
+<text x="230" y="270.0" text-anchor="middle">2002</text>
+<text x="300" y="270.0" text-anchor="middle">2003</text>
+<text x="370" y="270.0" text-anchor="middle">2004</text>
+<text x="440" y="270.0" text-anchor="middle">2005</text>
+<text x="14" y="140.0" transform="rotate(-90 14,140.0)" text-anchor="middle">first minus last, relative to 2003</text>
+</g>
+<line x1="335.0" y1="30.0" x2="335.0" y2="250.0" stroke="var(--fixc)" stroke-width="1.5" stroke-dasharray="6 4"/>
+<line x1="72" y1="160.9" x2="331.0" y2="160.9" stroke="var(--tip)" stroke-width="2" stroke-dasharray="7 4"/>
+<line x1="339.0" y1="107.0" x2="458" y2="107.0" stroke="var(--tip)" stroke-width="2" stroke-dasharray="7 4"/>
+<line x1="90" y1="135.6" x2="90" y2="197.2" stroke="var(--accent)" stroke-width="1.6"/>
+<line x1="85" y1="197.2" x2="95" y2="197.2" stroke="var(--accent)" stroke-width="1.6"/>
+<line x1="85" y1="135.6" x2="95" y2="135.6" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="90" cy="166.4" r="5" fill="var(--accent)"/>
+<line x1="160" y1="124.6" x2="160" y2="184.0" stroke="var(--accent)" stroke-width="1.6"/>
+<line x1="155" y1="184.0" x2="165" y2="184.0" stroke="var(--accent)" stroke-width="1.6"/>
+<line x1="155" y1="124.6" x2="165" y2="124.6" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="160" cy="155.4" r="5" fill="var(--accent)"/>
+<line x1="230" y1="140.0" x2="230" y2="177.4" stroke="var(--accent)" stroke-width="1.6"/>
+<line x1="225" y1="177.4" x2="235" y2="177.4" stroke="var(--accent)" stroke-width="1.6"/>
+<line x1="225" y1="140.0" x2="235" y2="140.0" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="230" cy="159.8" r="5" fill="var(--accent)"/>
+<circle cx="300" cy="162.0" r="5" fill="var(--accent)"/>
+<line x1="370" y1="89.4" x2="370" y2="142.2" stroke="var(--accent)" stroke-width="1.6"/>
+<line x1="365" y1="142.2" x2="375" y2="142.2" stroke="var(--accent)" stroke-width="1.6"/>
+<line x1="365" y1="89.4" x2="375" y2="89.4" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="370" cy="115.8" r="5" fill="var(--accent)"/>
+<line x1="440" y1="60.8" x2="440" y2="135.6" stroke="var(--accent)" stroke-width="1.6"/>
+<line x1="435" y1="135.6" x2="445" y2="135.6" stroke="var(--accent)" stroke-width="1.6"/>
+<line x1="435" y1="60.8" x2="445" y2="60.8" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="440" cy="98.2" r="5" fill="var(--accent)"/>
+<text x="75" y="63.0" font-size="11" fill="var(--tip)" font-weight="700">average before: 0.005</text>
+<text x="343.0" y="41.0" font-size="11" fill="var(--tip)" font-weight="700">average after: 0.25</text>
+<line x1="323.0" y1="107.0" x2="323.0" y2="160.9" stroke="var(--fixc)" stroke-width="2"/>
+<line x1="318.0" y1="107.0" x2="328.0" y2="107.0" stroke="var(--fixc)" stroke-width="2"/>
+<text x="315.0" y="120.2" font-size="12" fill="var(--fixc)" font-weight="700" text-anchor="end">β̂ = 0.245</text>
+</svg>
+    <figcaption class="small">The dots are the δ̂ₖ. The two dashed lines are the average dot before (0.005) and after (0.25). The FE coefficient is the distance between them, 0.245.</figcaption></figure>
+    <div class="plain"><p class="ph">In plain words: dots vs one coefficient</p><p>The <b>event-study regression</b> (one δₖ per year) shows each year separately, so you can see the pre-trend check and whether the effect grows. The <b>two-way FE regression</b> (one β) summarizes all the post years in a single number with one SE. Report the single number, and show the dots to argue that parallel trends is believable.</p></div>
+  </div>
+
+  <div class="stop"><p class="sl">Stop 5 · When differences in differences fails</p>
+    <p><b>1. Something else changes at the same time.</b></p>
+    <details><summary>Slide question: Facebook went to the most selective colleges first. Suppose mental health at selective colleges was going to worsen faster from 2004 on, for reasons other than Facebook. What would the estimate pick up?</summary><div class="body"><div class="ans"><p><b>Both</b> the effect of Facebook and the faster worsening at selective colleges. Parallel trends fails, and since the other change also makes the index go up at the first colleges, the estimate is <b>biased upward</b> (overstates the harm).</p></div></div></details>
+    <ul>
+      <li>The years before 2004 show no such trend. But a change that <b>starts in 2004</b> would go undetected (same lesson as the grading example).</li>
+      <li><b>The sample changes.</b> Colleges choose whether to run the survey each semester, so the set of colleges differs from year to year. If, say, struggling colleges join the survey in 2004, the averages move even with no change in anyone's mental health. <b>College fixed effects compare each college with itself</b>, which removes this composition problem.</li>
+      <li><b>Self-reports.</b> Students answer about themselves. If Facebook makes students <b>more willing to report</b> sadness (without feeling sadder), the index moves without a change in mental health. That's measurement error correlated with the treatment.</li>
+    </ul>
+    <p><b>2. The control group gets treated.</b> The last colleges get Facebook in <b>May 2005</b>. Most 2005 surveys are from the spring, before that date, so 2005 is still (mostly) clean.</p>
+    <figure style="margin:12px 0">
+<svg viewBox="0 0 520 290" width="520" height="290" role="img" aria-label="The same event-study dots, with a dotted line just after 2005 marking May 2005, when the last colleges also get Facebook. The figure stops there." style="max-width:100%;height:auto">
+<g font-size="11" fill="var(--muted)">
+<line x1="65" y1="250.0" x2="465" y2="250.0" stroke="var(--rule)" stroke-width="0.6" stroke-dasharray="2 4"/>
+<text x="60" y="254.0" text-anchor="end">−0.4</text>
+<line x1="65" y1="206.0" x2="465" y2="206.0" stroke="var(--rule)" stroke-width="0.6" stroke-dasharray="2 4"/>
+<text x="60" y="210.0" text-anchor="end">−0.2</text>
+<line x1="65" y1="162.0" x2="465" y2="162.0" stroke="var(--rule)" stroke-width="1.4"/>
+<text x="60" y="166.0" text-anchor="end">0.0</text>
+<line x1="65" y1="118.0" x2="465" y2="118.0" stroke="var(--rule)" stroke-width="0.6" stroke-dasharray="2 4"/>
+<text x="60" y="122.0" text-anchor="end">0.2</text>
+<line x1="65" y1="74.0" x2="465" y2="74.0" stroke="var(--rule)" stroke-width="0.6" stroke-dasharray="2 4"/>
+<text x="60" y="78.0" text-anchor="end">0.4</text>
+<line x1="65" y1="30.0" x2="465" y2="30.0" stroke="var(--rule)" stroke-width="0.6" stroke-dasharray="2 4"/>
+<text x="60" y="34.0" text-anchor="end">0.6</text>
+<text x="90" y="270.0" text-anchor="middle">2000</text>
+<text x="160" y="270.0" text-anchor="middle">2001</text>
+<text x="230" y="270.0" text-anchor="middle">2002</text>
+<text x="300" y="270.0" text-anchor="middle">2003</text>
+<text x="370" y="270.0" text-anchor="middle">2004</text>
+<text x="440" y="270.0" text-anchor="middle">2005</text>
+<text x="14" y="140.0" transform="rotate(-90 14,140.0)" text-anchor="middle">first minus last, relative to 2003</text>
+</g>
+<line x1="335.0" y1="30.0" x2="335.0" y2="250.0" stroke="var(--fixc)" stroke-width="1.5" stroke-dasharray="6 4"/>
+<line x1="468.0" y1="30.0" x2="468.0" y2="250.0" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="2 3"/>
+<text x="464.0" y="217.0" font-size="11" fill="var(--muted)" text-anchor="end">Facebook at the</text>
+<text x="464.0" y="231.0" font-size="11" fill="var(--muted)" text-anchor="end">last colleges →</text>
+<line x1="90" y1="135.6" x2="90" y2="197.2" stroke="var(--accent)" stroke-width="1.6"/>
+<line x1="85" y1="197.2" x2="95" y2="197.2" stroke="var(--accent)" stroke-width="1.6"/>
+<line x1="85" y1="135.6" x2="95" y2="135.6" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="90" cy="166.4" r="5" fill="var(--accent)"/>
+<line x1="160" y1="124.6" x2="160" y2="184.0" stroke="var(--accent)" stroke-width="1.6"/>
+<line x1="155" y1="184.0" x2="165" y2="184.0" stroke="var(--accent)" stroke-width="1.6"/>
+<line x1="155" y1="124.6" x2="165" y2="124.6" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="160" cy="155.4" r="5" fill="var(--accent)"/>
+<line x1="230" y1="140.0" x2="230" y2="177.4" stroke="var(--accent)" stroke-width="1.6"/>
+<line x1="225" y1="177.4" x2="235" y2="177.4" stroke="var(--accent)" stroke-width="1.6"/>
+<line x1="225" y1="140.0" x2="235" y2="140.0" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="230" cy="159.8" r="5" fill="var(--accent)"/>
+<circle cx="300" cy="162.0" r="5" fill="var(--accent)"/>
+<line x1="370" y1="89.4" x2="370" y2="142.2" stroke="var(--accent)" stroke-width="1.6"/>
+<line x1="365" y1="142.2" x2="375" y2="142.2" stroke="var(--accent)" stroke-width="1.6"/>
+<line x1="365" y1="89.4" x2="375" y2="89.4" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="370" cy="115.8" r="5" fill="var(--accent)"/>
+<line x1="440" y1="60.8" x2="440" y2="135.6" stroke="var(--accent)" stroke-width="1.6"/>
+<line x1="435" y1="135.6" x2="445" y2="135.6" stroke="var(--accent)" stroke-width="1.6"/>
+<line x1="435" y1="60.8" x2="445" y2="60.8" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="440" cy="98.2" r="5" fill="var(--accent)"/>
+</svg>
+    <figcaption class="small">Redrawn from the slide. The dotted line marks May 2005, when the last colleges get Facebook. After it, there's no untreated control group, so the figure stops.</figcaption></figure>
+    <details><summary>Slide question: if Facebook also harms students at the last colleges, what would a dot for 2006 show?</summary><div class="body"><div class="ans"><p>A dot that <b>falls back toward zero</b>. In 2006 both groups have Facebook, so the last colleges' mental health worsens too, and "first minus last" no longer isolates the effect. A falling 2006 dot would <b>not</b> mean the harm wore off. It would mean the control group stopped being a control. That's why the figure stops in 2005. The cleanest comparison is 2004, when only the first colleges have Facebook.</p></div></div></details>
+    <p><b>3. The control group is affected by the policy</b> (spillovers).</p>
+    <details><summary>Slide question: in 2004, students at the last colleges have friends at colleges with Facebook and can't join. Suppose being left out makes them feel worse. What does that do to the estimate?</summary><div class="body"><div class="ans"><p>The control group's index rises for a reason caused by the policy. Change ② gets bigger, so ① − ② gets <b>smaller</b>: the estimate <b>understates</b> the harm of Facebook.</p></div></div></details>
+    <div class="tw"><table><tr><th>If the policy…</th><th>the control's change…</th><th>so the DiD estimate…</th></tr>
+    <tr><td>helps the control group</td><td>looks better than its true counterfactual</td><td><b>overstates</b> the effect</td></tr>
+    <tr><td>hurts the control group</td><td>looks worse than its true counterfactual</td><td><b>understates</b> the effect</td></tr></table></div>
+    <p class="small">DiD needs a control group that the policy <b>leaves untouched</b>.</p>
+    <p><b>4. External validity.</b></p>
+    <details><summary>Slide question: a school district wants to know whether banning phones would improve its students' mental health. Does this study answer that?</summary><div class="body"><div class="ans"><p><b>Not directly.</b> Three gaps between the study and the question:</p><ul>
+      <li><b>The product:</b> Facebook in 2004 was a website of profiles used from a computer. Today's platforms run on phones, with feeds and video.</li>
+      <li><b>The people:</b> college students are older than the teenagers in today's debate.</li>
+      <li><b>The change:</b> the study measures what happens when <b>everyone around a student joins</b>. One student quitting (or one school banning phones) while friends stay on is a different change.</li></ul>
+      <p>The estimate can be internally valid (causal for 2004 college students) and still not carry over.</p></div></div></details>
+  </div>
+
+  <div class="stop"><p class="sl">Stop 6 · Lecture 17 vs Lecture 18</p>
+    <div class="tw"><table><tr><th></th><th>Card and Krueger (L17)</th><th>Facebook (L18)</th></tr>
+    <tr><td>Treatment / control</td><td>New Jersey / Pennsylvania restaurants</td><td>First / last colleges to get Facebook</td></tr>
+    <tr><td>Outcome</td><td>FTE employment per restaurant</td><td>Index of poor mental health (SD units)</td></tr>
+    <tr><td>Periods before the policy</td><td><b>one</b> (Feb 1992)</td><td><b>four</b> (2000–2003)</td></tr>
+    <tr><td>Can you check pre-trends?</td><td>no</td><td><b>yes</b>: dots for 2000–2002 near 0</td></tr>
+    <tr><td>Estimate</td><td>+2.75 workers (SE 1.31)</td><td>+0.21 SD in 2004 (SE ≈ 0.06); 0.245 pooling 2004–05</td></tr>
+    <tr><td>Cluster by</td><td>restaurant</td><td>college</td></tr></table></div>
+    <div class="plain"><p class="ph">Where this fits in the one story</p><p>DiD fills in the counterfactual with the control group's change. Its weak spot is parallel trends, which can never be tested for the policy period itself. Lecture 18's contribution is the <b>event study</b>: with several years before the policy, you can at least show the groups moved together until the policy arrived, which makes the assumption believable rather than just asserted.</p></div>
+  </div>
+  </div>
+
+  <div class="mine"><p class="mh">What to remember</p><ul>
+    <li>DiD: the change in the treatment group minus the change in the control group. It's the effect <b>only under parallel trends</b>, and <b>two periods cannot test that</b>.</li>
+    <li>With several periods before the policy, compute a DiD for each year against a reference year (the last pre-policy year). <b>Before the policy they should be close to zero.</b></li>
+    <li>Pre-period dots near zero <b>support</b> parallel trends but don't <b>prove</b> it: a change starting at the policy date is invisible, and wide CIs can hide a trend.</li>
+    <li>Regression: the year-by-year estimates are the coefficients δₖ on Treated × Yearₖ (reference year omitted). Cluster SEs by unit (college).</li>
+    <li>Two-way FE (college + year) gives one coefficient that summarizes the post years against the pre years: 0.245 here.</li>
+    <li>DiD fails when something else changes for the treatment group at the same date, when the control group gets treated, or when the policy spills over onto the control group.</li>
+    <li>Facebook, 2004: students' poor-mental-health index rose by <b>0.21 SD</b> at the first colleges relative to the last (95% CI 0.09 to 0.33).</li>
+  </ul></div>
+
+  <div class="trap"><p>(1) Reading a significant 2004 estimate as proof of an effect without looking at the pre-period dots. The made-up "failed check" gives a significant 0.10 that is pure pre-trend. (2) Saying the pre-trend check "proves" or "tests" parallel trends. It checks earlier years only. (3) Looking for a 2003 dot's confidence interval. 2003 is the reference year, fixed at 0. (4) Saying selectivity biases the estimate. A <b>constant</b> level difference cancels; only a different <b>trend</b> biases it. (5) Reading a fall in a 2006 dot as "the harm faded." The control group got Facebook. (6) Getting the spillover sign backwards: if being left out hurts the control group, the estimate is too <b>small</b>. (7) Clustering by student or using robust SEs only. Facebook was assigned by college, so cluster by college. (8) Forgetting the units: 0.21 is in <b>standard deviations</b> of the index, and higher means worse.</p></div>
+
+  <h3>Concept checks</h3>
+  <details><summary>The index of poor mental health at the first colleges goes from −0.05 (2003) to 0.20 (2004). At the last colleges it goes from 0.02 to 0.06. DiD estimate?</summary><div class="body"><div class="ans"><p>(0.20 − (−0.05)) − (0.06 − 0.02) = 0.25 − 0.04 = <b>0.21 SD</b>. (Made-up levels that reproduce the slide's estimate.)</p></div></div></details>
+  <details><summary>An event study shows pre-period dots of −0.30, −0.20, −0.10 (2000–2002), 0 in 2003, then 0.10 and 0.20. What would you conclude about the policy?</summary><div class="body"><div class="ans"><p>Parallel trends <b>fails</b>: the treatment group was gaining 0.10 a year on the control before the policy. The post-policy dots continue the same line, so there's no visible break at the policy: the best guess of the effect is about <b>zero</b>, not 0.10 or 0.20.</p></div></div></details>
+  <details><summary>In the event-study regression, why is there no δ₂₀₀₃?</summary><div class="body"><div class="ans"><p>2003 is the <b>reference year</b>. Including a dummy for every year plus an intercept would be perfectly collinear (the dummy-variable trap). Leaving 2003 out means every δₖ is measured relative to 2003, so the 2003 dot is 0 by construction.</p></div></div></details>
+  <details><summary>Why is 2003, and not 2000, the natural reference year?</summary><div class="body"><div class="ans"><p>It's the <b>last year before Facebook</b>. Each post-period δₖ is then "the change since just before the policy, first minus last," which is the DiD we care about. The pre-period δₖ become checks of whether the groups moved together on the way to the policy.</p></div></div></details>
+  <details><summary>True or false: since the dots before 2004 are all near zero, the 2004 estimate is the causal effect of Facebook.</summary><div class="body"><div class="ans"><p><b>False</b> (too strong). The flat pre-period makes parallel trends more believable, but something that started in 2004 at the first colleges only (tighter grading, a new reporting norm) would still bias the 2004 estimate and leave no trace before 2004.</p></div></div></details>
+  <details><summary>The 2005 dot is 0.29 and the 2004 dot is 0.21. What does that suggest, and why can't we look at 2006?</summary><div class="body"><div class="ans"><p>The gap <b>grew</b> in the second year: the harm may build as more students join and use it more. We can't use 2006 because the last colleges got Facebook in May 2005, so there's no untreated control group anymore.</p></div></div></details>
+  <details><summary>Two-way FE with all years gives β̂ = 0.245. The 2004 DiD alone is 0.21. Why are they different?</summary><div class="body"><div class="ans"><p>They compare different periods. The 2004 DiD compares 2004 with 2003 only. The FE β̂ compares the <b>average</b> gap in 2004–2005 (0.25) with the <b>average</b> gap in 2000–2003 (0.005). The larger 2005 effect pulls β̂ up.</p></div></div></details>
+  <details><summary>Students at the last colleges in 2004 feel worse because they're left out. Is the 0.21 too big or too small?</summary><div class="body"><div class="ans"><p><b>Too small.</b> The policy raises the control group's index, so the control's change ② is too big and ① − ② understates the harm. The true effect (relative to a world with no Facebook anywhere) is larger.</p></div></div></details>
+  <details><summary>Why do college fixed effects help when the set of colleges in the survey changes from year to year?</summary><div class="body"><div class="ans"><p>Without them, a group's average can move just because <b>different colleges</b> answered (a composition change). College FE compare each college with itself over time, so a college joining or leaving the survey doesn't shift the estimate through its level.</p></div></div></details>
+</section>
+
 <section class="block" id="ahead">
-  <p class="eyebrow">Next lecture <span class="pill warn">Preview</span></p>
-  <h2>Still to come: DiD with many periods and many groups</h2>
-  <p class="lede">Lecture 17 had two groups and two periods. Next time extends DiD to many periods and many groups, and looks at trends before the policy, which is the check Card and Krueger couldn't run. Reading: Mastering 'Metrics ch. 5.</p>
+  <p class="eyebrow">Next lecture · Mon Dec 7 <span class="pill warn">Preview</span></p>
+  <h2>Still to come: regression discontinuity</h2>
+  <p class="lede">Lecture 19 turns to a new way of finding a control group: a <b>rule</b> that assigns treatment at a cutoff. The example is home computers and school grades in Romania. Reading: Mastering 'Metrics ch. 4.</p>
   <ul>
-    <li><b>Many periods and many groups:</b> the regression becomes two-way fixed effects, \(Y_{it}=\alpha_i+\lambda_t+\beta\,D_{it}+u_{it}\), where \(D_{it}\) = 1 once unit i is treated.</li>
-    <li><b>Looking at trends before the policy:</b> with several pre-periods you can see whether treated and control moved together (<a href="#l17">Lecture 17, Stop 4</a>).</li>
-    <li>Review <a href="#l16">Lecture 16, Stops 6–7</a> (time FE, clustering) beforehand.</li>
+    <li><b>The idea:</b> people just above and just below a cutoff (an income limit, a test score) should be alike in everything except treatment, so comparing them is close to a lottery.</li>
+    <li><b>The same question as always:</b> what fills in the counterfactual, and what has to hold for that to work? Compare it with DiD's parallel trends (<a href="#l18">Lecture 18</a>).</li>
+    <li>Review <a href="#l5">Lecture 5</a> (what randomization buys you) and <a href="#l12">Lecture 12</a> (interactions and slopes) beforehand.</li>
   </ul>
   <div class="callout"><p><b>Syllabus check (Sep 7 version).</b> Final exam: <b>updated to Mon Dec 14, 2:40–3:55pm in class</b> (the syllabus first listed the Registrar's period Dec 17–23), covering <b>S&amp;W chs 10–14 and Mastering 'Metrics chs 3–5</b>. Grade = 0.1·PS + 0.4·min(MT, FI) + 0.5·max(MT, FI), so a strong final counts for more than the midterm.</p></div>
 </section>
@@ -3587,9 +3995,9 @@ Linear regression                       Number of obs =    420
 
 <section class="block quizbox" id="finalmc">
   <p class="eyebrow">Practice · Final</p>
-  <h2>Final multiple choice: Lectures 11–17</h2>
-  <p class="lede">159 questions on everything since the midterm, down to the small distinctions: two dummies interacted give a <b>difference in gaps</b>; a dummy times a continuous X gives a <b>difference in slopes</b>; probit coefficients are on the z scale; F, not three t-tests, for joint nulls. The <b>Which test?</b> filter drills which coefficient(s) and which test answer each kind of question. Before clicking, say why each wrong option is wrong.</p>
-  <div class="qz-bar"><div class="qz-f"><button type="button" class="on" data-f="all">All</button><button type="button" data-f="L11">L11</button><button type="button" data-f="L12">L12</button><button type="button" data-f="L13">L13</button><button type="button" data-f="L14">L14</button><button type="button" data-f="L15">L15</button><button type="button" data-f="L16">L16</button><button type="button" data-f="L17">L17</button><button type="button" data-f="DiD">DiD</button><button type="button" data-f="Test">Which test?</button><button type="button" data-f="Mix">Mixed</button></div><div class="qz-sc">Score: <b class="qz-score">0 / 0</b> <button type="button" class="qz-reset">Reset</button></div></div>
+  <h2>Final multiple choice: Lectures 11–18</h2>
+  <p class="lede">178 questions on everything since the midterm, down to the small distinctions: two dummies interacted give a <b>difference in gaps</b>; a dummy times a continuous X gives a <b>difference in slopes</b>; probit coefficients are on the z scale; F, not three t-tests, for joint nulls. The <b>Which test?</b> filter drills which coefficient(s) and which test answer each kind of question. Before clicking, say why each wrong option is wrong.</p>
+  <div class="qz-bar"><div class="qz-f"><button type="button" class="on" data-f="all">All</button><button type="button" data-f="L11">L11</button><button type="button" data-f="L12">L12</button><button type="button" data-f="L13">L13</button><button type="button" data-f="L14">L14</button><button type="button" data-f="L15">L15</button><button type="button" data-f="L16">L16</button><button type="button" data-f="L17">L17</button><button type="button" data-f="L18">L18</button><button type="button" data-f="DiD">DiD</button><button type="button" data-f="Test">Which test?</button><button type="button" data-f="Mix">Mixed</button></div><div class="qz-sc">Score: <b class="qz-score">0 / 0</b> <button type="button" class="qz-reset">Reset</button></div></div>
   <h3 class="qz-h" data-l="L11">Lecture 11 · Multiple regression</h3>
   <div class="qz" data-l="L11" data-a="c"><p class="qz-s"><span class="qz-n">L11 · 1</span> In Y = β₀ + β₁X₁ + β₂X₂ + u, how do you read β₁?</p><div class="qz-b mc"><button type="button" data-v="a">The change in mean Y for a one-unit increase in X₁, averaged over all values of X₂ without holding anything fixed</button><button type="button" data-v="b">The change in Y for a one-unit increase in X₁ plus X₂</button><button type="button" data-v="c">The change in mean Y for a one-unit increase in X₁, holding X₂ fixed</button><button type="button" data-v="d">The mean of Y when X₁ = 1</button></div><div class="qz-x" hidden><p><b class="qz-v"></b> Answer: The change in mean Y for a one-unit increase in X₁, holding X₂ fixed. Each slope in a multiple regression is a &#x27;holding the other regressors constant&#x27; comparison. That&#x27;s the whole point of adding X₂: compare people with the same X₂.</p></div></div>
   <div class="qz" data-l="L11" data-a="a"><p class="qz-s"><span class="qz-n">L11 · 2</span> X₁ is the variable of interest and X₂, …, Xₖ are controls. What must hold for β̂₁ to be causal?</p><div class="qz-b mc"><button type="button" data-v="a">Holding the controls fixed, X₁ is as good as randomly assigned (conditional mean independence)</button><button type="button" data-v="b">The controls must be randomly assigned</button><button type="button" data-v="c">The R² must be high</button><button type="button" data-v="d">The coefficients on the controls must be causal too</button></div><div class="qz-x" hidden><p><b class="qz-v"></b> Answer: Holding the controls fixed, X₁ is as good as randomly assigned (conditional mean independence). Conditional mean independence: whatever is still in u must be unrelated to X₁ once the controls are held fixed. Controls don&#x27;t need to be random and their own coefficients need not be causal.</p></div></div>
@@ -3718,6 +4126,24 @@ Linear regression                       Number of obs =    420
   <div class="qz" data-l="L17" data-a="d"><p class="qz-s"><span class="qz-n">L17 · 14</span> Where does most of the 2.75 come from?</p><div class="qz-b mc"><button type="button" data-v="a">A large rise in NJ employment</button><button type="button" data-v="b">Restaurants that closed in NJ</button><button type="button" data-v="c">Higher wages in PA</button><button type="button" data-v="d">A fall of 2.16 in PA employment</button></div><div class="qz-x" hidden><p><b class="qz-v"></b> Answer: A fall of 2.16 in PA employment. NJ rose only 0.59. The estimate is positive only if NJ would have lost about two workers per restaurant too, which makes PA-only shocks the main threat to internal validity.</p></div></div>
   <div class="qz" data-l="L17" data-a="a"><p class="qz-s"><span class="qz-n">L17 · 15</span> Two hypothetical panels have identical last two periods, but on the right the treated group was already catching up before the policy. Which estimate do you believe?</p><div class="qz-b mc"><button type="button" data-v="a">The left one, where the groups moved together before the policy</button><button type="button" data-v="b">The right one</button><button type="button" data-v="c">Both equally, since the estimates are the same</button><button type="button" data-v="d">Neither, since DiD needs equal levels</button></div><div class="qz-x" hidden><p><b class="qz-v"></b> Answer: The left one, where the groups moved together before the policy. Diverging pre-trends mean the control&#x27;s change isn&#x27;t a believable counterfactual; DiD would credit the pre-existing catch-up to the policy.</p></div></div>
   <div class="qz" data-l="L17" data-a="b"><p class="qz-s"><span class="qz-n">L17 · 16</span> A state wants to double its minimum wage. The main external-validity worry about Card and Krueger is:</p><div class="qz-b mc"><button type="button" data-v="a">Clustered SEs are too small</button><button type="button" data-v="b">NJ&#x27;s increase was 19%, one industry, and measured less than a year later</button><button type="button" data-v="c">The parallel trends assumption fails</button><button type="button" data-v="d">The sample has too many NJ restaurants</button></div><div class="qz-x" hidden><p><b class="qz-v"></b> Answer: NJ&#x27;s increase was 19%, one industry, and measured less than a year later. A much bigger increase moves further up the demand curve, and employers may take longer to adjust (equipment, fewer openings, closures).</p></div></div>
+    <h3 class="qz-h" data-l="L18">Lecture 18 · DiD with many periods (Facebook and mental health)</h3>
+  <div class="qz" data-l="L18" data-a="c"><p class="qz-s"><span class="qz-n">L18 · 1</span> First colleges: index −0.05 in 2003, 0.20 in 2004. Last colleges: 0.02 in 2003, 0.06 in 2004. The DiD estimate?</p><div class="qz-b mc"><button type="button" data-v="a">0.25</button><button type="button" data-v="b">0.04</button><button type="button" data-v="c">0.21</button><button type="button" data-v="d">0.14</button></div><div class="qz-x" hidden><p><b class="qz-v"></b> Answer: 0.21. (0.20 − (−0.05)) − (0.06 − 0.02) = 0.25 − 0.04 = 0.21 SD. 0.25 is the first colleges&#x27; change alone, which mixes Facebook with everything else that changed.</p></div></div>
+  <div class="qz" data-l="L18" data-a="b"><p class="qz-s"><span class="qz-n">L18 · 2</span> The index of poor mental health is standardized and higher means worse. How do you read a DiD of 0.21?</p><div class="qz-b mc"><button type="button" data-v="a">Mental health improved by 0.21 SD at the first colleges</button><button type="button" data-v="b">The index rose by 0.21 standard deviations more at the first colleges than at the last</button><button type="button" data-v="c">21% more students at the first colleges were depressed</button><button type="button" data-v="d">The first colleges&#x27; index rose by 0.21 points in 2004</button></div><div class="qz-x" hidden><p><b class="qz-v"></b> Answer: The index rose by 0.21 standard deviations more at the first colleges than at the last. The units are pre-Facebook standard deviations, and the estimate is relative to the last colleges&#x27; change. Higher = worse, so this is a worsening.</p></div></div>
+  <div class="qz" data-l="L18" data-a="b"><p class="qz-s"><span class="qz-n">L18 · 3</span> 93% of the first colleges have top test scores vs 7% of the last. This alone biases the DiD estimate.</p><div class="qz-b tf"><button type="button" data-v="a">True</button><button type="button" data-v="b">False</button></div><div class="qz-x" hidden><p><b class="qz-v"></b> Answer: False. A constant level difference cancels when you take each group&#x27;s change. It biases the estimate only if selective colleges&#x27; mental health would have changed differently between 2003 and 2004.</p></div></div>
+  <div class="qz" data-l="L18" data-a="c"><p class="qz-s"><span class="qz-n">L18 · 4</span> With data for 2003 and 2004 only, can you check parallel trends?</p><div class="qz-b mc"><button type="button" data-v="a">Yes, by comparing 2003 levels</button><button type="button" data-v="b">Yes, with a t-test on β₁</button><button type="button" data-v="c">No: all four averages are used to make the estimate, so nothing is left to check</button><button type="button" data-v="d">Yes, if the CI excludes zero</button></div><div class="qz-x" hidden><p><b class="qz-v"></b> Answer: No: all four averages are used to make the estimate, so nothing is left to check. With one period before the policy there&#x27;s no pre-period change to compare. That was Card and Krueger&#x27;s situation.</p></div></div>
+  <div class="qz" data-l="L18" data-a="b"><p class="qz-s"><span class="qz-n">L18 · 5</span> Under parallel trends, what should the DiD of 2002 against 2003 be?</p><div class="qz-b mc"><button type="button" data-v="a">About 0.21</button><button type="button" data-v="b">About zero</button><button type="button" data-v="c">Negative</button><button type="button" data-v="d">Equal to the 2002 level gap</button></div><div class="qz-x" hidden><p><b class="qz-v"></b> Answer: About zero. Nobody had Facebook in 2002 or 2003, so if the groups moved together the two changes are equal and their difference is about zero.</p></div></div>
+  <div class="qz" data-l="L18" data-a="c"><p class="qz-s"><span class="qz-n">L18 · 6</span> Pre-period dots: −0.30, −0.20, −0.10 (2000–2002), 0 in 2003. Policy in 2004: 0.10 (CI excludes 0), then 0.20. The effect of the policy is best estimated as:</p><div class="qz-b mc"><button type="button" data-v="a">0.10</button><button type="button" data-v="b">0.20</button><button type="button" data-v="c">About zero: the dots just continue a pre-existing trend</button><button type="button" data-v="d">0.30</button></div><div class="qz-x" hidden><p><b class="qz-v"></b> Answer: About zero: the dots just continue a pre-existing trend. The treatment group was already gaining 0.10 a year with no policy. There&#x27;s no break at the policy date. With 2003 and 2004 alone, this looks just like a real effect.</p></div></div>
+  <div class="qz" data-l="L18" data-a="b"><p class="qz-s"><span class="qz-n">L18 · 7</span> All pre-period dots are near zero, so parallel trends is proven for 2004.</p><div class="qz-b tf"><button type="button" data-v="a">True</button><button type="button" data-v="b">False</button></div><div class="qz-x" hidden><p><b class="qz-v"></b> Answer: False. It supports the assumption but can&#x27;t prove it. A change that starts in 2004 (e.g. tighter grading at the first colleges) leaves no trace before 2004, and wide CIs can hide a trend.</p></div></div>
+  <div class="qz" data-l="L18" data-a="c"><p class="qz-s"><span class="qz-n">L18 · 8</span> The 2004 estimate is 0.21 with 95% CI 0.09 to 0.33. Its standard error is about:</p><div class="qz-b mc"><button type="button" data-v="a">0.12</button><button type="button" data-v="b">0.24</button><button type="button" data-v="c">0.061</button><button type="button" data-v="d">0.031</button></div><div class="qz-x" hidden><p><b class="qz-v"></b> Answer: 0.061. Width = 2 × 1.96 × SE, so SE = 0.24 / 3.92 ≈ 0.061. Then t = 0.21 / 0.061 ≈ 3.4, so reject &#x27;no effect&#x27; at 5% and 1%.</p></div></div>
+  <div class="qz" data-l="L18" data-a="d"><p class="qz-s"><span class="qz-n">L18 · 9</span> In Index = β₀ + β₁First + Σγₖ Yearₖ + Σδₖ (First × Yearₖ) + u, with 2003 omitted, δ₂₀₀₂ is:</p><div class="qz-b mc"><button type="button" data-v="a">The effect of Facebook in 2002</button><button type="button" data-v="b">The 2002 level of the index at the first colleges</button><button type="button" data-v="c">The change 2003→2002 at the last colleges</button><button type="button" data-v="d">The DiD of 2002 against 2003: a pre-trend check (0.01)</button></div><div class="qz-x" hidden><p><b class="qz-v"></b> Answer: The DiD of 2002 against 2003: a pre-trend check (0.01). Each δₖ is first-minus-last relative to 2003. Before Facebook it&#x27;s a placebo; after, it&#x27;s an effect. The dots in the figure are the δ̂ₖ.</p></div></div>
+  <div class="qz" data-l="L18" data-a="b"><p class="qz-s"><span class="qz-n">L18 · 10</span> Why does the event-study figure show no confidence interval for 2003?</p><div class="qz-b mc"><button type="button" data-v="a">The 2003 data were dropped</button><button type="button" data-v="b">2003 is the reference year, fixed at 0 by construction</button><button type="button" data-v="c">The 2003 estimate was not significant</button><button type="button" data-v="d">Stata can&#x27;t estimate 2003</button></div><div class="qz-x" hidden><p><b class="qz-v"></b> Answer: 2003 is the reference year, fixed at 0 by construction. Every year is compared with 2003, so its dummy (and interaction) is left out to avoid the dummy-variable trap. Its &#x27;estimate&#x27; is 0 by definition.</p></div></div>
+  <div class="qz" data-l="L18" data-a="c"><p class="qz-s"><span class="qz-n">L18 · 11</span> Two-way FE, Index = αᵢ + λₜ + β·Facebook + u, using every year 2000–2005. Average dot before = 0.005, after = 0.25. β̂ ≈</p><div class="qz-b mc"><button type="button" data-v="a">0.21</button><button type="button" data-v="b">0.25</button><button type="button" data-v="c">0.245</button><button type="button" data-v="d">0.29</button></div><div class="qz-x" hidden><p><b class="qz-v"></b> Answer: 0.245. With all years, β̂ compares the average post-period gap with the average pre-period gap: 0.25 − 0.005 = 0.245. With 2003 and 2004 alone it would be 0.21.</p></div></div>
+  <div class="qz" data-l="L18" data-a="a"><p class="qz-s"><span class="qz-n">L18 · 12</span> Why are the standard errors clustered by college?</p><div class="qz-b mc"><button type="button" data-v="a">Facebook was assigned to whole colleges, and students at the same college share shocks</button><button type="button" data-v="b">The index is heteroskedastic</button><button type="button" data-v="c">Clustering always makes SEs smaller</button><button type="button" data-v="d">There are too few students</button></div><div class="qz-x" hidden><p><b class="qz-v"></b> Answer: Facebook was assigned to whole colleges, and students at the same college share shocks. Correlated errors within a college mean 430,000 responses are far fewer independent pieces of information. Clustering treats the colleges as the units.</p></div></div>
+  <div class="qz" data-l="L18" data-a="b"><p class="qz-s"><span class="qz-n">L18 · 13</span> The last colleges get Facebook in May 2005. If Facebook also harms them, a 2006 dot would:</p><div class="qz-b mc"><button type="button" data-v="a">Jump up even more</button><button type="button" data-v="b">Fall back toward zero, because the control group is now treated too</button><button type="button" data-v="c">Stay at 0.29</button><button type="button" data-v="d">Show the long-run effect</button></div><div class="qz-x" hidden><p><b class="qz-v"></b> Answer: Fall back toward zero, because the control group is now treated too. With both groups treated, first minus last no longer isolates the effect. A falling dot wouldn&#x27;t mean the harm faded. That&#x27;s why the figure stops in 2005.</p></div></div>
+  <div class="qz" data-l="L18" data-a="c"><p class="qz-s"><span class="qz-n">L18 · 14</span> Students at the last colleges feel worse in 2004 because they&#x27;re left out. The DiD estimate is:</p><div class="qz-b mc"><button type="button" data-v="a">Unbiased</button><button type="button" data-v="b">Biased upward</button><button type="button" data-v="c">Biased downward: it understates the harm</button><button type="button" data-v="d">Undefined</button></div><div class="qz-x" hidden><p><b class="qz-v"></b> Answer: Biased downward: it understates the harm. The policy raises the control group&#x27;s index, so its change is too large and (first change − last change) is too small.</p></div></div>
+  <div class="qz" data-l="L18" data-a="b"><p class="qz-s"><span class="qz-n">L18 · 15</span> Colleges choose whether to run the survey each semester. What handles the changing set of colleges?</p><div class="qz-b mc"><button type="button" data-v="a">Clustering by college</button><button type="button" data-v="b">College fixed effects: each college is compared with itself</button><button type="button" data-v="c">Adding more years</button><button type="button" data-v="d">Year fixed effects</button></div><div class="qz-x" hidden><p><b class="qz-v"></b> Answer: College fixed effects: each college is compared with itself. Without them, averages can move just because different colleges answered. College FE remove each college&#x27;s level, so composition changes don&#x27;t shift the estimate.</p></div></div>
+  <div class="qz" data-l="L18" data-a="c"><p class="qz-s"><span class="qz-n">L18 · 16</span> If Facebook makes students more willing to report sadness without feeling sadder, the estimate:</p><div class="qz-b mc"><button type="button" data-v="a">Still measures the effect on mental health</button><button type="button" data-v="b">Is biased toward zero</button><button type="button" data-v="c">Picks up a reporting change, not a change in mental health</button><button type="button" data-v="d">Is unaffected because of clustering</button></div><div class="qz-x" hidden><p><b class="qz-v"></b> Answer: Picks up a reporting change, not a change in mental health. The index is self-reported. A change in willingness to report that is caused by the treatment moves the index without any change in mental health.</p></div></div>
+  <div class="qz" data-l="L18" data-a="c"><p class="qz-s"><span class="qz-n">L18 · 17</span> A school district asks whether banning phones would improve its students&#x27; mental health. The main issue with using this study:</p><div class="qz-b mc"><button type="button" data-v="a">The SEs are too large</button><button type="button" data-v="b">Parallel trends fails</button><button type="button" data-v="c">External validity: 2004 desktop Facebook, college students, and everyone joining at once differ from phones, teens and one school banning</button><button type="button" data-v="d">The estimate is not significant</button></div><div class="qz-x" hidden><p><b class="qz-v"></b> Answer: External validity: 2004 desktop Facebook, college students, and everyone joining at once differ from phones, teens and one school banning. The estimate can be causal for 2004 college students and still not carry over to a different product, population and kind of change.</p></div></div>
   <h3 class="qz-h" data-l="DiD">Diff-in-diff basics · general setup, from L12 Stop 3 and L16</h3>
   <div class="qz" data-l="DiD" data-a="d"><p class="qz-s"><span class="qz-n">DiD · 1</span> Y = β₀ + β₁Treat + β₂Post + β₃(Treat × Post). Which coefficient is the diff-in-diff estimate?</p><div class="qz-b mc"><button type="button" data-v="a">β₂</button><button type="button" data-v="b">β₁</button><button type="button" data-v="c">β₁ + β₂</button><button type="button" data-v="d">β₃</button></div><div class="qz-x" hidden><p><b class="qz-v"></b> Answer: β₃. It&#x27;s L12&#x27;s two-dummy interaction: β₃ is the difference in gaps — the treated group&#x27;s before/after change minus the control group&#x27;s.</p></div></div>
   <div class="qz" data-l="DiD" data-a="c"><p class="qz-s"><span class="qz-n">DiD · 2</span> Treated: 20 before, 21 after. Control: 23 before, 21 after. Diff-in-diff estimate?</p><div class="qz-b mc"><button type="button" data-v="a">+1</button><button type="button" data-v="b">−2</button><button type="button" data-v="c">+3</button><button type="button" data-v="d">−1</button></div><div class="qz-x" hidden><p><b class="qz-v"></b> Answer: +3. (21 − 20) − (21 − 23) = 1 − (−2) = 3. The control&#x27;s change estimates what would have happened to the treated group anyway.</p></div></div>
@@ -3759,6 +4185,8 @@ Linear regression                       Number of obs =    420
   <div class="qz" data-l="Test" data-a="c"><p class="qz-s"><span class="qz-n">Test · 24</span> Panel regression with state FE. Which standard errors go into your t-test?</p><div class="qz-b mc"><button type="button" data-v="a">Heteroskedasticity-robust only</button><button type="button" data-v="b">Whichever gives the larger t</button><button type="button" data-v="c">Clustered by state</button><button type="button" data-v="d">Homoskedasticity-only</button></div><div class="qz-x" hidden><p><b class="qz-v"></b> Answer: Clustered by state. Errors are correlated within a state over time; robust-but-unclustered SEs are too small (0.20 vs 0.29).</p></div></div>
   <div class="qz" data-l="Test" data-a="c"><p class="qz-s"><span class="qz-n">Test · 25</span> You test q = 4 restrictions and get F = 2.50. Decision at 5%?</p><div class="qz-b mc"><button type="button" data-v="a">Fail to reject: 2.50 &lt; 3.84</button><button type="button" data-v="b">Fail to reject: 2.50 &lt; 2.60</button><button type="button" data-v="c">Reject: 2.50 &gt; 2.37</button><button type="button" data-v="d">Reject: 2.50 &gt; 1.96</button></div><div class="qz-x" hidden><p><b class="qz-v"></b> Answer: Reject: 2.50 &gt; 2.37. Use the critical value for YOUR q: 3.84 (q=1), 3.00 (q=2), 2.60 (q=3), 2.37 (q=4), 2.21 (q=5).</p></div></div>
   <div class="qz" data-l="Test" data-a="b"><p class="qz-s"><span class="qz-n">Test · 26</span> Three separate t-tests, each with p &gt; 0.05, prove the joint null that all three coefficients are zero.</p><div class="qz-b tf"><button type="button" data-v="a">True</button><button type="button" data-v="b">False</button></div><div class="qz-x" hidden><p><b class="qz-v"></b> Answer: False. Correlated estimates can be jointly significant with small individual t&#x27;s. And no test &#x27;proves&#x27; a null; you only fail to reject.</p></div></div>
+  <div class="qz" data-l="Test" data-a="b"><p class="qz-s"><span class="qz-n">Test · 27</span> Event study with 2003 omitted. Question: did Facebook affect mental health in 2004?</p><div class="qz-b mc"><button type="button" data-v="a">F-test that all δₖ are zero</button><button type="button" data-v="b">t-test of H₀: δ₂₀₀₄ = 0 with SEs clustered by college</button><button type="button" data-v="c">t-test of H₀: γ₂₀₀₄ = 0</button><button type="button" data-v="d">t-test of H₀: β₁ = 0</button></div><div class="qz-x" hidden><p><b class="qz-v"></b> Answer: t-test of H₀: δ₂₀₀₄ = 0 with SEs clustered by college. δ₂₀₀₄ is the 2004-vs-2003 DiD. γ₂₀₀₄ is the last colleges&#x27; change, and β₁ the 2003 gap.</p></div></div>
+  <div class="qz" data-l="Test" data-a="b"><p class="qz-s"><span class="qz-n">Test · 28</span> Same event study. Question: did the groups move in parallel before Facebook?</p><div class="qz-b mc"><button type="button" data-v="a">t-test on δ₂₀₀₄</button><button type="button" data-v="b">Look at δ₂₀₀₀, δ₂₀₀₁, δ₂₀₀₂: each near zero, and jointly an F-test that all three are zero (q = 3)</button><button type="button" data-v="c">Check whether R² is high</button><button type="button" data-v="d">It can&#x27;t be checked with any number of pre-periods</button></div><div class="qz-x" hidden><p><b class="qz-v"></b> Answer: Look at δ₂₀₀₀, δ₂₀₀₁, δ₂₀₀₂: each near zero, and jointly an F-test that all three are zero (q = 3). The pre-period δₖ are the placebo DiDs. Like year effects in Lecture 16, a joint question about several coefficients is an F-test. Passing it supports parallel trends but doesn&#x27;t prove it.</p></div></div>
 </section>
 
 <section class="block quizbox" id="quiz">
