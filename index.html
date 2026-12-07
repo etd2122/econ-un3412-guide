@@ -223,7 +223,7 @@ details:hover{border-color:color-mix(in srgb,var(--accent) 30%,var(--rule))}
     <li><a href="#l16"><span class="n">L16</span>Panel data, fixed effects</a></li>
     <li><a href="#l17"><span class="n">L17</span>Differences in differences</a></li>
     <li><a href="#l18"><span class="n">L18</span>DiD with many periods</a></li>
-    <li><a href="#ahead"><span class="n">→</span>Next: regression discontinuity</a></li>
+    <li><a href="#l19"><span class="n">L19</span>Regression discontinuity</a></li>
   </ul>
   <h4>Answers</h4>
   <ul>
@@ -232,9 +232,11 @@ details:hover{border-color:color-mix(in srgb,var(--accent) 30%,var(--rule))}
     <li><a href="#ps">Problem set guide</a></li>
     <li><a href="#ps3">Problem Set 3</a></li>
     <li><a href="#ps4">Problem Set 4</a></li>
+    <li><a href="#ps5">Problem Set 5 (concept checks)</a></li>
   </ul>
   <h4>Practice for the final</h4>
   <ul>
+    <li><a href="#finalprac"><span class="n">★</span>PS5-style final practice</a></li>
     <li><a href="#finalmc"><span class="n">★</span>Final MC + which test</a></li>
     <li><a href="#quiz">T/F quiz (all lectures)</a></li>
     <li><a href="#wsquiz">Worksheet quizzes</a></li>
@@ -270,7 +272,7 @@ details:hover{border-color:color-mix(in srgb,var(--accent) 30%,var(--rule))}
     <li><b>What the course rewards:</b> reading regression output, interpreting coefficients in words with units, computing t-stats, p-values and CIs by hand, and deciding whether a comparison is causal (selection bias, \(E[u_i\mid X_i]=0\)).</li>
     <li><b>Bring the critical values in your head:</b> 1.645 (10%), 1.96 (5%), 2.576 (1%). Know \(\Phi(1.96)=0.975\), \(\Phi(1.645)=0.95\), \(\Phi(1)=0.841\), \(\Phi(2)=0.977\).</li>
   </ul>
-  <div class="callout"><p><b>Concepts over math.</b> The exam leans on understanding, not computation. Start with <a href="#story">"The one story"</a>, which connects every lecture, then use the "In plain words" boxes and concept checks. Notes cover Lectures 1–18; <a href="#ahead">"Still to come"</a> previews the next lecture. For the final, drill the <a href="#finalmc">final multiple choice</a> and its <b>Which test?</b> filter.</p></div>
+  <div class="callout"><p><b>Concepts over math.</b> The exam leans on understanding, not computation. Start with <a href="#story">"The one story"</a>, which connects every lecture, then use the "In plain words" boxes and concept checks. Notes cover Lectures 1–19 (all lectures; the last class is review). For the final, work Problem Set 5 and the <a href="#finalprac">PS5-style final practice</a>, then drill the <a href="#finalmc">final multiple choice</a> and its <b>Which test?</b> filter.</p></div>
 </section>
 
 <section class="block" id="plan">
@@ -280,11 +282,11 @@ details:hover{border-color:color-mix(in srgb,var(--accent) 30%,var(--rule))}
     <label><input type="checkbox" id="g1"><span class="d">Wed Dec 2 · 1.5h</span><span><span class="phase ph1">Notes</span> Block 1, Lectures 11–12: multiple regression, the dummy variable trap, F-tests for joint nulls, interactions (difference in <b>gaps</b> vs difference in <b>slopes</b>), polynomials. Write a 1-page summary and do the concept checks.</span></label>
     <label><input type="checkbox" id="g2"><span class="d">Thu Dec 3 · 1.5h</span><span><span class="phase ph1">Notes</span> Block 2, Lectures 13–14: LPM, probit, logit, then IV. Work the examples: turn a probit index into a probability, read LPM coefficients as percentage points, write the first stage and reduced form.</span></label>
     <label><input type="checkbox" id="g3"><span class="d">Fri Dec 4 · 1.5h</span><span><span class="phase ph2">Practice sets</span> Finish and submit <b>Problem Set 4</b> (due 11:59pm). Use the <a href="#ps4">PS4 concept checks</a> to confirm the tool and formula for each part.</span></label>
-    <label><input type="checkbox" id="g4"><span class="d">Sat Dec 5 · 3h</span><span><span class="phase ph1">Notes</span> Block 3, finish all new material: Lecture 15 (2SLS, first-stage F &gt; 10), Lecture 16 (fixed effects), Lecture 17 (diff-in-diff), <a href="#l18">Lecture 18</a> (diff-in-diff with many periods: pre-trends and the event-study figure). Then read <a href="#story">"The one story"</a> and say out loud what counterfactual each tool uses. Lecture 19 (Dec 7, regression discontinuity) gets added when posted.</span></label>
+    <label><input type="checkbox" id="g4"><span class="d">Sat Dec 5 · 3h</span><span><span class="phase ph1">Notes</span> Block 3, finish all new material: Lecture 15 (2SLS, first-stage F &gt; 10), Lecture 16 (fixed effects), Lecture 17 (diff-in-diff), <a href="#l18">Lecture 18</a> (diff-in-diff with many periods: pre-trends and the event-study figure). Then read <a href="#story">"The one story"</a> and say out loud what counterfactual each tool uses. <a href="#l19">Lecture 19</a> (Dec 7, regression discontinuity) is now posted.</span></label>
     <label><input type="checkbox" id="g5"><span class="d">Sun Dec 6 · 2.5h</span><span><span class="phase ph2">Practice sets</span> Practice problems on the new topics: Worksheets 13–16 without peeking, check against the solutions, redo every miss. Then start the problem set due Wed Dec 9.</span></label>
-    <label><input type="checkbox" id="g6"><span class="d">Wed Dec 9 · 1.5h</span><span><span class="phase ph2">Practice sets</span> Finish and submit the problem set (due today). Dutch final was yesterday, so this is your first Econ block back.</span></label>
+    <label><input type="checkbox" id="g6"><span class="d">Wed Dec 9 · 1.5h</span><span><span class="phase ph2">Practice sets</span> Finish and submit <a href="#ps5">Problem Set 5</a> (due today; it's the closest thing to the final). Dutch final was yesterday, so this is your first Econ block back.</span></label>
     <label><input type="checkbox" id="g7"><span class="d">Fri Dec 11 · 1.5h</span><span><span class="phase ph2">Practice sets</span> Write your cheat sheet: handwritten, 1 page, formulas only. Build it from the <a href="#formulas">formula sheet</a>; if you can't explain a line, it goes on your weak-topic list.</span></label>
-    <label><input type="checkbox" id="g8"><span class="d">Sat Dec 12 · 3h</span><span><span class="phase ph3">Test</span> Timed practice exam, <b>75 minutes</b> (the real length): the <a href="#finalmc">final multiple choice</a>, closed notes. Review every miss, reread that lecture stop, and list your three weakest topics.</span></label>
+    <label><input type="checkbox" id="g8"><span class="d">Sat Dec 12 · 3h</span><span><span class="phase ph3">Test</span> Timed practice exam, <b>75 minutes</b> (the real length): the <a href="#finalprac">PS5-style final practice</a>, closed notes, then the <a href="#finalmc">final multiple choice</a> L19 filter. Review every miss, reread that lecture stop, and list your three weakest topics.</span></label>
     <label><input type="checkbox" id="g9"><span class="d">Sun Dec 13 · 3h</span><span><span class="phase ph3">Test</span> Second practice set on your weakest topics: the <b>Which test?</b> filter twice, redo Problem Sets 3–4 questions on those topics, then the <a href="#tf">T/F drill</a>. Stop early and sleep.</span></label>
     <label><input type="checkbox" id="g10"><span class="d">Mon Dec 14</span><span><span class="phase ph0">Exam</span> Morning: 1 hour of light review, "The one story" and your cheat sheet only. <b>Final at 2:40pm</b> in class.</span></label>
   </div>
@@ -292,7 +294,7 @@ details:hover{border-color:color-mix(in srgb,var(--accent) 30%,var(--rule))}
 
 <section class="block" id="formulas">
   <h2>Formula sheet</h2>
-  <p class="lede">Everything you need to compute by hand, in one place. Midterm material first, then the final material (Lectures 11–17).</p>
+  <p class="lede">Everything you need to compute by hand, in one place. Midterm material first, then the final material (Lectures 11–19).</p>
   <div class="grid2">
     <div class="card"><h4>One random variable</h4>
       <p>\(E(X)=\sum_i x_i\,\Pr(X=x_i)\)</p>
@@ -370,6 +372,11 @@ details:hover{border-color:color-mix(in srgb,var(--accent) 30%,var(--rule))}
       <p>\(\hat\delta_k\) = DiD of year k vs reference year \(k_0\) (last pre-policy year). Pre-policy \(\hat\delta_k\approx0\) supports parallel trends</p>
       <p>Two-way FE: \(Y_{it}=\alpha_i+\lambda_t+\beta D_{it}+u_{it}\); \(\hat\beta\) ≈ avg post dot − avg pre dot</p>
       <p>SE from a 95% CI: (upper − lower)/(2×1.96). Facebook: 0.21 SD, CI 0.09–0.33, SE ≈ 0.061, t ≈ 3.4</p></div>
+    <div class="card"><h4>Final · Regression discontinuity (L19)</h4>
+      <p>\(Y_i=\beta_0+\beta_1D_i+\beta_2(X_i-c)+\beta_3D_i(X_i-c)+u_i\); β₁ = jump at c</p>
+      <p>Slope on the D = 0 side: β₂; on the D = 1 side: β₂ + β₃. Center X at c so β₁ is the gap <b>at</b> c</p>
+      <p>Fuzzy: first stage = jump in take-up; effect = jump in Y ÷ first stage (2SLS, D instruments treatment, X terms in both stages)</p>
+      <p>Checks: no bunching (McCrary), balance, nothing else at c, stable across bandwidths. Romania: −0.367 ÷ 0.533 ≈ −0.69</p></div>
   </div>
 </section>
 
@@ -552,6 +559,7 @@ Residuals 17868 1.2812e+13 7.1702e+08</code></pre>
     <div class="stop"><p class="sl">L16 · Watch the same units over time</p><p>With panel data, entity fixed effects remove everything about a unit that never changes, measured or not; time fixed effects remove shocks common to everyone. What's left in u is anything that varies by unit <i>and</i> over time.</p></div>
     <div class="stop"><p class="sl">L17 · Differences in differences</p><p>When a policy changes for one group and not another, the control group's change stands in for what the treated group would have done. Valid if the two would have moved in parallel (parallel trends). New Jersey's minimum wage: +2.75 workers per restaurant relative to Pennsylvania.</p></div>
     <div class="stop"><p class="sl">L18 · Checking parallel trends</p><p>Parallel trends can never be tested for the policy period, but with several years before the policy you can compute a DiD for each one. If those sit at zero and the estimates jump exactly when the policy arrives, the assumption is believable. Facebook's rollout across colleges: poor mental health rose 0.21 SD at the first colleges relative to the last.</p></div>
+    <div class="stop"><p class="sl">L19 · A rule with a cutoff</p><p>When treatment switches on at a threshold of some running variable, units just below and just above are alike in everything but treatment, so the jump in Y at the cutoff is the effect there. Valid if, without treatment, Y would pass smoothly through the cutoff: nobody sorts across it and nothing else switches at it. With partial take-up, divide by the first stage (it's IV). Romanian computer vouchers: grades fell 0.367 points; about 0.69 per computer.</p></div>
   </div>
   <div class="tip"><p>Almost any concept question can be answered by asking three things in order: (1) What is being compared? (2) What else differs between the groups being compared (what is in u)? (3) Does that make the estimate too big or too small?</p></div>
 </section>
@@ -2501,7 +2509,7 @@ coeftest(ch, vcov = vcovHC(ch, type = "HC1"))</code></pre>
 </section>
 
 <section class="block" id="l18">
-  <p class="eyebrow">Lecture 18 · Wed Dec 2 · Final material <span class="pill">New</span></p>
+  <p class="eyebrow">Lecture 18 · Wed Dec 2 · Final material</p>
   <h2>Differences in differences with many periods: Facebook and mental health</h2>
   <p class="lede">Lecture 17 had one period before the policy, so parallel trends could not even be checked. Today the data start four years before the policy. That lets us run the check Card and Krueger couldn't: compute a DiD estimate for each year and see whether the years before the policy sit at zero. The running question: did Facebook make college students' mental health worse? The study is Braghieri, Levy and Makarin (2022, <i>American Economic Review</i>), and the reading is Mastering 'Metrics ch. 5.</p>
 
@@ -2901,16 +2909,209 @@ coeftest(fe, vcov = vc)["facebook", ]</code></pre>
   <details><summary>Why do college fixed effects help when the set of colleges in the survey changes from year to year?</summary><div class="body"><div class="ans"><p>Without them, a group's average can move just because <b>different colleges</b> answered (a composition change). College FE compare each college with itself over time, so a college joining or leaving the survey doesn't shift the estimate through its level.</p></div></div></details>
 </section>
 
-<section class="block" id="ahead">
-  <p class="eyebrow">Next lecture · Mon Dec 7 <span class="pill warn">Preview</span></p>
-  <h2>Still to come: regression discontinuity</h2>
-  <p class="lede">Lecture 19 turns to a new way of finding a control group: a <b>rule</b> that assigns treatment at a cutoff. The example is home computers and school grades in Romania. Reading: Mastering 'Metrics ch. 4.</p>
-  <ul>
-    <li><b>The idea:</b> people just above and just below a cutoff (an income limit, a test score) should be alike in everything except treatment, so comparing them is close to a lottery.</li>
-    <li><b>The same question as always:</b> what fills in the counterfactual, and what has to hold for that to work? Compare it with DiD's parallel trends (<a href="#l18">Lecture 18</a>).</li>
-    <li>Review <a href="#l5">Lecture 5</a> (what randomization buys you) and <a href="#l12">Lecture 12</a> (interactions and slopes) beforehand.</li>
-  </ul>
-  <div class="callout"><p><b>Syllabus check (Sep 7 version).</b> Final exam: <b>updated to Mon Dec 14, 2:40–3:55pm in class</b> (the syllabus first listed the Registrar's period Dec 17–23), covering <b>S&amp;W chs 10–14 and Mastering 'Metrics chs 3–5</b>. Grade = 0.1·PS + 0.4·min(MT, FI) + 0.5·max(MT, FI), so a strong final counts for more than the midterm.</p></div>
+<section class="block" id="l19">
+  <p class="eyebrow">Lecture 19 · Mon Dec 7 · Final material <span class="pill">New</span></p>
+  <h2>Regression discontinuity: computers and school grades in Romania</h2>
+  <p class="lede">DiD found a control group in <b>time</b>: the control's change stood in for the treated group's counterfactual. Regression discontinuity (RD) finds one at a <b>cutoff</b>. When a rule treats everyone past a threshold, the people just below and just above it are alike in everything except the treatment. The running question: does a computer at home help a child do better in school? The study is Malamud and Pop-Eleches (2011, <i>Quarterly Journal of Economics</i>). Reading: Stock and Watson section 13.4 and Mastering 'Metrics ch. 4.</p>
+
+  <div class="journey">
+  <div class="stop"><p class="sl">Stop 1 · Rules with cutoffs</p>
+    <p><b>Turning 21 in the United States.</b> On your 21st birthday you can buy alcohol in every state, go into a bar (and a casino in most states), buy a handgun from a licensed dealer, and, since 2019, buy cigarettes (and cannabis where it's legal). The day before and the day after, you are the same person. Only the law treats you differently.</p>
+    <p><b>Deaths jump at 21.</b> Carpenter and Dobkin (2009) plot US death rates by age, 1997–2003, in small age bins. Deaths from <b>external causes</b> (accidents, suicides, homicides, alcohol poisoning) jump up right at 21. Deaths from <b>internal causes</b> (diseases) pass smoothly through 21 with no jump.</p>
+    <div class="plain"><p class="ph">In plain words</p><p>Nothing about your body changes overnight, so a jump in deaths exactly at 21 has to come from something that switches on at 21. Diseases don't respond to a legal rule, and they don't jump. That flat line is a built-in check: it's what "no effect" looks like at the same cutoff.</p></div>
+    <p><b>The general idea.</b> Many treatments are assigned by a rule: you are treated if some number is past a threshold.</p>
+    <details><summary>Slide question: why is a rule like this useful to us?</summary><div class="body"><div class="ans"><p>Everything else about people changes <b>smoothly</b> as you move through the threshold. Only the treatment <b>jumps</b>. So a jump in the outcome right at the threshold can only come from the treatment. RD compares outcomes just below and just above the threshold, and the jump is the effect.</p></div></div></details>
+    <div class="tw"><table><tr><th>Term</th><th>Meaning</th><th>Drinking age</th></tr>
+    <tr><td><b>Running variable</b> \(X_i\)</td><td>the number that decides who is treated</td><td>age</td></tr>
+    <tr><td><b>Cutoff</b> \(c\)</td><td>the value where treatment switches</td><td>21</td></tr>
+    <tr><td><b>Treatment</b> \(D_i\)</td><td>1 on one side of c, 0 on the other</td><td>legal access to alcohol (Over21 = 1 if age ≥ 21)</td></tr>
+    <tr><td><b>Bandwidth</b></td><td>how far from the cutoff the comparison reaches</td><td>e.g. ages 19 to 23</td></tr>
+    <tr><td><b>Jump</b></td><td>the gap between the two fitted lines <b>at</b> the cutoff</td><td>the extra deaths at 21</td></tr></table></div>
+    <p><b>Academic probation.</b> Universities put students with low grades on probation ("improve or be suspended"). It might <b>help</b> (a warning makes you work harder) or <b>hurt</b> (a discouraged student gives up). A university won't randomize probation, but it assigns it by a rule: at one large Canadian university, a first-year GPA below <b>1.5</b> means probation (Lindo, Sanders and Oreopoulos 2010).</p>
+    <ul>
+      <li><b>Grades next term:</b> students just below the cutoff (on probation) earn a GPA <b>0.233</b> higher next term than students just above it.</li>
+      <li><b>Leaving the university:</b> the share who leave after first year jumps up below the cutoff, clearly for <b>men</b>, much less for <b>women</b>.</li>
+    </ul>
+    <details><summary>Slide question: students on probation who come back earn higher grades. What about the ones who don't come back?</summary><div class="body"><div class="ans"><p>The 0.233 is measured only on students who <b>returned</b>. If probation pushes some students to leave, and those leavers would have done worse, the returners on the probation side are a selected, stronger group. Part of the 0.233 can be <b>who stayed</b>, not how much probation helped. (The same selection problem as Lecture 5: compare groups that differ for reasons other than the treatment.)</p></div></div></details>
+    <details><summary>Slide question: who responds to probation by leaving?</summary><div class="body"><div class="ans"><p><b>Men</b>: the share leaving jumps up just below the cutoff for men and barely moves for women. Same rule, different responses, so it pays to look at subgroups.</p></div></div></details>
+  </div>
+
+  <div class="stop"><p class="sl">Stop 2 · Computer vouchers in Romania</p>
+    <p><b>The question.</b> Governments pay for computers for poor children, hoping they will learn more. Children with a computer at home get better grades than children without one.</p>
+    <details><summary>Slide question: does this show that a computer at home raises grades?</summary><div class="body"><div class="ans"><p><b>No.</b> Family income (W) drives both: richer families are more likely to own a computer <b>and</b> their children do better in school for many other reasons (books, time, parents' education). The comparison mixes the computer with everything income brings: <b>omitted variable bias</b> (<a href="#l10">L10</a>), or selection bias (<a href="#l5">L5</a>).</p></div></div></details>
+    <details><summary>Slide question: what experiment would measure the effect of a home computer on grades?</summary><div class="body"><div class="ans"><p>A <b>lottery</b>: give computers to randomly chosen families and compare their children's grades with the others'. The lottery makes owning a computer unrelated to income, parents and everything else that drives grades. Governments rarely use lotteries; they use <b>rules</b>. Close to the cutoff, a rule can do the work of a lottery.</p></div></div></details>
+    <p><b>The Euro 200 program (2008).</b></p>
+    <ul>
+      <li>A voucher worth <b>200 euros</b> (about $300) toward a home computer, for low-income families with children in school.</li>
+      <li>Families with income below 150 RON per person a month (about $65) could apply. <b>52,212</b> did.</li>
+      <li>Money for <b>35,484</b> vouchers. Applicants were ranked by income per person, and the poorest 35,484 won.</li>
+      <li>The last winner had <b>62.58 RON</b> per person (about $27 a month). That is the cutoff.</li>
+    </ul>
+    <details><summary>Slide question: why not compare the grades of all winners with the grades of all other applicants?</summary><div class="body"><div class="ans"><p>Winners are, by construction, <b>poorer</b> than losers. A family at 10 RON and a family at 140 RON differ in far more than the voucher. Comparing all winners with all losers mixes the voucher's effect with the effect of income. Only near 62.58 are winners and losers comparable.</p></div></div></details>
+    <p><b>Who gets a voucher?</b> Plot the share of winners against income minus 62.58 (each dot = families in a 5 RON bin). It is <b>1</b> to the left of zero and <b>0</b> to the right: Winner = 1 if income ≤ 62.58. The running variable is income per person, the cutoff is 62.58 RON, the treatment is winning a voucher.</p>
+    <p><b>From the cutoff to a regression</b>, in four steps:</p>
+    <ol>
+      <li>Right at the cutoff, which side a family lands on is <b>as good as random</b>.</li>
+      <li>Almost no family is <b>exactly</b> at the cutoff, so use the families within a <b>bandwidth</b>, close enough to be similar.</li>
+      <li>Even inside the bandwidth, winners are still <b>poorer</b> than the others. A plain difference in averages still mixes the voucher with income.</li>
+      <li>So <b>control for income</b>: fit a line on each side and compare the two lines <b>at</b> the cutoff.</li>
+    </ol>
+    <figure style="margin:12px 0">
+<svg viewBox="0 0 520 300" width="520" height="300" role="img" aria-label="Reduced form, schematic. Grade in Romanian against income per person minus the cutoff. The winners' line, left of zero, ends at about 7.38 at the cutoff. The other applicants' line, right of zero, starts at about 7.75. A dashed line extends the right-hand line to the left: what winners would have scored without the voucher. The gap at zero, minus 0.367, is the effect of the voucher." style="max-width:100%;height:auto">
+<rect x="65" y="30" width="160" height="220" fill="var(--accent)" opacity="0.07"/>
+<g font-size="11" fill="var(--muted)">
+<line x1="65" y1="250" x2="465" y2="250" stroke="var(--rule)" stroke-width="1.4"/>
+<line x1="65" y1="140" x2="465" y2="140" stroke="var(--rule)" stroke-width="0.6" stroke-dasharray="2 4"/>
+<line x1="65" y1="30" x2="465" y2="30" stroke="var(--rule)" stroke-width="0.6" stroke-dasharray="2 4"/>
+<text x="60" y="254" text-anchor="end">7.0</text>
+<text x="60" y="144" text-anchor="end">7.5</text>
+<text x="60" y="34" text-anchor="end">8.0</text>
+<text x="65" y="268" text-anchor="middle">−60</text>
+<text x="145" y="268" text-anchor="middle">−30</text>
+<text x="225" y="268" text-anchor="middle">0</text>
+<text x="305" y="268" text-anchor="middle">30</text>
+<text x="385" y="268" text-anchor="middle">60</text>
+<text x="465" y="268" text-anchor="middle">90</text>
+<text x="265" y="290" text-anchor="middle">income per person minus 62.58 (RON)</text>
+<text x="16" y="140" transform="rotate(-90 16,140)" text-anchor="middle">grade in Romanian</text>
+</g>
+<line x1="225" y1="30" x2="225" y2="250" stroke="var(--fixc)" stroke-width="1.2" stroke-dasharray="6 4"/>
+<line x1="65" y1="80.6" x2="225" y2="85" stroke="var(--tip)" stroke-width="2" stroke-dasharray="7 4"/>
+<line x1="65" y1="96" x2="225" y2="165.7" stroke="var(--accent)" stroke-width="2.6"/>
+<line x1="225" y1="85" x2="465" y2="91.6" stroke="var(--ink)" stroke-width="2.6"/>
+<line x1="232" y1="88" x2="232" y2="162" stroke="var(--fixc)" stroke-width="1.6"/>
+<path d="M228,156 L232,164 L236,156" fill="none" stroke="var(--fixc)" stroke-width="1.6"/>
+<text x="240" y="130" font-size="11" fill="var(--fixc)" font-weight="700">jump = β₁ = −0.367</text>
+<text x="72" y="68" font-size="11" fill="var(--tip)">winners without the voucher (counterfactual)</text>
+<text x="80" y="200" font-size="11" fill="var(--accent)" font-weight="700">winners</text>
+<text x="380" y="78" font-size="11" fill="var(--ink)" font-weight="700">other applicants</text>
+</svg>
+    <figcaption class="small">Schematic redrawn from the slide (Malamud and Pop-Eleches 2011). The line shapes are approximate; the jump, −0.367, is the paper's estimate. The dashed line is never observed: it is what the assumption says winners would have scored.</figcaption></figure>
+    <div class="callout"><p><b>The RD assumption.</b> Without the voucher, average grades would pass <b>smoothly</b> through the cutoff. Then the dashed line is the counterfactual, and the gap between it and the winners' line at the cutoff is the effect.</p></div>
+    <p><b>The result.</b> Winning a voucher <b>lowered</b> the grade in Romanian by about <b>0.367 points</b> (on a 1–10 scale).</p>
+    <details><summary>Slide question: why would a computer at home lower grades?</summary><div class="body"><div class="ans"><p>A computer is not a tutor. Time on a home computer went largely to <b>games</b>, not schoolwork, and it took time away from <b>homework and reading</b>. The paper finds that the children got better at using computers but did worse in Romanian, math and English, and the drop was smaller in homes where parents set rules about computer use. The lesson for policy: what matters is how the device is used, not owning it.</p></div></div></details>
+  </div>
+
+  <div class="stop"><p class="sl">Stop 3 · Estimating the jump</p>
+    <p><b>One slope on both sides.</b> Measure income from the cutoff, \(X_i-c\), and add a dummy for winning:</p>
+    \[Grade_i=\beta_0+\beta_1Winner_i+\beta_2(X_i-c)+u_i,\qquad c=62.58\]
+    <details><summary>Slide question: what is the expected grade at the cutoff for a family that did not win? For a winner?</summary><div class="body"><div class="ans"><p>At \(X_i=c\) the term \(\beta_2(X_i-c)\) is 0. Non-winner: \(\beta_0\). Winner: \(\beta_0+\beta_1\). So <b>β₁ is the jump at the cutoff</b>. Two parallel lines, vertical distance β₁ (the dummy shifts the intercept, <a href="#l12">L12</a>).</p></div></div></details>
+    <p><b>A different slope on each side.</b> The outcome may change with income at a different rate for winners and for the others. Interact:</p>
+    \[Grade_i=\beta_0+\beta_1Winner_i+\beta_2(X_i-c)+\beta_3\,Winner_i\times(X_i-c)+u_i\]
+    <div class="tw"><table><tr><th>Coefficient</th><th>Meaning</th></tr>
+    <tr><td>β₀</td><td>expected grade of a non-winner <b>at</b> the cutoff (the right-hand line at 0)</td></tr>
+    <tr><td><b>β₁</b></td><td><b>the jump at the cutoff</b>: the effect of winning a voucher. Paper: −0.367 (SE 0.104)</td></tr>
+    <tr><td>β₂</td><td>slope <b>above</b> the cutoff (non-winners)</td></tr>
+    <tr><td>β₃</td><td>how much the slope <b>differs</b> below the cutoff; the winners' slope is β₂ + β₃ (difference in slopes, <a href="#l12">L12</a>)</td></tr></table></div>
+    <details><summary>Slide question: why subtract the cutoff c from income?</summary><div class="body"><div class="ans"><p>So that <b>"X − c = 0" is the cutoff</b>. With an interaction, the coefficient on Winner is the gap between the two lines where the other regressors equal zero. If you used raw income, β₁ would be the gap at income = 0 RON, far from the cutoff and outside the comparison you trust. Centering makes β₁ the gap <b>at</b> the cutoff, which is the jump. (Same idea as the L12 "gap at age 0" trap.)</p></div></div></details>
+    <p><b>Testing the jump:</b> t = −0.367 / 0.104 ≈ <b>−3.5</b>, |t| &gt; 1.96, so reject "no effect of winning" at 5% (and at 1%). 95% CI: −0.367 ± 1.96 × 0.104 = [−0.571, −0.163].</p>
+<pre><code>* Stata
+generate x = income - 62.58
+generate winner = x &lt;= 0
+generate winner_x = winner*x
+regress grade winner x winner_x, robust
+regress grade winner x winner_x if abs(x) &lt;= 15, robust   // narrower bandwidth
+
+# R
+library(lmtest); library(sandwich)
+d$x &lt;- d$income - 62.58
+d$winner &lt;- as.numeric(d$x &lt;= 0)
+rd &lt;- lm(grade ~ winner * x, data = d)          # winner, x, winner:x
+coeftest(rd, vcov = vcovHC(rd, type = "HC1"))
+rd15 &lt;- lm(grade ~ winner * x, data = subset(d, abs(x) &lt;= 15))</code></pre>
+    <p><b>Choosing the bandwidth.</b></p>
+    <details><summary>Slide question: what do we gain and what do we lose with a narrower bandwidth?</summary><div class="body"><div class="ans">
+      <div class="tw"><table><tr><th></th><th>Wide bandwidth</th><th>Narrow bandwidth</th></tr>
+      <tr><td>Families compared</td><td>some far from the cutoff</td><td>nearly identical in income</td></tr>
+      <tr><td>Shape of the fitted line</td><td>matters a lot (a wrong straight line far away can fake or hide a jump)</td><td>matters little (any smooth curve is close to a line over a short range)</td></tr>
+      <tr><td>Standard error</td><td>small (many families)</td><td>large (few families)</td></tr></table></div>
+      <p>Narrow = <b>less bias, more noise</b>. Wide = <b>more precision, more risk of bias</b>. It's the bias–variance trade-off.</p></div></div></details>
+    <ul>
+      <li>Software picks a bandwidth that balances the two (<code>rdrobust</code> in Stata and R).</li>
+      <li>Researchers also report several bandwidths. In Romania the jump in Romanian grades is <b>negative in all eight specifications</b> of the paper, from −0.328 to −1.118. A result that survives a narrower bandwidth is more believable.</li>
+    </ul>
+  </div>
+
+  <div class="stop"><p class="sl">Stop 4 · The first stage and compliance</p>
+    <p><b>Sharp and fuzzy designs.</b> Plot <b>take-up</b> of the treatment against the running variable.</p>
+    <div class="tw"><table><tr><th>Design</th><th>Compliance</th><th>Take-up at the cutoff</th><th>Example</th></tr>
+    <tr><td><b>Sharp</b></td><td>full</td><td>jumps from 1 to 0 (or 0 to 1)</td><td>academic probation: everyone below 1.5 is on it</td></tr>
+    <tr><td><b>Fuzzy</b></td><td>partial</td><td>jumps by <b>less than 1</b></td><td>Romania: some winners never bought a computer; some losers bought one themselves</td></tr></table></div>
+    <details><summary>Slide question: is the drinking age sharp or fuzzy for drinking alcohol?</summary><div class="body"><div class="ans"><p><b>Fuzzy.</b> Legal access switches from 0 to 1 at 21 (sharp for <i>the law</i>), but <b>drinking</b> doesn't: many people drink before 21 and some never drink after. The share who drink jumps at 21, by less than 1. So the jump in deaths is the effect of <b>legal access</b>, not the effect of drinking itself.</p></div></div></details>
+    <p><b>A voucher and a computer are different things.</b> Winning a voucher → computer at home → school grades. The −0.367 is the effect of <b>winning a voucher</b>. The policy question is the effect of <b>a computer at home</b>.</p>
+    <details><summary>Slide question: when would the two effects be the same?</summary><div class="body"><div class="ans"><p>When <b>every winner gets a computer and no loser does</b> (a sharp design for computers): then winning and owning are the same thing, and the first stage is exactly 1.</p></div></div></details>
+    <p><b>The first stage.</b> Share with a computer one year later:</p>
+    <div class="tw"><table><tr><th>At the cutoff</th><th>Share with a computer</th></tr>
+    <tr><td>Just below (winners)</td><td>about 0.87</td></tr>
+    <tr><td>Just above (no voucher)</td><td>about 0.34</td></tr>
+    <tr><td><b>Jump = first stage</b></td><td><b>0.533</b> (SE 0.038), t = 14.0</td></tr></table></div>
+    <p>The voucher clearly moves computer ownership: 53 more families in 100 have a computer just because they won.</p>
+    <p><b>Two jumps at the cutoff.</b> Run the RD regression twice, with the same right-hand side:</p>
+    \[\text{First stage: }Computer_i=\pi_0+\pi_1Winner_i+\dots\quad\hat\pi_1=0.533\]
+    \[\text{Reduced form: }Grade_i=\gamma_0+\gamma_1Winner_i+\dots\quad\hat\gamma_1=-0.367\]
+    <details><summary>Slide question: what is the effect of a computer at home on the grade in Romanian?</summary><div class="body"><div class="ans">
+      \[\hat\beta^{IV}=\frac{\hat\gamma_1}{\hat\pi_1}=\frac{-0.367}{0.533}\approx\mathbf{-0.69}\]
+      <p>Only 53% of the jump in winning turned into a jump in computers, so the whole −0.367 drop in grades came from those 0.533 extra computers. Scale it up: per computer, grades fall about <b>0.69 points</b>. This is the IV formula from <a href="#l14">L14</a> (reduced form ÷ first stage), the same as the "effect of the offer ÷ take-up" idea from Lecture 5.</p></div></div></details>
+    <p><b>The voucher is an instrument</b> for having a computer:</p>
+    <div class="tw"><table><tr><th>IV condition</th><th>In Romania</th></tr>
+    <tr><td><b>Relevance</b></td><td>winning raises computer ownership by 0.533 (t = 14, far above F = 10)</td></tr>
+    <tr><td><b>As good as random</b></td><td>close to the cutoff, which side a family lands on is unrelated to u</td></tr>
+    <tr><td><b>Exclusion</b></td><td>winning changes grades <b>only</b> by putting a computer in the home</td></tr></table></div>
+    <p>With 2SLS (<a href="#l15">L15</a>): instrument Computer with Winner, and keep the running-variable terms \((X_i-c)\) and \(Winner_i\times(X_i-c)\) as <b>controls in both stages</b>.</p>
+<pre><code>* Stata
+ivregress 2sls grade x winner_x (computer = winner), robust
+
+# R
+library(AER)
+iv &lt;- ivreg(grade ~ computer + x + winner:x | winner + x + winner:x, data = d)
+coeftest(iv, vcov = vcovHC(iv, type = "HC1"))</code></pre>
+  </div>
+
+  <div class="stop"><p class="sl">Stop 5 · Can we believe it?</p>
+    <p>Two things must hold:</p>
+    <ol>
+      <li><b>No bunching:</b> people cannot choose which side of the cutoff they're on.</li>
+      <li><b>Balance:</b> nothing other than the treatment changes at the cutoff.</li>
+    </ol>
+    <details><summary>Slide question: suppose families had known in advance that the cutoff would be 62.58 RON. What might some have done, and what would that do to the comparison?</summary><div class="body"><div class="ans"><p>Families just above 62.58 would have tried to <b>report a lower income</b> to land just below. The families who manage to do that (better informed, more motivated, more willing to bend rules) are different from those who don't, so the families just below the cutoff would no longer be comparable with those just above. The "as good as random" logic breaks. In Romania this was unlikely: the cutoff was <b>unknown</b> when families applied (it depended on how many applied and on the budget), and families had to show <b>original income documents</b>.</p></div></div></details>
+    <p><b>Checking for bunching.</b></p>
+    <details><summary>Slide question: how would you show that students do not bunch on one side of the probation cutoff?</summary><div class="body"><div class="ans"><p>Draw a <b>histogram of the running variable</b> (number of students in each GPA bin). If students could push themselves just above 1.5 to avoid probation, there would be a pile-up just above and a dip just below. In Lindo et al. the count changes smoothly through the cutoff. The formal version is the <b>McCrary test</b>: a test for a jump in the <b>density</b> of the running variable at the cutoff.</p></div></div></details>
+    <p><b>When people can aim at a cutoff, they bunch.</b> US marathon finish times (3.17 million runners) pile up just <b>under 4:00</b>: runners choose their pace and push to beat a round number.</p>
+    <details><summary>Slide question: what happens around four hours, and why would RD fail here?</summary><div class="body"><div class="ans"><p>There are many more runners just under 4:00 than just over. Runners just under 4:00 differ from those just over in <b>how hard they pushed</b> (motivation, preparation). Comparing them doesn't isolate a "sub-4" effect: the people on each side were sorted, not randomly placed.</p></div></div></details>
+    <p><b>Balance.</b> Plot characteristics fixed <b>before</b> the treatment against the running variable: the head of household's sex, age and schooling. In Romania none of them jumps at the cutoff.</p>
+    <details><summary>Slide question: the voucher can't change the age or schooling of the head of household. Why look at them?</summary><div class="body"><div class="ans"><p><b>Because the voucher can't change them</b>, any jump in them at the cutoff would have to come from something else: sorting across the cutoff or a different difference between the two groups. That's exactly what would bias the grade comparison. No jump in these is evidence the two sides are comparable, like checking balance on baseline covariates in a randomized experiment (<a href="#l5">L5</a>).</p></div></div></details>
+    <details><summary>Slide question: suppose a child allowance were also paid to families below 62.58 RON. What would the jump in grades measure?</summary><div class="body"><div class="ans"><p>The effect of the voucher <b>plus</b> the effect of the allowance, mixed together. RD credits <b>everything</b> that switches at the cutoff to "the treatment". In Romania, 62.58 came from this one program's applicants and budget, so nothing else used it. Many cutoffs are <b>shared</b>: at 65, Americans become eligible for Medicare <b>and</b> many retire, so a jump at 65 in health can't be pinned on Medicare alone. Always ask: what else does the rule trigger at the same value?</p></div></div></details>
+  </div>
+  </div>
+
+  <h3>RD next to the other designs</h3>
+  <div class="tw"><table><tr><th>Design</th><th>What stands in for the counterfactual</th><th>Key assumption</th><th>How you check it</th></tr>
+  <tr><td>Experiment (<a href="#l5">L5</a>)</td><td>the randomized control group</td><td>random assignment</td><td>balance on baseline traits</td></tr>
+  <tr><td>IV (<a href="#l14">L14–15</a>)</td><td>variation in X driven only by Z</td><td>relevance, exogeneity/exclusion</td><td>first-stage F &gt; 10; exclusion argued, not tested</td></tr>
+  <tr><td>DiD (<a href="#l17">L17–18</a>)</td><td>the control group's <b>change over time</b></td><td>parallel trends</td><td>pre-period event-study dots near 0</td></tr>
+  <tr><td><b>RD</b> (L19)</td><td>units <b>just on the other side</b> of the cutoff (the fitted line extended to c)</td><td>outcome would pass <b>smoothly</b> through c without the treatment</td><td>no bunching (histogram, McCrary), balance of pre-treatment traits, nothing else at c, robust to bandwidth</td></tr></table></div>
+
+  <div class="mine"><p class="mh">What to remember</p><ul>
+    <li>When a rule gives treatment on one side of a cutoff, units just below and just above are alike except for the treatment.</li>
+    <li>The jump in the outcome at the cutoff is the effect of the rule <b>for units at the cutoff</b> (a local effect: it says nothing directly about families at 10 RON or 140 RON).</li>
+    <li>Estimate it with \(Y_i=\beta_0+\beta_1D_i+\beta_2(X_i-c)+\beta_3D_i(X_i-c)+u_i\). β₁ is the jump because X is centered at c.</li>
+    <li>Narrower bandwidth: less dependence on the line's shape (less bias), larger SE. The estimate should survive it.</li>
+    <li>First stage = the jump in the <b>treatment</b>. Fuzzy (below 1): effect of treatment = jump in outcome ÷ first stage, i.e. IV/2SLS with the side-of-cutoff dummy as the instrument.</li>
+    <li>RD fails if units can <b>place themselves</b> on one side (bunching), or if <b>something else</b> changes at the same cutoff.</li>
+    <li>Romania, 2008: winning a computer voucher lowered Romanian grades by <b>0.367</b> points; per computer, about <b>0.69</b>.</li>
+  </ul></div>
+
+  <div class="trap"><p>(1) Comparing <b>all</b> treated with <b>all</b> untreated: that's a plain group comparison, and winners are poorer. RD compares at the cutoff. (2) Reading β₁ from a regression on <b>raw</b> income with an interaction: that's the gap at income 0, not at the cutoff. (3) Calling the voucher effect (−0.367) the effect of a computer: that needs the first stage. (4) Thinking a narrow bandwidth is always better: it costs precision. (5) Saying RD needs no assumptions: it needs smoothness at c, no sorting and nothing else switching at c. (6) Treating the RD effect as the effect for everyone: it's for units near the cutoff.</p></div>
+
+  <h3>Concept checks</h3>
+  <details><summary>A scholarship goes to every student with a test score of 80 or more. Name the running variable, cutoff and treatment. Sharp or fuzzy?</summary><div class="body"><div class="ans"><p>Running variable: test score. Cutoff: 80. Treatment: getting the scholarship (D = 1 if score ≥ 80). If <b>every</b> student at 80+ gets it and nobody below does, it's <b>sharp</b>. If some eligible students turn it down, or some below 80 get it another way, it's fuzzy.</p></div></div></details>
+  <details><summary>Y = 5.2 − 0.4·D + 0.02·(X − c) + 0.01·D·(X − c), where D = 1 below c. What's the expected Y at the cutoff for each side, and the two slopes?</summary><div class="body"><div class="ans"><p>At X = c: untreated 5.2, treated 5.2 − 0.4 = 4.8. Jump = <b>−0.4</b>. Slope above c (D = 0): 0.02. Slope below c (D = 1): 0.02 + 0.01 = 0.03. (Made-up numbers.)</p></div></div></details>
+  <details><summary>Made-up fuzzy RD: the reduced-form jump in test scores is 6 points; take-up of a tutoring program jumps from 0.20 to 0.60 at the cutoff. Effect of tutoring?</summary><div class="body"><div class="ans"><p>First stage = 0.60 − 0.20 = 0.40. Effect = 6 / 0.40 = <b>15 points</b>. The reduced form is the effect of being eligible; dividing by the first stage scales it to the effect of actually getting tutoring.</p></div></div></details>
+  <details><summary>You narrow the bandwidth from 60 RON to 7.5 RON and the estimate moves from −0.40 to −0.35 while the SE triples. What do you conclude?</summary><div class="body"><div class="ans"><p>The point estimate is <b>stable</b>: it doesn't depend much on how far from the cutoff you look, which is reassuring about the line's shape (bias). The SE tripled because far fewer families are used. A stable estimate with a bigger SE is the normal pattern; a sign flip or a large swing would be a warning.</p></div></div></details>
+  <details><summary>A histogram of the running variable shows many more units just below the cutoff than just above. What's the problem, and which test checks it?</summary><div class="body"><div class="ans"><p><b>Bunching</b>: units seem to sort themselves onto one side, so those just below may differ from those just above in ways that also affect Y. The comparison is no longer as good as random. The <b>McCrary test</b> checks for a jump in the density of the running variable at the cutoff.</p></div></div></details>
+  <details><summary>The share of female heads of household jumps by 15 points at the cutoff. Why is that a problem even though the voucher can't change anyone's sex?</summary><div class="body"><div class="ans"><p>Exactly because the voucher <b>can't</b> cause it: the jump means the two sides differ in who they are, not just in treatment (sorting, or something else at the cutoff). Any effect of a female household head on grades would be mixed into the grade jump. Balance on pre-treatment traits fails.</p></div></div></details>
+  <details><summary>True or false: deaths from internal causes not jumping at 21 proves that alcohol causes the jump in external deaths.</summary><div class="body"><div class="ans"><p><b>False</b> (too strong). It's supporting evidence: it shows deaths don't jump at 21 just because of some age artifact, and that the jump is in the causes alcohol can plausibly affect. It doesn't rule out something else that starts at 21 and affects accidents (e.g. other legal changes at 21).</p></div></div></details>
+  <details><summary>Why do RD and DiD need different checks?</summary><div class="body"><div class="ans"><p>They use different counterfactuals. DiD uses the control group's change over time, so you check whether the groups moved together <b>before</b> the policy (pre-trends). RD uses units just across a cutoff, so you check whether units could <b>sort</b> across it (density) and whether anything other than treatment <b>jumps</b> at it (balance, other rules).</p></div></div></details>
 </section>
 
 <section class="block" id="ws">
@@ -3318,7 +3519,7 @@ coeftest(fe, vcov = vc)["facebook", ]</code></pre>
   <tr><td>6.3–6.4 SE, t, CI, test β₁ = 1,000</td><td>Reading the output columns; testing a value other than 0</td><td><a href="#l9">L9</a> inference</td><td>\(t=(\hat\beta_1-\beta_{1,0})/SE\); \(\hat\beta_1\pm1.96\,SE\)</td></tr>
   <tr><td>6.5 R² and SER</td><td>What fit measures mean in words; low R² ≠ unimportant</td><td><a href="#l8">L8</a>; compare SER to the SD of earnings</td><td>\(R^2=1-SSR/TSS\); \(SER=\sqrt{SSR/(n-2)}\)</td></tr>
   <tr><td>6.6 Log earnings</td><td>Log-linear interpretation; comparing a % slope with a $ slope at the mean</td><td><a href="#l8">L8</a> log table</td><td>\(100\hat\beta_1\)% per unit; \(\hat\beta_1^{\$}/\bar Y\)</td></tr>
-  <tr><td>6.7 Women and men</td><td>Omitted variable bias: what in u is correlated with height</td><td><a href="#l9">L9</a> consistency, <a href="#ahead">OVB preview</a></td><td>\(\hat\beta_1\xrightarrow{p}\beta_1+\mathrm{cov}(X,u)/\mathrm{var}(X)\)</td></tr>
+  <tr><td>6.7 Women and men</td><td>Omitted variable bias: what in u is correlated with height</td><td><a href="#l9">L9</a> consistency, <a href="#l10">L10 OVB</a></td><td>\(\hat\beta_1\xrightarrow{p}\beta_1+\mathrm{cov}(X,u)/\mathrm{var}(X)\)</td></tr>
   <tr><td>7. True/False/Uncertain</td><td>Mechanics of OLS: what β₀ means, sign of slope, rescaling, point of means, R², unbiasedness</td><td><a href="#l7">L7</a>–<a href="#l9">L9</a>; the <a href="#tf">T/F drill</a> is the same style</td><td>\(\hat\beta_1=s_{XY}/s_X^2\); \(\hat\beta_0=\bar Y-\hat\beta_1\bar X\); \(\sum\hat u_i=0\)</td></tr>
   <tr><td>8. Log models</td><td>Identify linear-log, log-linear, log-log and read β₁</td><td><a href="#l8">L8</a></td><td>1% → \(0.01\beta_1\) units; 1 unit → \(100\beta_1\)%; 1% → \(\beta_1\)%</td></tr>
   </table></div>
@@ -3583,7 +3784,7 @@ ivregress 2sls lwage (educ = brthord), robust</code></pre>
 </section>
 
 <section class="block" id="ps4">
-  <p class="eyebrow">Problem Set 4 · 2SLS and panel data <span class="pill">New</span></p>
+  <p class="eyebrow">Problem Set 4 · 2SLS and panel data</p>
   <h2>Problem Set 4: two-stage least squares, weak instruments, fixed effects</h2>
   <p class="lede">Same layout as Problem Set 3: each problem starts with a concept check (what's being tested, which lecture taught it, the formula you need), then the code, then answers in the dropdowns. Write your own answer in the .Rmd first, then open the dropdown to check it. Robust SEs everywhere (R <code>vcovHC(type = "HC1")</code> = Stata <code>, robust</code>); Problem 3 is clustered by firm.</p>
   <div class="callout"><p><b>Before you submit.</b> Paste each command and the output you used under the answer, and attach the full script. The numbers here come from R. Problem 2 is a simulation, so your numbers will differ a little with a different seed. In Problem 3, Stata's <code>xtreg, fe vce(cluster cusip)</code> makes a slightly different small-sample adjustment from R's <code>vcovCL</code>, so clustered SEs and F-statistics can differ in the 2nd digit. The PS also asks you to <b>state if you used AI and what for</b>.</p></div>
@@ -3761,6 +3962,69 @@ coef(lm(ikb ~ qb + factor(cusip) + factor(year) + manuf, data = p))["manuf"]   #
     <p><b>Why:</b> isic never changes within a firm (0 of 188 firms switch industry), so manuf is constant over time for each firm. It's an exact combination of the firm dummies (the sum of the dummies for the manufacturing firms): <b>perfect multicollinearity</b> (<a href="#l11">L11</a>). Its effect is absorbed into α<sub>i</sub>. Fixed effects can't estimate the effect of any time-invariant variable, the same reason a state FE regression can't give the effect of latitude (<a href="#l16">L16</a> concept checks). That's why the PS says put manuf <b>last</b>: R drops the last collinear regressor, so you see the NA on manuf rather than on a firm dummy.</p></div></div></details>
 
   <div class="tip"><p>PS4 patterns for the final. <b>IV with a control:</b> the control goes in both stages; check relevance with F <i>holding the control fixed</i>; report the one-command SE. <b>Weak instruments:</b> F &lt; 10 ⇒ wide, non-normal estimates that lean toward OLS; strength depends on nπ₁², not validity. <b>Panel:</b> pooled → firm FE (what moved tells you about time-invariant OVB) → add year FE → joint F on the year dummies → cluster by entity → time-invariant regressors are absorbed.</p></div>
+</section>
+
+<section class="block" id="ps5">
+  <p class="eyebrow">Problem Set 5 · DiD and RD · due Wed Dec 9 <span class="pill">New</span></p>
+  <h2>Problem Set 5: differences in differences and regression discontinuity</h2>
+  <p class="lede">Concept checks only: for every part, what's being tested, where it was taught, and the formula or command you need. No answers here while the set is open. You were told PS5 looks a lot like the final, so treat each row as an exam question: before running anything, say out loud what the number <i>should</i> mean. The <a href="#finalprac">PS5-style final practice</a> below has new problems in the same format, with answers.</p>
+  <div class="callout"><p><b>Rules from the PS.</b> Every problem is code: paste the command and the output you used under each answer and attach the full do-file/script. All standard errors <b>robust</b> (Stata <code>, robust</code>; R <code>vcovHC(fit, type = "HC1")</code>) unless the question is about clustering. State if you used AI and what for.</p></div>
+
+  <h3>Problem 1 · The Great Recession and a normal year (DiD with two cross-sections)</h3>
+  <p class="small">Data: <code>employment_08_09</code> (5,412 workers) and <code>employment_06_07</code> (5,220). Different workers in each file: these are two <b>repeated cross-sections</b>, not a panel.</p>
+  <div class="tw"><table>
+  <tr><th>Part</th><th>Concept being tested</th><th>Where taught</th><th>Formulas / tools</th></tr>
+  <tr><td>1</td><td>Building the 2×2: group dummy and period dummy</td><td><a href="#l17">L17</a></td><td>Stack the files (Stata <code>append</code>; R <code>rbind</code>). <i>hs</i> = "diploma <b>or less</b>": check the codebook, two education dummies qualify. Count cells with <code>tab hs recession</code> / <code>table(d$hs, d$recession)</code></td></tr>
+  <tr><td>2</td><td>DiD from four cell means; percentage points</td><td><a href="#l17">L17</a> Stops 2–4</td><td>\(\hat d=(\bar Y_{HS,rec}-\bar Y_{HS,norm})-(\bar Y_{more,rec}-\bar Y_{more,norm})\). A mean of a 0/1 variable is a share; ×100 for points</td></tr>
+  <tr><td>3</td><td>Reading the four coefficients of the DiD regression; t-test, CI</td><td><a href="#l17">L17</a> Stop 5, <a href="#l12">L12</a> (two dummies interacted = difference in <b>gaps</b>), <a href="#l13">L13</a> (LPM)</td><td>Map each β to a cell or a difference of cells from part 2. \(t=\hat\beta_3/SE\); \(\hat\beta_3\pm1.96\,SE\)</td></tr>
+  <tr><td>4</td><td>Same design, different outcome; a gap and a change in a gap</td><td><a href="#l17">L17</a>, <a href="#l13">L13</a></td><td>Normal-year gap = a single coefficient; "same gap in the recession year" = H₀ on the interaction. For "why different": read the codebook definitions of <i>employed</i> and <i>unemployed</i> carefully</td></tr>
+  <tr><td>5</td><td>When to cluster</td><td><a href="#l16">L16</a> Stop 7, <a href="#l18">L18</a> Stop 4</td><td>Ask: are there repeated observations of the same unit, or groups sharing shocks, whose errors are correlated?</td></tr>
+  <tr><td>6</td><td>What β̂₃ identifies; parallel trends stated for <b>this</b> setting; what β̂₂ says</td><td><a href="#l17">L17</a> Stop 3, <a href="#l18">L18</a> Stop 3</td><td>Write the counterfactual: the change for the HS group <i>without</i> a differential recession hit = the change for the others. Is the control group itself untouched by the recession?</td></tr>
+  </table></div>
+
+  <h3>Problem 2 · Police and car theft in Buenos Aires (DiD, event study, two-way FE)</h3>
+  <p class="small">Data: <code>police</code>, 876 blocks × 9 months (April–December 1994) = 7,884 rows; 37 protected blocks. Codebook details that matter: July counts only July 1–17; thefts can be fractions (corner thefts are split).</p>
+  <div class="tw"><table>
+  <tr><th>Part</th><th>Concept being tested</th><th>Where taught</th><th>Formulas / tools</th></tr>
+  <tr><td>1(a)</td><td>DiD from four cell means</td><td><a href="#l17">L17</a></td><td>Post = 1 for month ≥ 8. Four means of thefts: protected/other × before/after</td></tr>
+  <tr><td>1(b)</td><td>Regression version; clustering in a panel</td><td><a href="#l17">L17</a>, <a href="#l16">L16</a> Stop 7</td><td><code>regress thefts protected post protected_post, vce(cluster block)</code>; R <code>vcovCL(fit, cluster = ~block)</code>. Independent units = blocks, not rows</td></tr>
+  <tr><td>1(c)</td><td>The counterfactual level and a percentage effect</td><td><a href="#l17">L17</a> Stop 3</td><td>Counterfactual post mean for protected = protected pre mean + control's change. % effect = DiD ÷ counterfactual</td></tr>
+  <tr><td>2</td><td>Event study: one DiD per month vs a reference month</td><td><a href="#l18">L18</a> Stops 3–4</td><td><code>regress thefts i.protected##ib7.month, vce(cluster block)</code> then <code>coefplot</code>; R <code>relevel(factor(month), ref = "7")</code>, <code>protected * month</code>. Pre-period coefficients should be ≈ 0 under parallel trends</td></tr>
+  <tr><td>3(a)–(b)</td><td>Two-way fixed effects; what α<sub>i</sub> and λ<sub>t</sub> absorb</td><td><a href="#l16">L16</a> Stops 4–6, <a href="#l18">L18</a> Stop 4</td><td><code>areg thefts police i.month, absorb(block) vce(cluster block)</code>; R <code>lm(thefts ~ police + factor(month) + factor(block))</code>. α<sub>i</sub>: anything fixed about a block; λ<sub>t</sub>: anything common to a month</td></tr>
+  <tr><td>3(c)</td><td>Two-way FE ≈ average post dot − average pre dot</td><td><a href="#l18">L18</a> Stop 4 (the 0.245 example)</td><td>Average the 5 post coefficients; average the 4 pre ones with July = 0; subtract</td></tr>
+  <tr><td>4</td><td>Spillovers onto the control group; direction of bias</td><td><a href="#l18">L18</a> (failures of DiD: control group affected)</td><td>If treatment raises the control's outcome, the control's change is too big → which way does ① − ② move? Then <code>post*(distance==1)</code>, <code>post*(distance==2)</code></td></tr>
+  <tr><td>5</td><td>Another change at the same date as the policy</td><td><a href="#l18">L18</a> Stop 3 (the grading example), <a href="#l17">L17</a></td><td>Which assumption fails? Can a change that <b>starts</b> at the policy date show up in pre-period coefficients?</td></tr>
+  </table></div>
+
+  <h3>Problem 3 · Deaths at age 21 (sharp RD)</h3>
+  <p class="small">Data: <code>mlda</code>, 48 age cells of 30 days (24 on each side of 21). Each row is a cell average, not a person.</p>
+  <div class="tw"><table>
+  <tr><th>Part</th><th>Concept being tested</th><th>Where taught</th><th>Formulas / tools</th></tr>
+  <tr><td>1</td><td>Running variable, cutoff, treatment; can people sort?</td><td><a href="#l19">L19</a> Stops 1, 5</td><td>X = agecell − 21, Over21 = 1 if X ≥ 0. <code>scatter all agecell, xline(21)</code> / <code>plot(d$agecell, d$all); abline(v = 21)</code>. Can anyone choose their birthday?</td></tr>
+  <tr><td>2</td><td>Reading the RD regression at a centered running variable; test, CI, % jump</td><td><a href="#l19">L19</a> Stop 3</td><td>At X = 0 the slope terms vanish: β₀ = left-side value at 21, β₁ = jump. % jump = β̂₁ / β̂₀ × 100</td></tr>
+  <tr><td>3</td><td>A placebo outcome inside the same design</td><td><a href="#l19">L19</a> Stop 1 (internal vs external causes)</td><td>Same regression with <i>mva</i> and <i>internal</i>. What should a cause alcohol can't affect do at 21?</td></tr>
+  <tr><td>4(a)</td><td>Sharp vs fuzzy; effect of the rule vs effect of the behavior</td><td><a href="#l19">L19</a> Stop 4 (the drinking-age slide question)</td><td>Compare the jump in legal access with the jump in actual drinking. What would you need to divide by?</td></tr>
+  <tr><td>4(b)</td><td>RD is a <b>local</b> effect; external validity</td><td><a href="#l19">L19</a> what to remember, <a href="#l18">L18</a> (external validity)</td><td>The estimate is for people turning 21 under the current law. Would 18-year-olds, and a policy change, be the same?</td></tr>
+  </table></div>
+
+  <h3>Problem 4 · Computers and school grades in Romania (fuzzy RD and IV)</h3>
+  <p class="small">Data: <code>computers</code>, 3,354 simulated families. Variables: income, computer, grade. Your numbers will differ from the paper's (−0.367, 0.533): that's expected.</p>
+  <div class="tw"><table>
+  <tr><th>Part</th><th>Concept being tested</th><th>Where taught</th><th>Formulas / tools</th></tr>
+  <tr><td>1</td><td>Setting up the running variable and side-of-cutoff dummy; take-up by side</td><td><a href="#l19">L19</a> Stops 2, 4</td><td>X = income − 62.58; Winner = 1 if X ≤ 0 (note the ≤: winners are <b>below</b>). Shares: means of <i>computer</i> by Winner</td></tr>
+  <tr><td>2</td><td>Binned scatter plots; first stage vs reduced form; signal vs noise</td><td><a href="#l19">L19</a> Stop 4</td><td>Bins: <code>floor(x/5)*5</code>; collapse means by bin. Which outcome has more noise relative to the size of its jump?</td></tr>
+  <tr><td>3(a)</td><td>Reduced form: the jump = effect of winning</td><td><a href="#l19">L19</a> Stop 3</td><td>\(Grade=\beta_0+\beta_1W+\beta_2X+\beta_3WX+u\), t-test on β₁</td></tr>
+  <tr><td>3(b)</td><td>Slopes on each side; testing a difference in slopes</td><td><a href="#l12">L12</a> (dummy × continuous), <a href="#l19">L19</a> Stop 3</td><td>Above = β₂ (Winner = 0); below = β₂ + β₃. Equal slopes ⇔ H₀: β₃ = 0</td></tr>
+  <tr><td>3(c)</td><td>Restricting the slopes; which specification to report</td><td><a href="#l19">L19</a> Stop 3, <a href="#l11">L11</a> (dropping a regressor that matters)</td><td>Think about what a wrong common slope does to the gap measured at 0, and what part 3(b) told you</td></tr>
+  <tr><td>4</td><td>Bandwidth: bias vs variance; robustness</td><td><a href="#l19">L19</a> Stop 3 (bandwidth table)</td><td><code>if abs(x) &lt;= 30</code> (then 15, 7.5); <code>subset(d, abs(x) &lt;= 30)</code>. Table: β̂₁, SE, n. SE ∝ 1/√n roughly</td></tr>
+  <tr><td>5</td><td>First stage of a fuzzy RD; what a sharp design would give</td><td><a href="#l19">L19</a> Stop 4</td><td>Same regression with <i>computer</i> as Y. At X = 0: β₀ (above) and β₀ + β₁ (below)</td></tr>
+  <tr><td>6(a)</td><td>The Wald / IV ratio</td><td><a href="#l14">L14</a>, <a href="#l19">L19</a> Stop 4</td><td>\(\hat\beta^{IV}=\hat\gamma_1/\hat\pi_1\) = reduced form ÷ first stage</td></tr>
+  <tr><td>6(b)</td><td>2SLS with the running-variable terms as controls in both stages</td><td><a href="#l15">L15</a> Stops 5–6, <a href="#l19">L19</a> Stop 4</td><td><code>ivregress 2sls grade x winner_x (computer = winner), robust</code>; R <code>ivreg(grade ~ computer + x + winner:x | winner + x + winner:x)</code>. CI = β̂ ± 1.96 SE</td></tr>
+  <tr><td>6(c)</td><td>Why the IV effect is bigger than the reduced form</td><td><a href="#l14">L14</a>, Lecture 5 (offer vs take-up)</td><td>What number below 1 are you dividing by?</td></tr>
+  <tr><td>6(d)</td><td>The exclusion restriction</td><td><a href="#l14">L14</a>, <a href="#l19">L19</a> Stop 4</td><td>Any channel from <i>winning</i> to grades that doesn't run through owning a computer</td></tr>
+  </table></div>
+
+  <div class="tip"><p>Patterns PS5 is drilling for the final: (1) map every regression coefficient to a cell mean or a difference of cell means; (2) say which assumption makes the estimate causal (parallel trends / smoothness at the cutoff / exclusion); (3) say how you'd check it (pre-period coefficients / density and balance / not testable); (4) cluster when units repeat; (5) divide by the first stage when compliance is partial.</p></div>
 </section>
 
 <section class="block" id="review">
@@ -3993,11 +4257,119 @@ Linear regression                       Number of obs =    420
 
 
 
+<section class="block" id="finalprac">
+  <p class="eyebrow">Practice · Final · built on PS5 <span class="pill">New</span></p>
+  <h2>PS5-style final practice: Lectures 11–19</h2>
+  <p class="lede">The final is said to look like Problem Set 5, a little shorter than the midterm and a little harder. On the exam you won't run code: you'll be <b>handed output</b> and asked what it means. So every problem here gives you the output and asks PS5's kinds of questions, then reaches back into L11–L16 for the trap. Five problems; aim for <b>75 minutes</b>, closed notes. All numbers are made up and internally consistent. Write each answer before opening it.</p>
+  <div class="toolbar"><button type="button" data-open="finalprac">Open all answers</button><button type="button" data-close="finalprac">Close all</button></div>
+  <div class="tw"><table><tr><th>Problem</th><th>Main design</th><th>Also tests</th></tr>
+  <tr><td>A · Sick-leave mandate</td><td>2×2 DiD with a binary outcome</td><td>L12 gap vs slope, L13 LPM, joint F, clustering</td></tr>
+  <tr><td>B · Bike lanes</td><td>Event study, two-way FE</td><td>L16 absorbed regressors, L18 pre-trends</td></tr>
+  <tr><td>C · Medicare at 65</td><td>Sharp RD on a shared cutoff</td><td>L19 fuzzy first stage, exclusion, % effects</td></tr>
+  <tr><td>D · Reading tutoring</td><td>Fuzzy RD, 2SLS</td><td>L15 weak instruments, bandwidths, bunching</td></tr>
+  <tr><td>E · Rapid fire</td><td>Which tool, which test?</td><td>L10–L13 OVB, probit, F-tests, interactions</td></tr></table></div>
+
+  <h3>Problem A · A paid sick-leave mandate (DiD, binary outcome)</h3>
+  <p>State T required employers to offer paid sick leave starting in 2025; neighboring state C did not. Workers surveyed in 2024 and 2026 (different workers each year). <i>missed</i> = 1 if the worker took at least one sick day in the past month.</p>
+  <div class="tw"><table><tr><th>Share with missed = 1</th><th>2024 (before)</th><th>2026 (after)</th></tr>
+  <tr><td>State T (mandate)</td><td>0.150</td><td>0.195</td></tr>
+  <tr><td>State C (no mandate)</td><td>0.120</td><td>0.135</td></tr></table></div>
+<pre><code>. regress missed treat post treat_post, robust
+------------------------------------------------------
+      missed |      Coef.   Robust SE      t    P&gt;|t|
+-------------+----------------------------------------
+       treat |      0.030      0.009     3.33   0.001
+        post |      0.015      0.008     1.88   0.061
+  treat_post |      0.030      0.012     2.50   0.012
+       _cons |      0.120      0.006    20.00   0.000
+------------------------------------------------------
+Number of obs = 8,400</code></pre>
+  <details><summary>A1. Compute the DiD from the table. What does each of the four coefficients measure?</summary><div class="body"><div class="ans">
+    <p>DiD = (0.195 − 0.150) − (0.135 − 0.120) = 0.045 − 0.015 = <b>0.030</b>: the mandate raised the share taking a sick day by <b>3 percentage points</b> (LPM: coefficients on a 0/1 outcome are in probability units, <a href="#l13">L13</a>).</p>
+    <p>_cons = C in 2024 (0.120). treat = T − C gap in 2024 (0.030). post = C's change 2024→2026 (0.015), the counterfactual change. treat_post = DiD (0.030), the <b>difference in gaps</b> (two dummies interacted, <a href="#l12">L12</a>), not a difference in slopes.</p></div></div></details>
+  <details><summary>A2. Is the effect significant at 5%? Give the 95% CI. Relative to what T would have had, how big is it?</summary><div class="body"><div class="ans">
+    <p>t = 0.030/0.012 = 2.50 &gt; 1.96: reject at 5% (not at 1%: 2.50 &lt; 2.576). CI = 0.030 ± 1.96 × 0.012 = <b>[0.006, 0.054]</b>.</p>
+    <p>Counterfactual for T in 2026 = 0.150 + 0.015 = 0.165. Effect = 0.030/0.165 ≈ <b>18%</b> more workers taking a sick day. (The trap: dividing by 0.195, the observed post value, which already includes the effect.)</p></div></div></details>
+  <details><summary>A3. A classmate tests "the mandate had no effect and T and C were the same before" with two t-tests. What's wrong, and what's the right test?</summary><div class="body"><div class="ans">
+    <p>That's a <b>joint</b> null, H₀: β_treat = β_treat_post = 0, q = 2. Use an <b>F-test</b> (critical value 3.00 at 5%), not two t-tests, which over-reject and ignore the correlation between estimates (<a href="#l12">L12</a>). Stata: <code>test treat treat_post</code>. It's also an odd null for policy: only treat_post is the effect.</p></div></div></details>
+  <details><summary>A4. Suppose instead the <b>same</b> 4,200 workers were surveyed in 2024 and 2026, and the mandate passed in 20 states, not one. What would you cluster on, and what happens to the SE?</summary><div class="body"><div class="ans">
+    <p>Cluster by <b>state</b>, the level at which the policy is assigned. Workers in a state share shocks (a local recession, a flu season), and clustering by state also covers each worker's two correlated answers, since a worker sits inside one state. Expect a <b>larger</b> SE: the independent units are 20+ states, not 8,400 rows (<a href="#l16">L16</a> Stop 7, <a href="#l18">L18</a> Stop 4). With only one treated and one control state, as in the original setup, clustering by state is impossible (2 clusters): a limitation worth naming.</p></div></div></details>
+  <details><summary>A5. A flu wave hit State T, not C, in winter 2025–26. What does it do to 0.030? Could the 2024 data alone reveal it?</summary><div class="body"><div class="ans">
+    <p>It raises T's sick days in 2026 for a reason other than the mandate, so T's change ① is too big and the DiD <b>overstates</b> the effect: parallel trends fails. Two periods can't reveal it (all four means are used up, <a href="#l18">L18</a>), and even several pre-years wouldn't, because the flu <b>starts</b> after the policy, like the "tighter grading in 2004" example.</p></div></div></details>
+  <details><summary>A6. Now Y = 1 if the worker is <i>employed</i> in 2026. treat_post = −0.004 (SE 0.010). A news story says "the mandate cost jobs." Respond.</summary><div class="body"><div class="ans">
+    <p>t = −0.4: can't reject zero. CI ≈ [−0.024, 0.016] covers no effect and also small losses or gains. "No evidence of job losses" is what the data support; "cost jobs" isn't. And "not significant" ≠ "zero": the CI says how big an effect the data can rule out (larger than about 2.4 points of job loss).</p></div></div></details>
+
+  <h3>Problem B · Protected bike lanes and cycling injuries (event study, two-way FE)</h3>
+  <p>40 cities, 2019–2025. 15 cities built protected bike lanes in 2023. Y = cycling injuries per 100,000 residents. Event-study coefficients (treated × year, reference year 2022, clustered by city):</p>
+  <div class="tw"><table><tr><th>Year</th><th>2019</th><th>2020</th><th>2021</th><th>2022</th><th>2023</th><th>2024</th><th>2025</th></tr>
+  <tr><th>δ̂</th><td>−0.9</td><td>−0.6</td><td>−0.3</td><td>0</td><td>0.4</td><td>0.7</td><td>1.0</td></tr>
+  <tr><th>SE</th><td>0.50</td><td>0.45</td><td>0.40</td><td>—</td><td>0.30</td><td>0.35</td><td>0.40</td></tr></table></div>
+  <details><summary>B1. The 2023 estimate is 0.4. The 2025 estimate has t = 2.5. A city council member says: "lanes raised injuries by 1 per 100,000 by 2025." Evaluate.</summary><div class="body"><div class="ans">
+    <p>Look at the pre-period first. The dots climb <b>0.3 a year</b> from 2019 to 2022, with no lanes, and keep climbing at the <b>same rate</b> afterwards. There's no break at 2023. Parallel trends fails: the treated cities were already diverging (likely more cycling growth, hence more injuries). The best reading is <b>no visible effect</b> of the lanes; the 1.0 is the old trend. Note each pre-dot alone isn't significant (|t| ≤ 1.8): "not significant" individually doesn't mean "no trend" when all four line up (<a href="#l18">L18</a>, "can mislead if intervals are wide").</p></div></div></details>
+  <details><summary>B2. Why is there no SE for 2022? What happens if you also include a 2022 dummy?</summary><div class="body"><div class="ans">
+    <p>2022 is the reference year: every δ̂ is relative to it, so it's 0 by construction. Including every year's dummy plus an intercept is the <b>dummy-variable trap</b>: perfect multicollinearity, and the software drops one (<a href="#l11">L11</a>).</p></div></div></details>
+  <details><summary>B3. A two-way FE regression (city and year FE, Lane = treated × post) gives one β̂. Approximately what is it, and why is it misleading here?</summary><div class="body"><div class="ans">
+    <p>β̂ ≈ average post dot − average pre dot = (0.4 + 0.7 + 1.0)/3 − (−0.9 − 0.6 − 0.3 + 0)/4 = 0.70 − (−0.45) = <b>1.15</b>. It's bigger than any single post dot because it compares post with the <b>whole</b> pre-period, so it soaks up the entire pre-existing trend. One coefficient hides the problem the event study shows.</p></div></div></details>
+  <details><summary>B4. You add "city is on the coast" to the two-way FE regression. What happens?</summary><div class="body"><div class="ans">
+    <p>It's dropped (Stata: omitted because of collinearity; R: NA). Coastal status never changes within a city, so it's a combination of the city dummies: <b>perfect multicollinearity</b> (<a href="#l16">L16</a>, PS4 manuf). City FE already absorb it.</p></div></div></details>
+  <details><summary>B5. What would you cluster on, and why not on city-year?</summary><div class="body"><div class="ans">
+    <p><b>City</b>: each city appears 7 times and its errors are serially correlated; treatment is assigned by city. City-year clusters would be single observations, which is the same as no clustering.</p></div></div></details>
+
+  <h3>Problem C · Medicare at 65 (sharp RD on a shared cutoff)</h3>
+  <p>Hospital admissions per 1,000 people by age in quarterly cells, ages 60–70. X = age − 65, Over65 = 1 if X ≥ 0.</p>
+<pre><code>. regress admits over65 x over65_x, robust
+------------------------------------------------------
+      admits |      Coef.   Robust SE      t    P&gt;|t|
+-------------+----------------------------------------
+      over65 |      7.20       1.80     4.00   0.000
+           x |      3.10       0.35     8.86   0.000
+    over65_x |      0.40       0.52     0.77   0.444
+       _cons |     98.00       1.10    89.09   0.000
+------------------------------------------------------
+Share with any health insurance: just below 65 = 0.88; just above 65 = 0.98</code></pre>
+  <details><summary>C1. Running variable, cutoff, treatment. What does _cons measure, and what is the jump as a percentage?</summary><div class="body"><div class="ans">
+    <p>Running variable: age; cutoff: 65; treatment: Medicare eligibility. _cons = 98 = admissions just <b>below</b> 65 (X = 0, Over65 = 0: the left line at the cutoff). Jump = 7.2, i.e. 7.2/98 ≈ <b>7.3%</b> more admissions. (Note the direction: here the treated side is <b>above</b> the cutoff; in Romania winners were below. Always check how the dummy is defined.)</p></div></div></details>
+  <details><summary>C2. Test for a jump at 5%; 95% CI. Slopes on each side; do they differ?</summary><div class="body"><div class="ans">
+    <p>t = 4.00 → reject. CI = 7.2 ± 1.96 × 1.8 = <b>[3.67, 10.73]</b>. Slope below 65 = 3.10; above = 3.10 + 0.40 = 3.50 per year of age. H₀: β₃ = 0 has t = 0.77: can't reject equal slopes.</p></div></div></details>
+  <details><summary>C3. Sharp or fuzzy for <i>having insurance</i>? What's the implied effect of insurance on admissions? Do you believe it?</summary><div class="body"><div class="ans">
+    <p><b>Fuzzy</b>: insurance jumps from 0.88 to 0.98, a first stage of <b>0.10</b>. Wald = 7.2/0.10 = <b>72 admissions per 1,000 newly insured</b>, an enormous number. Be suspicious of the <b>exclusion restriction</b>: Medicare also makes coverage more generous for the 88% who were <b>already</b> insured (they're affected without "switching"), so the reduced form doesn't run only through the 10 points of new insurance. Dividing by 0.10 then wildly inflates the effect.</p></div></div></details>
+  <details><summary>C4. Many people retire at 65. What does that do to the RD, and which check is it?</summary><div class="body"><div class="ans">
+    <p>Retirement is <b>something else that changes at the same cutoff</b>. The 7.2 mixes Medicare with retirement (more free time to schedule surgeries, or health effects of stopping work). This is the "nothing else changes at c" condition (<a href="#l19">L19</a> Stop 5). You could look for a cutoff where only one of them changes, or check whether employment jumps at 65.</p></div></div></details>
+  <details><summary>C5. Can people bunch on one side of 65? Is there anything like bunching they <i>can</i> do?</summary><div class="body"><div class="ans">
+    <p>Nobody chooses their birthday, so the density of age is smooth: no bunching in the running variable. But people can <b>delay care</b> until they're covered (wait for a hip replacement until 65). That's not sorting across the cutoff; it's a <b>timing response</b> that makes the jump partly a shift of admissions from just before 65 to just after, so the jump overstates the long-run effect.</p></div></div></details>
+
+  <h3>Problem D · Reading tutoring (fuzzy RD, 2SLS, bandwidths)</h3>
+  <p>Third graders scoring below 40 on a fall reading test are offered tutoring. X = score − 40, Eligible = 1 if X &lt; 0. Y = spring reading score.</p>
+  <div class="tw"><table><tr><th>Regression (robust SE)</th><th>Coef. on Eligible</th><th>SE</th><th>n</th></tr>
+  <tr><td>First stage: tutored on Eligible, X, Eligible × X</td><td>0.18</td><td>0.07</td><td>2,400</td></tr>
+  <tr><td>Reduced form: spring score, bandwidth 20</td><td>1.8</td><td>0.9</td><td>2,400</td></tr>
+  <tr><td>Reduced form, bandwidth 10</td><td>2.1</td><td>1.3</td><td>1,200</td></tr>
+  <tr><td>Reduced form, bandwidth 5</td><td>1.2</td><td>1.9</td><td>600</td></tr></table></div>
+  <details><summary>D1. Effect of actually being tutored? Why might you not trust the 2SLS confidence interval?</summary><div class="body"><div class="ans">
+    <p>Wald = 1.8/0.18 = <b>10 points</b>. First-stage t = 0.18/0.07 = 2.57, so <b>F = t² ≈ 6.6 &lt; 10</b>: a <b>weak instrument</b>. The 2SLS estimate is then badly behaved: biased toward OLS, with a non-normal distribution, so the usual ±1.96 SE interval isn't reliable (<a href="#l15">L15</a> Stop 8, PS4 Problem 2). Significance of the first stage at 5% is <b>not</b> the same as strength.</p></div></div></details>
+  <details><summary>D2. Read the bandwidth table: SE pattern, significance, conclusion.</summary><div class="body"><div class="ans">
+    <p>Halving the bandwidth halves n, and the SE rises roughly by √2 each time (0.9 → 1.3 → 1.9). t: 2.0, 1.6, 0.6. Only the widest is significant at 5% (barely). The estimates stay positive and in the same range (1.2–2.1), and every CI contains 1.8, so the narrow ones don't <b>contradict</b> the wide one; they're just too noisy to confirm it. Honest summary: a positive effect, not robustly significant; the result leans on the wide bandwidth, where the line's shape matters most.</p></div></div></details>
+  <details><summary>D3. The histogram shows 310 students in the bin just below 40, 190 just above, and about 250 in neighboring bins. Teachers grade the fall test. What's going on, and what does it do to the estimate?</summary><div class="body"><div class="ans">
+    <p><b>Bunching</b> below the cutoff (McCrary would reject). Plausibly teachers nudged borderline students' scores down to get them tutoring, and they'd pick students they think will benefit or whose parents push. Students just below are then <b>not comparable</b> to students just above, so the RD comparison is no longer as good as random; the direction of bias depends on who got moved, which you can't sign without knowing it. Check balance on traits fixed before the test (prior-year score, parents' education).</p></div></div></details>
+  <details><summary>D4. Write the 2SLS you'd run. Which variables go in both stages?</summary><div class="body"><div class="ans">
+    <p>Second stage: spring = β₀ + β₁·Tutored + β₂X + β₃(Eligible × X) + u, with Tutored instrumented by Eligible. X and Eligible × X are <b>controls</b>, so they appear in <b>both</b> stages (<a href="#l15">L15</a>, PS4 P1). Stata: <code>ivregress 2sls spring x elig_x (tutored = eligible), robust</code>.</p></div></div></details>
+  <details><summary>D5. A district wants to offer tutoring to everyone below 60. Does the 10-point estimate tell them what happens?</summary><div class="body"><div class="ans">
+    <p>Not directly. RD (and IV) give a <b>local</b> effect: for students near 40 who take up tutoring <b>because</b> they became eligible. Students at 50–60 are stronger readers and may gain less (or more). External validity again.</p></div></div></details>
+
+  <h3>Problem E · Rapid fire: pick the tool, pick the test</h3>
+  <details><summary>E1. wage = β₀ + β₁educ + u, and ability (positively related to both) is omitted. Direction of bias in β̂₁? Does n = 1,000,000 help?</summary><div class="body"><div class="ans"><p><b>Upward</b>: bias sign = sign(effect of ability on wage) × sign(corr(ability, educ)) = (+)(+) (<a href="#l10">L10</a>). More data doesn't help: OVB is an inconsistency, not noise.</p></div></div></details>
+  <details><summary>E2. Probit: Pr(Y = 1) = Φ(−1.2 + 0.05X). Effect on the probability of X going from 10 to 20?</summary><div class="body"><div class="ans"><p>Φ(−1.2 + 0.5) = Φ(−0.7) ≈ 0.242; Φ(−1.2 + 1.0) = Φ(−0.2) ≈ 0.421. Effect ≈ <b>+0.179</b> (17.9 points). Never read 0.05 as a probability change: probit coefficients are on the z scale (<a href="#l13">L13</a>).</p></div></div></details>
+  <details><summary>E3. Y = β₀ + β₁X + β₂D + β₃(X × D). Which test answers "does X affect Y differently for D = 1?" Which answers "does D matter at all?"</summary><div class="body"><div class="ans"><p>Differently: t-test on <b>β₃</b> (difference in slopes). D matters at all: <b>F-test of β₂ = β₃ = 0</b>, q = 2, because D enters through the intercept and the slope (<a href="#l12">L12</a>).</p></div></div></details>
+  <details><summary>E4. First-stage F = 45, but the instrument plausibly affects Y directly. Does the strong F save you?</summary><div class="body"><div class="ans"><p><b>No.</b> F checks <b>relevance</b> only. A direct path from Z to Y breaks <b>exclusion/exogeneity</b>, which no statistic in the output tests (with one instrument). The estimate is inconsistent however large n or F gets (<a href="#l14">L14</a>).</p></div></div></details>
+  <details><summary>E5. For each, name the design: (a) a policy starts in some states in 2020; (b) a grant goes to towns under 5,000 people; (c) a lottery for charter-school seats where some winners don't enroll.</summary><div class="body"><div class="ans"><p>(a) <b>DiD / event study</b> (check pre-trends). (b) <b>RD</b> at 5,000 (check that towns can't manipulate their reported population, and that nothing else uses 5,000). (c) <b>IV</b>: the lottery is the instrument for enrolling; effect = effect of winning ÷ take-up (L5, <a href="#l14">L14</a>).</p></div></div></details>
+  <details><summary>E6. Fixed effects regression of test scores on class size, school and year FE. Which omitted variable is still a problem?</summary><div class="body"><div class="ans"><p>Anything that varies <b>within a school over time</b> and moves with class size, e.g. a new principal who both shrinks classes and raises scores, or a neighborhood boom that adds students and changes their background. FE remove only what's fixed per school or common per year (<a href="#l16">L16</a>).</p></div></div></details>
+</section>
+
 <section class="block quizbox" id="finalmc">
   <p class="eyebrow">Practice · Final</p>
-  <h2>Final multiple choice: Lectures 11–18</h2>
-  <p class="lede">178 questions on everything since the midterm, down to the small distinctions: two dummies interacted give a <b>difference in gaps</b>; a dummy times a continuous X gives a <b>difference in slopes</b>; probit coefficients are on the z scale; F, not three t-tests, for joint nulls. The <b>Which test?</b> filter drills which coefficient(s) and which test answer each kind of question. Before clicking, say why each wrong option is wrong.</p>
-  <div class="qz-bar"><div class="qz-f"><button type="button" class="on" data-f="all">All</button><button type="button" data-f="L11">L11</button><button type="button" data-f="L12">L12</button><button type="button" data-f="L13">L13</button><button type="button" data-f="L14">L14</button><button type="button" data-f="L15">L15</button><button type="button" data-f="L16">L16</button><button type="button" data-f="L17">L17</button><button type="button" data-f="L18">L18</button><button type="button" data-f="DiD">DiD</button><button type="button" data-f="Test">Which test?</button><button type="button" data-f="Mix">Mixed</button></div><div class="qz-sc">Score: <b class="qz-score">0 / 0</b> <button type="button" class="qz-reset">Reset</button></div></div>
+  <h2>Final multiple choice: Lectures 11–19</h2>
+  <p class="lede">194 questions on everything since the midterm, down to the small distinctions: two dummies interacted give a <b>difference in gaps</b>; a dummy times a continuous X gives a <b>difference in slopes</b>; probit coefficients are on the z scale; F, not three t-tests, for joint nulls. The <b>Which test?</b> filter drills which coefficient(s) and which test answer each kind of question. Before clicking, say why each wrong option is wrong.</p>
+  <div class="qz-bar"><div class="qz-f"><button type="button" class="on" data-f="all">All</button><button type="button" data-f="L11">L11</button><button type="button" data-f="L12">L12</button><button type="button" data-f="L13">L13</button><button type="button" data-f="L14">L14</button><button type="button" data-f="L15">L15</button><button type="button" data-f="L16">L16</button><button type="button" data-f="L17">L17</button><button type="button" data-f="L18">L18</button><button type="button" data-f="L19">L19</button><button type="button" data-f="DiD">DiD</button><button type="button" data-f="Test">Which test?</button><button type="button" data-f="Mix">Mixed</button></div><div class="qz-sc">Score: <b class="qz-score">0 / 0</b> <button type="button" class="qz-reset">Reset</button></div></div>
   <h3 class="qz-h" data-l="L11">Lecture 11 · Multiple regression</h3>
   <div class="qz" data-l="L11" data-a="c"><p class="qz-s"><span class="qz-n">L11 · 1</span> In Y = β₀ + β₁X₁ + β₂X₂ + u, how do you read β₁?</p><div class="qz-b mc"><button type="button" data-v="a">The change in mean Y for a one-unit increase in X₁, averaged over all values of X₂ without holding anything fixed</button><button type="button" data-v="b">The change in Y for a one-unit increase in X₁ plus X₂</button><button type="button" data-v="c">The change in mean Y for a one-unit increase in X₁, holding X₂ fixed</button><button type="button" data-v="d">The mean of Y when X₁ = 1</button></div><div class="qz-x" hidden><p><b class="qz-v"></b> Answer: The change in mean Y for a one-unit increase in X₁, holding X₂ fixed. Each slope in a multiple regression is a &#x27;holding the other regressors constant&#x27; comparison. That&#x27;s the whole point of adding X₂: compare people with the same X₂.</p></div></div>
   <div class="qz" data-l="L11" data-a="a"><p class="qz-s"><span class="qz-n">L11 · 2</span> X₁ is the variable of interest and X₂, …, Xₖ are controls. What must hold for β̂₁ to be causal?</p><div class="qz-b mc"><button type="button" data-v="a">Holding the controls fixed, X₁ is as good as randomly assigned (conditional mean independence)</button><button type="button" data-v="b">The controls must be randomly assigned</button><button type="button" data-v="c">The R² must be high</button><button type="button" data-v="d">The coefficients on the controls must be causal too</button></div><div class="qz-x" hidden><p><b class="qz-v"></b> Answer: Holding the controls fixed, X₁ is as good as randomly assigned (conditional mean independence). Conditional mean independence: whatever is still in u must be unrelated to X₁ once the controls are held fixed. Controls don&#x27;t need to be random and their own coefficients need not be causal.</p></div></div>
@@ -4144,6 +4516,23 @@ Linear regression                       Number of obs =    420
   <div class="qz" data-l="L18" data-a="b"><p class="qz-s"><span class="qz-n">L18 · 15</span> Colleges choose whether to run the survey each semester. What handles the changing set of colleges?</p><div class="qz-b mc"><button type="button" data-v="a">Clustering by college</button><button type="button" data-v="b">College fixed effects: each college is compared with itself</button><button type="button" data-v="c">Adding more years</button><button type="button" data-v="d">Year fixed effects</button></div><div class="qz-x" hidden><p><b class="qz-v"></b> Answer: College fixed effects: each college is compared with itself. Without them, averages can move just because different colleges answered. College FE remove each college&#x27;s level, so composition changes don&#x27;t shift the estimate.</p></div></div>
   <div class="qz" data-l="L18" data-a="c"><p class="qz-s"><span class="qz-n">L18 · 16</span> If Facebook makes students more willing to report sadness without feeling sadder, the estimate:</p><div class="qz-b mc"><button type="button" data-v="a">Still measures the effect on mental health</button><button type="button" data-v="b">Is biased toward zero</button><button type="button" data-v="c">Picks up a reporting change, not a change in mental health</button><button type="button" data-v="d">Is unaffected because of clustering</button></div><div class="qz-x" hidden><p><b class="qz-v"></b> Answer: Picks up a reporting change, not a change in mental health. The index is self-reported. A change in willingness to report that is caused by the treatment moves the index without any change in mental health.</p></div></div>
   <div class="qz" data-l="L18" data-a="c"><p class="qz-s"><span class="qz-n">L18 · 17</span> A school district asks whether banning phones would improve its students&#x27; mental health. The main issue with using this study:</p><div class="qz-b mc"><button type="button" data-v="a">The SEs are too large</button><button type="button" data-v="b">Parallel trends fails</button><button type="button" data-v="c">External validity: 2004 desktop Facebook, college students, and everyone joining at once differ from phones, teens and one school banning</button><button type="button" data-v="d">The estimate is not significant</button></div><div class="qz-x" hidden><p><b class="qz-v"></b> Answer: External validity: 2004 desktop Facebook, college students, and everyone joining at once differ from phones, teens and one school banning. The estimate can be causal for 2004 college students and still not carry over to a different product, population and kind of change.</p></div></div>
+    <h3 class="qz-h" data-l="L19">Lecture 19 · Regression discontinuity (Romania computers, drinking age, probation)</h3>
+  <div class="qz" data-l="L19" data-a="c"><p class="qz-s"><span class="qz-n">L19 · 1</span> In an RD design, what is the running variable?</p><div class="qz-b mc"><button type="button" data-v="a">The outcome measured on each side of the cutoff</button><button type="button" data-v="b">The treatment dummy</button><button type="button" data-v="c">The variable whose value relative to a cutoff decides who is treated</button><button type="button" data-v="d">The bandwidth</button></div><div class="qz-x" hidden><p><b class="qz-v"></b> Answer: The variable whose value relative to a cutoff decides who is treated. It&#x27;s the number the rule uses: age for the drinking age, income per person in Romania, first-year GPA for probation.</p></div></div>
+  <div class="qz" data-l="L19" data-a="b"><p class="qz-s"><span class="qz-n">L19 · 2</span> Why does a cutoff rule help identify a causal effect?</p><div class="qz-b mc"><button type="button" data-v="a">Treated units are always poorer</button><button type="button" data-v="b">Everything else changes smoothly through the cutoff while treatment jumps, so a jump in Y at the cutoff comes from treatment</button><button type="button" data-v="c">The cutoff is chosen at random</button><button type="button" data-v="d">It removes the need for a control group</button></div><div class="qz-x" hidden><p><b class="qz-v"></b> Answer: Everything else changes smoothly through the cutoff while treatment jumps, so a jump in Y at the cutoff comes from treatment. Units just below and just above are alike except for treatment. A jump in Y exactly at c can only come from what jumps at c.</p></div></div>
+  <div class="qz" data-l="L19" data-a="d"><p class="qz-s"><span class="qz-n">L19 · 3</span> Grade = β₀ + β₁Winner + β₂(X − c) + β₃Winner·(X − c). What is β₁?</p><div class="qz-b mc"><button type="button" data-v="a">The slope below the cutoff</button><button type="button" data-v="b">The average grade of winners</button><button type="button" data-v="c">The difference in slopes</button><button type="button" data-v="d">The jump in the expected grade at the cutoff</button></div><div class="qz-x" hidden><p><b class="qz-v"></b> Answer: The jump in the expected grade at the cutoff. At X = c both slope terms are 0: non-winners β₀, winners β₀ + β₁. β₁ is the gap between the lines at the cutoff.</p></div></div>
+  <div class="qz" data-l="L19" data-a="a"><p class="qz-s"><span class="qz-n">L19 · 4</span> Same regression. Winner = 1 below the cutoff. What is the winners&#x27; slope?</p><div class="qz-b mc"><button type="button" data-v="a">β₂ + β₃</button><button type="button" data-v="b">β₂</button><button type="button" data-v="c">β₃</button><button type="button" data-v="d">β₁ + β₃</button></div><div class="qz-x" hidden><p><b class="qz-v"></b> Answer: β₂ + β₃. For Winner = 1 the slope on (X − c) is β₂ + β₃. β₂ alone is the non-winners&#x27; slope (above the cutoff).</p></div></div>
+  <div class="qz" data-l="L19" data-a="c"><p class="qz-s"><span class="qz-n">L19 · 5</span> You run the interacted RD regression on raw income instead of income − 62.58. What does the coefficient on Winner now measure?</p><div class="qz-b mc"><button type="button" data-v="a">The jump at the cutoff, unchanged</button><button type="button" data-v="b">The first stage</button><button type="button" data-v="c">The gap between the two lines at income = 0, not at the cutoff</button><button type="button" data-v="d">Nothing: the model can&#x27;t be estimated</button></div><div class="qz-x" hidden><p><b class="qz-v"></b> Answer: The gap between the two lines at income = 0, not at the cutoff. With an interaction, the dummy&#x27;s coefficient is the gap where the other regressor is 0. Centering at c makes that point the cutoff.</p></div></div>
+  <div class="qz" data-l="L19" data-a="b"><p class="qz-s"><span class="qz-n">L19 · 6</span> Narrowing the bandwidth typically…</p><div class="qz-b mc"><button type="button" data-v="a">lowers the SE and raises the bias</button><button type="button" data-v="b">raises the SE and makes the estimate depend less on the shape of the fitted line</button><button type="button" data-v="c">has no effect on the SE</button><button type="button" data-v="d">removes the need for a first stage</button></div><div class="qz-x" hidden><p><b class="qz-v"></b> Answer: raises the SE and makes the estimate depend less on the shape of the fitted line. Fewer units → larger SE. Over a short range any smooth curve is close to a line, so functional-form bias shrinks. Bias–variance trade-off.</p></div></div>
+  <div class="qz" data-l="L19" data-a="d"><p class="qz-s"><span class="qz-n">L19 · 7</span> Romania: winning raised computer ownership by 0.533 and lowered Romanian grades by 0.367. Effect of a computer?</p><div class="qz-b mc"><button type="button" data-v="a">−0.367</button><button type="button" data-v="b">−0.196 (0.367 × 0.533)</button><button type="button" data-v="c">+0.166 (0.533 − 0.367)</button><button type="button" data-v="d">About −0.69 (−0.367 ÷ 0.533)</button></div><div class="qz-x" hidden><p><b class="qz-v"></b> Answer: About −0.69 (−0.367 ÷ 0.533). Fuzzy RD = IV: reduced form ÷ first stage. Only 53% of winners&#x27; families gained a computer because they won, so scale up.</p></div></div>
+  <div class="qz" data-l="L19" data-a="b"><p class="qz-s"><span class="qz-n">L19 · 8</span> If the first stage at the cutoff is 1, the design is fuzzy.</p><div class="qz-b tf"><button type="button" data-v="a">True</button><button type="button" data-v="b">False</button></div><div class="qz-x" hidden><p><b class="qz-v"></b> Answer: False. A first stage of 1 means full compliance: a sharp design. Fuzzy means take-up jumps by less than 1.</p></div></div>
+  <div class="qz" data-l="L19" data-a="a"><p class="qz-s"><span class="qz-n">L19 · 9</span> Is the minimum legal drinking age a sharp or fuzzy design for drinking?</p><div class="qz-b mc"><button type="button" data-v="a">Fuzzy: many drink before 21 and some never drink, so drinking jumps by less than 1</button><button type="button" data-v="b">Sharp: everyone starts drinking at 21</button><button type="button" data-v="c">Sharp, because the law changes exactly at 21</button><button type="button" data-v="d">Neither: age is not a running variable</button></div><div class="qz-x" hidden><p><b class="qz-v"></b> Answer: Fuzzy: many drink before 21 and some never drink, so drinking jumps by less than 1. The law switches sharply, but behavior doesn&#x27;t. The jump in deaths is the effect of legal access, not of drinking itself.</p></div></div>
+  <div class="qz" data-l="L19" data-a="c"><p class="qz-s"><span class="qz-n">L19 · 10</span> What does the McCrary test check?</p><div class="qz-b mc"><button type="button" data-v="a">Whether the outcome jumps at the cutoff</button><button type="button" data-v="b">Whether the first stage is strong</button><button type="button" data-v="c">Whether the density of the running variable jumps at the cutoff (bunching)</button><button type="button" data-v="d">Whether the slopes differ on the two sides</button></div><div class="qz-x" hidden><p><b class="qz-v"></b> Answer: Whether the density of the running variable jumps at the cutoff (bunching). A pile-up on one side means units sort themselves across the cutoff, so the two sides are no longer comparable.</p></div></div>
+  <div class="qz" data-l="L19" data-a="b"><p class="qz-s"><span class="qz-n">L19 · 11</span> Marathon finish times pile up just under 4:00. Why would an RD at 4:00 fail?</p><div class="qz-b mc"><button type="button" data-v="a">The bandwidth is too narrow</button><button type="button" data-v="b">Runners choose their pace, so those just under 4:00 differ (effort, preparation) from those just over</button><button type="button" data-v="c">Finish time is not continuous</button><button type="button" data-v="d">There is no treatment</button></div><div class="qz-x" hidden><p><b class="qz-v"></b> Answer: Runners choose their pace, so those just under 4:00 differ (effort, preparation) from those just over. When people can aim at a cutoff, they sort. Sorting breaks the as-good-as-random comparison.</p></div></div>
+  <div class="qz" data-l="L19" data-a="d"><p class="qz-s"><span class="qz-n">L19 · 12</span> Why check whether the head of household&#x27;s age jumps at the Romanian cutoff?</p><div class="qz-b mc"><button type="button" data-v="a">Because the voucher raises age</button><button type="button" data-v="b">To estimate the first stage</button><button type="button" data-v="c">To pick the bandwidth</button><button type="button" data-v="d">The voucher can&#x27;t change age, so a jump would reveal that the two sides differ for some other reason</button></div><div class="qz-x" hidden><p><b class="qz-v"></b> Answer: The voucher can&#x27;t change age, so a jump would reveal that the two sides differ for some other reason. Balance on pre-treatment traits is the RD version of checking randomization. A jump signals sorting or another difference at c.</p></div></div>
+  <div class="qz" data-l="L19" data-a="a"><p class="qz-s"><span class="qz-n">L19 · 13</span> At 65, Americans become eligible for Medicare and many retire. An RD at 65 on health measures…</p><div class="qz-b mc"><button type="button" data-v="a">the combined effect of everything that switches at 65</button><button type="button" data-v="b">the effect of Medicare alone</button><button type="button" data-v="c">the effect of retirement alone</button><button type="button" data-v="d">nothing, because age can&#x27;t be manipulated</button></div><div class="qz-x" hidden><p><b class="qz-v"></b> Answer: the combined effect of everything that switches at 65. RD credits everything that changes at c to the treatment. Ask what else the rule triggers at the same value.</p></div></div>
+  <div class="qz" data-l="L19" data-a="b"><p class="qz-s"><span class="qz-n">L19 · 14</span> The RD estimate is the average effect of the voucher for all applicants.</p><div class="qz-b tf"><button type="button" data-v="a">True</button><button type="button" data-v="b">False</button></div><div class="qz-x" hidden><p><b class="qz-v"></b> Answer: False. It&#x27;s a local effect for families near the cutoff (around 62.58 RON). Families far from it may respond differently.</p></div></div>
+  <div class="qz" data-l="L19" data-a="c"><p class="qz-s"><span class="qz-n">L19 · 15</span> Deaths from internal causes don&#x27;t jump at 21 while external-cause deaths do. What does that add?</p><div class="qz-b mc"><button type="button" data-v="a">It proves alcohol causes all deaths at 21</button><button type="button" data-v="b">It&#x27;s the first stage</button><button type="button" data-v="c">It&#x27;s a placebo: an outcome alcohol can&#x27;t plausibly affect shows no jump, supporting that the jump isn&#x27;t an age artifact</button><button type="button" data-v="d">It shows parallel trends hold</button></div><div class="qz-x" hidden><p><b class="qz-v"></b> Answer: It&#x27;s a placebo: an outcome alcohol can&#x27;t plausibly affect shows no jump, supporting that the jump isn&#x27;t an age artifact. Supporting evidence, not proof: something else starting at 21 that affects accidents would still be a threat.</p></div></div>
+  <div class="qz" data-l="L19" data-a="b"><p class="qz-s"><span class="qz-n">L19 · 16</span> In a fuzzy RD estimated by 2SLS, where do (X − c) and Winner × (X − c) go?</p><div class="qz-b mc"><button type="button" data-v="a">Only in the first stage</button><button type="button" data-v="b">In both stages, as controls; Winner is the excluded instrument for treatment</button><button type="button" data-v="c">Only in the second stage</button><button type="button" data-v="d">They are dropped</button></div><div class="qz-x" hidden><p><b class="qz-v"></b> Answer: In both stages, as controls; Winner is the excluded instrument for treatment. Controls appear in both stages (L15). The side-of-cutoff dummy is the instrument for actual take-up.</p></div></div>
   <h3 class="qz-h" data-l="DiD">Diff-in-diff basics · general setup, from L12 Stop 3 and L16</h3>
   <div class="qz" data-l="DiD" data-a="d"><p class="qz-s"><span class="qz-n">DiD · 1</span> Y = β₀ + β₁Treat + β₂Post + β₃(Treat × Post). Which coefficient is the diff-in-diff estimate?</p><div class="qz-b mc"><button type="button" data-v="a">β₂</button><button type="button" data-v="b">β₁</button><button type="button" data-v="c">β₁ + β₂</button><button type="button" data-v="d">β₃</button></div><div class="qz-x" hidden><p><b class="qz-v"></b> Answer: β₃. It&#x27;s L12&#x27;s two-dummy interaction: β₃ is the difference in gaps — the treated group&#x27;s before/after change minus the control group&#x27;s.</p></div></div>
   <div class="qz" data-l="DiD" data-a="c"><p class="qz-s"><span class="qz-n">DiD · 2</span> Treated: 20 before, 21 after. Control: 23 before, 21 after. Diff-in-diff estimate?</p><div class="qz-b mc"><button type="button" data-v="a">+1</button><button type="button" data-v="b">−2</button><button type="button" data-v="c">+3</button><button type="button" data-v="d">−1</button></div><div class="qz-x" hidden><p><b class="qz-v"></b> Answer: +3. (21 − 20) − (21 − 23) = 1 − (−2) = 3. The control&#x27;s change estimates what would have happened to the treated group anyway.</p></div></div>
