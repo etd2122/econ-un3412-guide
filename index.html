@@ -237,6 +237,7 @@ details:hover{border-color:color-mix(in srgb,var(--accent) 30%,var(--rule))}
   </ul>
   <h4>Practice for the final</h4>
   <ul>
+    <li><a href="#finalreview"><span class="n">★</span>Final review session (Dec 9)</a></li>
     <li><a href="#finalprac"><span class="n">★</span>PS5-style final practice</a></li>
     <li><a href="#finalmc"><span class="n">★</span>Final MC + which test</a></li>
     <li><a href="#quiz">T/F quiz (all lectures)</a></li>
@@ -4474,6 +4475,367 @@ Linear regression                       Number of obs =    420
 </section>
 
 
+
+<section class="block" id="finalreview">
+  <p class="eyebrow">Practice · Final · review session Wed Dec 9 <span class="pill">New</span></p>
+  <h2>Final review session: concept checks and worked answers</h2>
+  <p class="lede">The Dec 9 review packet (<a href="review-session-dec9.pdf">original PDF</a>): 11 new questions plus 10 from past quizzes and finals, with the formula sheet and normal table the final will hand you. For each question: a concept-check table first (what each part tests, where it was taught, the formula or tool), then the worked answer, folded. Work each part from the table before you open the answer. Key numbers from the output are restated so you can work from this page.</p>
+  <div class="toolbar"><button type="button" data-open="finalreview">Open all answers</button><button type="button" data-close="finalreview">Close all</button></div>
+  <div class="tw"><table><tr><th>#</th><th>Question</th><th>Main tool</th></tr>
+  <tr><td>1</td><td>Test scores in California</td><td>t vs joint F, multicollinearity (<a href="#l12">L12</a>)</td></tr>
+  <tr><td>2</td><td>Teacher of own race (Tennessee STAR)</td><td>Balance check, comparing coefficients (<a href="#l5">L5</a>, <a href="#l12">L12</a>)</td></tr>
+  <tr><td>3</td><td>Names on résumés</td><td>Dummy interactions in an experiment (<a href="#l12">L12</a>)</td></tr>
+  <tr><td>4</td><td>Pretrial release, judge leniency</td><td>IV, judge design (<a href="#l14">L14</a>–<a href="#l15">L15</a>)</td></tr>
+  <tr><td>5</td><td>Card: growing up near a college</td><td>2SLS, weak instruments (<a href="#l15">L15</a>)</td></tr>
+  <tr><td>6</td><td>Gapminder: income and life expectancy</td><td>Two-way FE (<a href="#l16">L16</a>)</td></tr>
+  <tr><td>7</td><td>Seat belts and traffic deaths</td><td>State and year FE (<a href="#l16">L16</a>)</td></tr>
+  <tr><td>8</td><td>BP oil spill</td><td>DiD with station FE (<a href="#l17">L17</a>–<a href="#l18">L18</a>)</td></tr>
+  <tr><td>9</td><td>Congestion pricing and buses</td><td>2×2 DiD, event study (<a href="#l17">L17</a>–<a href="#l18">L18</a>)</td></tr>
+  <tr><td>10</td><td>Summer school</td><td>Fuzzy RD (<a href="#l19">L19</a>)</td></tr>
+  <tr><td>11</td><td>Does lecture raise scores? Four designs</td><td>OLS vs FE vs IV vs DiD, side by side</td></tr>
+  <tr><td>12–21</td><td>Past quizzes and finals</td><td>Interactions, quadratics, probit/logit, IV, FE, DiD, RD, clustering</td></tr></table></div>
+
+  <div class="tip"><p>The packet's pattern, in one line: for every estimate say <b>(1)</b> what it compares, <b>(2)</b> what it's measured in (points, %, percentage points, log points), <b>(3)</b> whether it's significant (t vs 1.96, F vs the sheet's critical value), and <b>(4)</b> which assumption makes it causal and what could break it.</p></div>
+
+  <!-- ================= Q1 ================= -->
+  <h3>(1) Test scores in California: individual t-tests vs a joint F-test</h3>
+  <p class="small">420 districts. score on lunch, income, english, STR, expend. STR −0.264 (SE 0.282, p = 0.350); expend 0.00157 (SE 0.00088, p = 0.075). Joint test β<sub>STR</sub> = β<sub>expend</sub> = 0: F = 4.61, p = 0.0104.</p>
+  <div class="tw"><table><tr><th>Part</th><th>Concept being tested</th><th>Where taught</th><th>Formulas / tools</th></tr>
+  <tr><td>(a)(b)</td><td>Interpreting a coefficient "holding the others fixed"; units (expend is in <b>dollars</b>)</td><td><a href="#l11">L11</a></td><td>\(t=\hat\beta/SE\), reject if \(|t|&gt;1.96\). Rescale: $1,000 more = 1,000 × β̂</td></tr>
+  <tr><td>(c)</td><td>Two insignificant t's ≠ "both are zero"; writing a joint null</td><td><a href="#l12">L12</a> Stop 2</td><td>\(H_0:\beta_4=0\text{ and }\beta_5=0\) vs \(H_1\): at least one ≠ 0</td></tr>
+  <tr><td>(d)</td><td>Reading an F-test</td><td><a href="#l12">L12</a> Stop 2</td><td>Critical F at 5% with 2 restrictions = <b>3.00</b> (formula sheet)</td></tr>
+  <tr><td>(e)</td><td>Imperfect multicollinearity inflates SEs</td><td><a href="#l11">L11</a>, <a href="#l12">L12</a></td><td>Ask: are STR and expend correlated with each other?</td></tr></table></div>
+  <details><summary>Answer</summary><div class="body"><div class="ans">
+    <p>(a) Holding lunch, income, english and spending fixed, one more student per teacher goes with a score <b>0.264 points lower</b>. t = −0.93, p = 0.35: <b>not significant</b> at 5%.</p>
+    <p>(b) Holding the rest fixed, $1 more per student goes with 0.00157 more points, i.e. <b>$1,000 more ↔ 1.57 points</b>. t = 1.79 &lt; 1.96, p = 0.075: <b>not significant</b> at 5% (it is at 10%).</p>
+    <p>(c) <b>No.</b> Each t-test asks about one coefficient with the other one in the model. "Resources don't matter" is a statement about both at once: \(H_0:\beta_4=\beta_5=0\) vs \(H_1:\beta_4\neq0\text{ or }\beta_5\neq0\). That needs an F-test.</p>
+    <p>(d) F = 4.61 &gt; 3.00 (p = 0.0104 &lt; 0.05): <b>reject</b>. Teachers and spending together do matter for scores.</p>
+    <p>(e) <b>Imperfect multicollinearity.</b> Districts with fewer students per teacher spend more per student (teachers are most of the budget), so STR and expend move together. The regression can tell that "resources" matter, but it can't split the credit between the two: each individual SE is large. The F-test uses the joint information and isn't hurt by the correlation in the same way.</p></div></div></details>
+
+  <!-- ================= Q2 ================= -->
+  <h3>(2) Teacher of the student's own race: a balance check and comparing two effects</h3>
+  <p class="small">STAR: random assignment of students and teachers to classes <b>within</b> school; school FE in every column. Col (1) Y = own-race teacher: only Black student is significant (−0.614, SE 0.086). Col (2) math: own race 3.6 (1.7), small class 4.8 (1.2). Col (3) reading: own race 2.9 (2.1), small class 5.7 (1.2).</p>
+  <div class="tw"><table><tr><th>Part</th><th>Concept being tested</th><th>Where taught</th><th>Formulas / tools</th></tr>
+  <tr><td>(a)</td><td>Balance check after randomization; why one variable can predict "treatment" mechanically</td><td><a href="#l5">L5</a>, Worksheet mentoring question</td><td>Under random assignment, pre-determined traits shouldn't predict treatment. What fixes the chance of a racial match?</td></tr>
+  <tr><td>(b)</td><td>t-test</td><td><a href="#l4">L4</a></td><td>\(t=\hat\beta/SE\) vs 1.96</td></tr>
+  <tr><td>(c)–(d)</td><td>Comparing two coefficients: point estimates vs a test of their difference</td><td><a href="#l12">L12</a> Stop 2 (linear combinations)</td><td>\(H_0:\beta_{small}=\beta_{own}\); \(SE(\hat\beta_a-\hat\beta_b)=\sqrt{SE_a^2+SE_b^2-2\,cov}\)</td></tr></table></div>
+  <details><summary>Answer</summary><div class="body"><div class="ans">
+    <p>(a) Column (1) is a <b>balance check</b>. Because classes and teachers are randomized within school, gender, age, free lunch and class size shouldn't predict getting a teacher of your own race, and they don't. Race is the exception for a mechanical reason: most teachers are white, so a white student is very likely to be matched and a Black student much less likely (61 points less). That isn't a failure of randomization; it's who the teachers are.</p>
+    <p>(b) Math: t = 3.6/1.7 = <b>2.12</b> &gt; 1.96, significant. Reading: t = 2.9/2.1 = <b>1.38</b>, not significant.</p>
+    <p>(c) <b>Small class</b> by point estimate: 4.8 vs 3.6 in math, 5.7 vs 2.9 in reading.</p>
+    <p>(d) <b>Not very.</b> Point estimates aren't a test. Test \(H_0:\beta_{small}=\beta_{own}\) in each column. If the two estimates were uncorrelated, math: SE of the difference ≈ √(1.7² + 1.2²) ≈ 2.08, t = 1.2/2.08 ≈ 0.6; reading: ≈ 2.8/2.42 ≈ 1.2. Neither would reject, so we can't say one effect is larger. (Exactly: Stata <code>test smallclass = ownrace</code>, or <code>lincom</code>.)</p></div></div></details>
+
+  <!-- ================= Q3 ================= -->
+  <h3>(3) Names on résumés: a randomized dummy and its interaction</h3>
+  <p class="small">call back (0/1). (1) black −0.032 (0.008), cons 0.097. (2) black −0.030 (0.016), female 0.010 (0.013), femxblack −0.002 (0.018), cons 0.089.</p>
+  <div class="tw"><table><tr><th>Part</th><th>Concept being tested</th><th>Where taught</th><th>Formulas / tools</th></tr>
+  <tr><td>(a)</td><td>Constant = mean of the omitted group; LPM coefficient in percentage points; randomization ⇒ causal</td><td><a href="#l6">L6</a>, <a href="#l13">L13</a>, <a href="#l5">L5</a></td><td>\(E[u\mid black]=0\) because the name was assigned at random</td></tr>
+  <tr><td>(b)</td><td>Four cell means from two dummies + interaction</td><td><a href="#l12">L12</a> Stop 3</td><td>Plug in 0/1: e.g. Black woman = β₀ + β<sub>black</sub> + β<sub>female</sub> + β<sub>fem×black</sub></td></tr>
+  <tr><td>(c)</td><td>Interaction = difference in gaps</td><td><a href="#l12">L12</a> Stop 3</td><td>(Black−white gap for women) − (gap for men)</td></tr>
+  <tr><td>(d)</td><td>"Not significant" ≠ "no effect"; joint test</td><td><a href="#l12">L12</a> Stop 2</td><td>\(H_0:\beta_{black}=0\) and \(\beta_{femxblack}=0\): F-test, 2 restrictions</td></tr></table></div>
+  <details><summary>Answer</summary><div class="body"><div class="ans">
+    <p>(a) Intercept: <b>9.7%</b> of résumés with white-sounding names got a call back. black: a Black-sounding name lowers the call-back rate by <b>3.2 percentage points</b> (to 6.5%), t = −4. Causal because the name was <b>randomly assigned</b>: the résumés are otherwise identical on average, so nothing else differs between the two groups.</p>
+    <p>(b) White men 0.089; white women 0.089 + 0.010 = <b>0.099</b>; Black men 0.089 − 0.030 = <b>0.059</b>; Black women 0.089 − 0.030 + 0.010 − 0.002 = <b>0.067</b>.</p>
+    <p>(c) How much the Black–white gap differs between women and men: the gap is −0.032 for women and −0.030 for men, a difference of −0.002. t = −0.11: <b>not significant</b>.</p>
+    <p>(d) <b>No.</b> In column (2), black is the gap <b>for men only</b>, estimated with about half the sample, so its SE doubled (0.008 → 0.016). Failing to reject isn't evidence of no effect. To ask "does race affect call-backs for anyone?", test \(H_0:\beta_{black}=0\) and \(\beta_{femxblack}=0\) jointly with an F-test (critical value 3.00). Column (1) already answers the average question: −0.032, t = −4.</p></div></div></details>
+
+  <!-- ================= Q4 ================= -->
+  <h3>(4) Pretrial release: judge leniency as an instrument</h3>
+  <p class="small">First stage on leniency: 0.641 (SE 0.062). OLS / 2SLS on Released: guilty −0.046 / <b>−0.140 (0.042)</b>; incarcerated −0.110 / −0.012 (0.030); failed to appear 0.021 / 0.156 (0.046). Means among the detained: 0.578, 0.300, 0.121.</p>
+  <div class="tw"><table><tr><th>Part</th><th>Concept being tested</th><th>Where taught</th><th>Formulas / tools</th></tr>
+  <tr><td>(a)</td><td>Selection into treatment; sign of OVB</td><td><a href="#l10">L10</a></td><td>Bias sign = sign(effect of W on Y) × sign(corr(W, Released))</td></tr>
+  <tr><td>(b)</td><td>Relevance and exogeneity (as-good-as-random + exclusion) in words; weak instruments</td><td><a href="#l14">L14</a>, <a href="#l15">L15</a></td><td>First-stage F ≈ t² with one instrument; weak if F &lt; 10</td></tr>
+  <tr><td>(c)</td><td>Balance checks: treatment vs instrument on covariates</td><td><a href="#l14">L14</a>, <a href="#l5">L5</a></td><td>Which variable <i>should</i> be unrelated to defendant traits?</td></tr>
+  <tr><td>(d)</td><td>Interpreting 2SLS in percentage points, relative to a baseline; LATE</td><td><a href="#l15">L15</a>, <a href="#l13">L13</a></td><td>% change = effect ÷ mean among the detained</td></tr>
+  <tr><td>(e)</td><td>Reading the gap between OLS and 2SLS as the direction of bias</td><td><a href="#l14">L14</a>, <a href="#l10">L10</a></td><td>OLS − 2SLS ≈ bias</td></tr></table></div>
+  <details><summary>Answer</summary><div class="body"><div class="ans">
+    <p>(a) Judges release defendants they think are less risky, so released and detained defendants differ in ways that also affect outcomes. Example: <b>seriousness of the charge / criminal record</b>. It raises the chance of incarceration (+) and lowers the chance of release (−), so the bias is (+)(−) = <b>negative</b>: OLS (−0.110) makes release look like it cuts incarceration much more than it does.</p>
+    <p>(b) <b>Relevance:</b> defendants who draw a more lenient judge are more likely to be released. <b>Exogeneity:</b> (i) which judge you draw is as good as random, so leniency is unrelated to the defendant's case; (ii) the bail judge affects guilt, incarceration and appearance <b>only through</b> whether you're released (not, say, through how the bail judge handles the rest of the case). <b>Not weak:</b> t = 0.641/0.062 = 10.3, so F ≈ 107, far above 10.</p>
+    <p>(c) Released is strongly predicted by defendant characteristics (p = 0.000): release is <b>selected</b>, which is why OLS is biased. Leniency is not (p = 0.783): the instrument is <b>balanced</b>, consistent with random assignment of judges. This supports as-good-as-random; it can't test the exclusion restriction.</p>
+    <p>(d) For defendants whose release depends on which judge they draw (compliers), being released <b>lowers the probability of being found guilty by 14 percentage points</b> (t = 3.3), about a quarter of the 57.8% rate among the detained. A likely channel: detained defendants plead guilty to get out.</p>
+    <p>(e) Incarceration: OLS −0.110 is significant but 2SLS −0.012 is small and insignificant (t = −0.4). The OLS association was <b>selection</b> (less serious cases get released and are less likely to be incarcerated), not a causal effect. Failure to appear: 2SLS 0.156 is much larger than OLS 0.021. Judges release the people least likely to skip court, so OLS <b>understates</b> how much release raises no-shows (+15.6 points).</p></div></div></details>
+
+  <!-- ================= Q5 ================= -->
+  <h3>(5) Growing up near a college: 2SLS and weak instruments</h3>
+  <p class="small">OLS educ 0.074 (0.004). 2SLS (nearc4 + nearc2) 0.161 (0.049). First stage (3): nearc4 0.331 (0.081), nearc2 0.108 (0.073), F = 9.72. First stage (4): nearc4 only 0.337 (0.081), F = 17.51.</p>
+  <div class="tw"><table><tr><th>Part</th><th>Concept being tested</th><th>Where taught</th><th>Formulas / tools</th></tr>
+  <tr><td>(a)</td><td>Ability bias in the return to schooling</td><td><a href="#l10">L10</a>, <a href="#l14">L14</a></td><td>sign(ability → wage) × sign(corr(ability, educ))</td></tr>
+  <tr><td>(b)</td><td>Relevance and exogeneity stated for this setting; a threat</td><td><a href="#l14">L14</a></td><td>Relevance: \(\pi_1\neq0\). Exclusion: no path nearc4 → wage except through educ</td></tr>
+  <tr><td>(c)</td><td>Adding a weak instrument lowers the first-stage F</td><td><a href="#l15">L15</a> (weak instruments)</td><td>Rule: F &lt; 10 ⇒ weak; 2SLS biased toward OLS</td></tr>
+  <tr><td>(d)</td><td>Log-level interpretation; CI</td><td><a href="#l8">L8</a>, <a href="#l15">L15</a></td><td>\(\hat\beta\pm1.96\,SE\)</td></tr></table></div>
+  <details><summary>Answer</summary><div class="body"><div class="ans">
+    <p>(a) <b>Ability</b> (or family background) is in u: it raises wages and makes more schooling easier, so it's positively correlated with educ. OLS is biased <b>upward</b>. (Measurement error in reported schooling would push the other way.)</p>
+    <p>(b) <b>Relevant:</b> a college nearby lowers the cost of going (live at home, less travel), and column (4) shows men who grew up near one have 0.34 more years of school, F = 17.5. <b>Exogenous:</b> where you grew up was decided by your parents, not by your own ability, and a college nearby only raises your wage by getting you more schooling. <b>Could fail:</b> families who value education choose to live near colleges; and college towns are often urban areas with better schools and better-paying labor markets, which raise wages directly (the urban and South dummies absorb only part of this).</p>
+    <p>(c) nearc2 is insignificant (t = 1.48) and adding it <b>drops F from 17.5 to 9.7</b>, below 10: weak-instrument territory, where 2SLS is biased toward OLS and its SE is unreliable. Use <b>nearc4 alone</b>.</p>
+    <p>(d) One more year of school raises the wage by about <b>16%</b>, for men whose schooling was changed by having a college nearby (compliers). 95% CI = 0.161 ± 1.96 × 0.049 = <b>[0.065, 0.257]</b>. OLS 0.074 is <b>inside</b>: we can't reject that OLS and 2SLS are the same; the 2SLS estimate is imprecise.</p></div></div></details>
+
+  <!-- ================= Q6 ================= -->
+  <h3>(6) Income and life expectancy: what each set of fixed effects compares</h3>
+  <p class="small">142 countries × 12 years. log GDP per capita: (1) 8.405 (0.357), (2) country FE 9.769 (0.702), (3) year FE 7.768 (0.377), (4) both 1.450 (0.679), (5) both + population 1.244 (0.685).</p>
+  <div class="tw"><table><tr><th>Part</th><th>Concept being tested</th><th>Where taught</th><th>Formulas / tools</th></tr>
+  <tr><td>(a)</td><td>Level-log interpretation; confounders across countries</td><td><a href="#l8">L8</a>, <a href="#l10">L10</a></td><td>1% more X ↔ β/100 more years (given)</td></tr>
+  <tr><td>(b)</td><td>Writing a two-way FE regression</td><td><a href="#l16">L16</a></td><td>\(Y_{it}=\alpha_i+\lambda_t+\beta_1X_{it}+\beta_2W_{it}+u_{it}\)</td></tr>
+  <tr><td>(c)–(d)</td><td>Entity FE absorb what's fixed per country; time FE absorb what's common per year; what comparison each column makes</td><td><a href="#l16">L16</a> Stops 4–6, <a href="#l18">L18</a> Stop 4</td><td>Country FE ⇒ within country over time; year FE ⇒ across countries within a year; both ⇒ a country's change relative to the world's change</td></tr>
+  <tr><td>(e)</td><td>t-test</td><td><a href="#l4">L4</a></td><td>\(t=\hat\beta/SE\)</td></tr>
+  <tr><td>(f)</td><td>Clustering by entity; omitted variables that vary within country over time</td><td><a href="#l16">L16</a> Stop 7</td><td>Cluster = country (142 clusters)</td></tr></table></div>
+  <details><summary>Answer</summary><div class="body"><div class="ans">
+    <p>(a) Countries (and years) with 1% higher GDP per capita have life expectancy <b>0.084 years higher</b> on average (10% richer ↔ 0.84 years). An association: education, health systems, disease environment (malaria), geography, institutions, and the fact that everyone got richer <i>and</i> medicine improved over 1952–2007 all move with income.</p>
+    <p>(b) (1): \(LifeExp_{it}=\beta_0+\beta_1\log(GDPpc_{it})+u_{it}\). (5): \(LifeExp_{it}=\alpha_i+\lambda_t+\beta_1\log(GDPpc_{it})+\beta_2Pop_{it}+u_{it}\).</p>
+    <p>(c) Country FE: anything about a country that doesn't change over time: climate and tropical disease, geography, culture, colonial history. Year FE: anything that hits all countries in a year: new vaccines and antibiotics, WHO campaigns, a global recession.</p>
+    <p>(d) (2) compares each country with <b>itself over time</b>, but the global trend (everyone richer, medicine better) is still in u, so it stays large. (3) compares <b>countries with each other in the same year</b>, but fixed country differences are still in u. (4) compares a country's change <b>relative to the change in the average country</b> over the same years. Each of (2) and (3) leaves one big confounder in; removing both leaves 1.45: most of the raw association was fixed country traits plus the common trend.</p>
+    <p>(e) (5): holding population, country and year fixed, 1% more GDP per capita ↔ 0.0124 more years (10% ↔ about 0.12 years, 1.5 months). t = 1.244/0.685 = <b>1.82</b>: not significant at 5%. (4): t = 1.450/0.679 = <b>2.14</b>: significant.</p>
+    <p>(f) <b>Cluster by country.</b> The 12 observations of a country have correlated errors (a country's shocks persist), so they're not 12 independent pieces of information; robust SEs would be too small. Omitted variable still in u: something that changes within a country over time differently from other countries, e.g. a <b>war or civil conflict</b>, the <b>HIV epidemic</b> in some African countries, or a country's own expansion of schooling or public health spending.</p></div></div></details>
+
+  <!-- ================= Q7 ================= -->
+  <h3>(7) Seat belts and traffic deaths: the sign flips with fixed effects</h3>
+  <p class="small">sb usage (share 0–1): (1) pooled 0.0041 (0.0012); (2) state FE −0.0058 (0.0017); (3) state + year FE −0.0037 (0.0015). Clustered by state in (2)–(3). Year dummies: F = 9.82.</p>
+  <div class="tw"><table><tr><th>Part</th><th>Concept being tested</th><th>Where taught</th><th>Formulas / tools</th></tr>
+  <tr><td>(a)</td><td>An omitted variable that produces the "wrong" sign; reverse causality</td><td><a href="#l10">L10</a></td><td>Need W with (+) effect on deaths and (+) corr with usage</td></tr>
+  <tr><td>(b)</td><td>State FE: within-state comparison</td><td><a href="#l16">L16</a></td><td>Absorbs everything fixed about a state</td></tr>
+  <tr><td>(c)</td><td>Year FE; joint test of dummies; why the coefficient shrinks</td><td><a href="#l16">L16</a>, <a href="#l12">L12</a></td><td>14 restrictions: F = 9.82 far above any 5% critical value</td></tr>
+  <tr><td>(d)</td><td>Prediction with a change in X; CI; remaining bias</td><td><a href="#l7">L7</a>, <a href="#l16">L16</a></td><td>ΔŶ = β̂ × ΔX; β̂ ± 1.96 SE</td></tr></table></div>
+  <details><summary>Answer</summary><div class="body"><div class="ans">
+    <p>(a) <b>No.</b> Example: <b>how dangerous the state's driving is</b> (long, fast rural highways). It raises deaths (+), and drivers who face more dangerous roads buckle up more (+), so the bias is positive and can flip the sign. Reverse causality works the same way: states with high death rates pass and enforce seat-belt laws.</p>
+    <p>(b) The same state in years with higher vs lower usage than its own average. It removes everything fixed about a state: road network, urban/rural mix, climate, driving culture, distance driven on highways.</p>
+    <p>(c) Year FE absorb anything common to all states in a year: safer cars (airbags, ABS), national campaigns, gas prices, recessions. F = 9.82, p = 0.000: the year effects are jointly significant, so they belong in the model. The coefficient moves toward zero because usage rose everywhere over 1983–97 while cars got safer everywhere; column (2) credited part of that national decline in deaths to seat belts.</p>
+    <p>(d) ΔŶ = −0.0037 × 0.40 = <b>−0.0015</b> deaths per million miles. CI = −0.0037 ± 1.96 × 0.0015 = <b>[−0.0066, −0.0008]</b>, excludes 0. Still could bias it: things that change within a state at the same time as usage, e.g. a state's <b>crackdown on drunk driving or speeding</b> launched together with a seat-belt campaign (bias away from zero); <b>measurement error</b> in survey-based usage (toward zero).</p></div></div></details>
+
+  <!-- ================= Q8 ================= -->
+  <h3>(8) The BP oil spill: two biased comparisons and the DiD that fixes both</h3>
+  <p class="small">(a) During spill, BP vs others: bp 0.0418 (0.0038). (b) BP stations, before vs during: during_spill 0.0461 (0.0041). (c) Station FE, clustered by zip: during_spill 0.0557, post_spill 0.0063, <b>bp_duringspill −0.0110 (0.0034)</b>, bp_postspill −0.0039 (0.0036, p = 0.28). Units: $/gallon.</p>
+  <div class="tw"><table><tr><th>Part</th><th>Concept being tested</th><th>Where taught</th><th>Formulas / tools</th></tr>
+  <tr><td>(a)</td><td>Cross-section comparison; time-invariant confounders</td><td><a href="#l16">L16</a></td><td>Station FE remove what's fixed per station</td></tr>
+  <tr><td>(b)</td><td>Before/after comparison; common time shocks</td><td><a href="#l17">L17</a></td><td>A control group removes what's common to all stations</td></tr>
+  <tr><td>(c)</td><td>DiD with unit FE; parallel trends</td><td><a href="#l17">L17</a>, <a href="#l18">L18</a></td><td>Interaction = change for BP − change for others</td></tr>
+  <tr><td>(d)</td><td>Why each simple comparison is biased; absorbed regressors</td><td><a href="#l16">L16</a> (time-invariant X can't be estimated with FE)</td><td>bp is constant within a station ⇒ collinear with its FE</td></tr></table></div>
+  <details><summary>Answer</summary><div class="body"><div class="ans">
+    <p>(a) During the spill, BP stations' net price was on average <b>4.2 cents per gallon higher</b> than other stations'. Omitted, fixed over time: location (highway exits, richer areas), size, amenities, local competition, brand premium. Panel fix: <b>station fixed effects</b>, comparing each station with itself before and after.</p>
+    <p>(b) BP stations' net price was <b>4.6 cents higher during the spill</b> than before. Omitted, common to all stations over time: swings in crude/wholesale prices, the summer driving season (April–July), demand. Panel fix: use <b>non-BP stations' change</b> over the same months as the control (time effects / DiD).</p>
+    <p>(c) Comparing each station with itself, BP stations' net price <b>fell 1.1 cents per gallon relative to other stations</b> during the spill (t = −3.2). Causal under <b>parallel trends</b>: without the spill, BP and non-BP margins would have moved the same way.</p>
+    <p>(d) (a) is positive because BP stations <b>always</b> charge more (a fixed brand/location premium); (b) is positive because <b>every</b> station's margin rose during the spill period (during_spill = +5.6 cents). Remove both and BP's relative margin <b>fell</b>: consumers punished the brand. bp is absent because it never changes for a station, so it's perfectly collinear with the station fixed effects (absorbed). bp_postspill: after the spill, BP's relative margin was 0.4 cents below its pre-spill gap, not significant (p = 0.28): the penalty <b>faded</b>. Stata and R SEs differ (small-sample corrections), but the conclusions at 5% are the same.</p></div></div></details>
+
+  <!-- ================= Q9 ================= -->
+  <h3>(9) Congestion pricing and bus speeds: 2×2 DiD and pre-trends</h3>
+  <div class="tw"><table><tr><th>Average mph</th><th>Jul–Dec 2024</th><th>Jan–Jun 2025</th></tr>
+  <tr><td>Inside zone</td><td class="num">6.864</td><td class="num">7.264</td></tr>
+  <tr><td>Outside zone</td><td class="num">8.375</td><td class="num">8.457</td></tr></table></div>
+  <p class="small">Regression (clustered by route, 120 routes): inside −1.511, post 0.0824, inside_post 0.3184 (SE 0.0350), cons 8.375. Pre-period event-study test: F = 0.63, p = 0.68.</p>
+  <div class="tw"><table><tr><th>Part</th><th>Concept being tested</th><th>Where taught</th><th>Formulas / tools</th></tr>
+  <tr><td>(a)</td><td>DiD from four means; the counterfactual</td><td><a href="#l17">L17</a> Stops 2–3</td><td>\((\bar Y_{T,1}-\bar Y_{T,0})-(\bar Y_{C,1}-\bar Y_{C,0})\); counterfactual = \(\bar Y_{T,0}+(\bar Y_{C,1}-\bar Y_{C,0})\)</td></tr>
+  <tr><td>(b)</td><td>Mapping each coefficient to a cell</td><td><a href="#l17">L17</a> Stop 5</td><td>cons = C before; inside = T − C before; post = C's change; inside_post = DiD</td></tr>
+  <tr><td>(c)</td><td>Clustering repeated units</td><td><a href="#l16">L16</a> Stop 7</td><td>Same route 12 times</td></tr>
+  <tr><td>(d)</td><td>Event study: pre-period coefficients test parallel trends</td><td><a href="#l18">L18</a> Stops 3–4</td><td>Pre coefficients ≈ 0; joint F-test</td></tr>
+  <tr><td>(e)</td><td>Spillovers onto the control group</td><td><a href="#l18">L18</a></td><td>What happens to the control's change?</td></tr></table></div>
+  <details><summary>Answer</summary><div class="body"><div class="ans">
+    <p>(a) (7.264 − 6.864) − (8.457 − 8.375) = 0.400 − 0.082 = <b>0.318 mph</b>. Under parallel trends, inside routes would have sped up by the same 0.082 as outside routes: 6.864 + 0.082 = <b>6.946 mph</b> in 2025 without the charge.</p>
+    <p>(b) cons 8.375 = outside, 2024. inside −1.511 = 6.864 − 8.375 (gap before). post 0.082 = outside's change. inside_post 0.318 = the DiD. 95% CI: 0.318 ± 1.96 × 0.035 ≈ <b>[0.249, 0.388]</b>.</p>
+    <p>(c) Each route appears 12 times. A route's speed shocks (construction, its ridership, its street) persist across months, so its errors are correlated. The charge is assigned at the route level, so the independent units are the <b>120 routes</b>, not 1,440 rows; robust SEs would be too small.</p>
+    <p>(d) Under parallel trends, the July–November estimates should be <b>close to zero</b> with no trend: the inside/outside gap wasn't already changing. They are (all CIs cover 0) and F = 0.63, p = 0.68, so we can't reject that all five are zero. This <b>supports</b> parallel trends; it can't prove it holds after January.</p>
+    <p>(e) The charge itself slows down the <b>control</b> group, so outside routes change by less than they would have without the charge. The DiD subtracts a too-small control change, so it <b>overstates</b> the effect (biased upward). Fix: drop routes just outside the boundary from the control group.</p></div></div></details>
+
+  <!-- ================= Q10 ================= -->
+  <h3>(10) Summer school: fuzzy RD</h3>
+  <p class="small">First stage (summer): below 0.733 (0.023), x 0.0003, below_x 0.0020, cons 0.104. Reduced form (next_score): below 2.071 (0.464), x 0.806, below_x −0.043, cons 52.23. Bandwidths 20/10/5: 2.07 (0.46), 1.46 (0.67), 2.23 (0.97). Placebo on last year's score: −0.33 (0.38).</p>
+  <div class="tw"><table><tr><th>Part</th><th>Concept being tested</th><th>Where taught</th><th>Formulas / tools</th></tr>
+  <tr><td>(a)</td><td>Selection bias; sharp vs fuzzy</td><td><a href="#l19">L19</a> Stops 1, 4</td><td>Sharp: P(treat) jumps from 0 to 1</td></tr>
+  <tr><td>(b)</td><td>First stage at a centered running variable</td><td><a href="#l19">L19</a> Stops 3–4</td><td>At x = 0: cons = share just above; cons + below = share just below. F ≈ t²</td></tr>
+  <tr><td>(c)</td><td>Reduced-form jump, CI; slopes on each side</td><td><a href="#l19">L19</a> Stop 3, <a href="#l12">L12</a></td><td>Slope above = x; slope below = x + below_x</td></tr>
+  <tr><td>(d)</td><td>Fuzzy RD = IV ratio; assumptions</td><td><a href="#l19">L19</a> Stop 4, <a href="#l14">L14</a></td><td>effect = jump in Y ÷ jump in P(treat)</td></tr>
+  <tr><td>(e)</td><td>Bandwidth: bias vs variance</td><td><a href="#l19">L19</a> Stop 3</td><td>SE ∝ 1/√n roughly</td></tr>
+  <tr><td>(f)</td><td>Placebo outcome; density / manipulation checks</td><td><a href="#l19">L19</a> Stop 5</td><td>A pre-determined variable shouldn't jump</td></tr></table></div>
+  <details><summary>Answer</summary><div class="body"><div class="ans">
+    <p>(a) Students who attend scored lower in spring and may differ in motivation, so a raw comparison is mostly <b>selection</b>. It's fuzzy because crossing 50 changes the <b>probability</b> of attending (from about 10% to about 84%), not from 0 to 1. In a sharp RD, the left panel would show a share of <b>1</b> everywhere below 0 and <b>0</b> everywhere above.</p>
+    <p>(b) cons = <b>10.4%</b>: share attending just above the cutoff. below = the jump: scoring just below 50 raises attendance by <b>73 percentage points</b> (to about 84%). t = 32.3, so F ≈ 1,040: a <b>very strong</b> instrument. (Use t² of below, not the reported F(3, 3996), which tests all three terms.)</p>
+    <p>(c) Jump = <b>2.07 points</b>, CI <b>[1.16, 2.98]</b>. x = slope <b>above</b> the cutoff: each extra spring point ↔ 0.81 more points next year. below_x = how much the slope <b>below</b> differs (−0.04, not significant), so the slope below is about 0.76.</p>
+    <p>(d) 2.071 / 0.733 = <b>2.82 points</b>. The instrument is <b>below</b> (scoring under 50). Needed: (i) nothing else changes at 50 that affects next year's score (no other program, label or tracking at 50) — the exclusion restriction; (ii) students can't precisely manipulate their spring score around 50, so students just above and just below are comparable. It's the effect for compliers near the cutoff.</p>
+    <p>(e) Narrower: students are more alike and the straight-line fit matters less (<b>less bias</b>), but fewer observations (957 vs 4,000) mean <b>bigger SEs</b> (0.46 → 0.97). Same story: all three positive and significant (t = 4.5, 2.2, 2.3), and their CIs overlap; the 1.46 is just noise.</p>
+    <p>(f) Last year's score was set before the rule could matter, so it <b>shouldn't jump</b> if students on both sides are comparable. −0.33 with t = −0.87: no jump, as hoped. Another check: a <b>histogram/density of spring scores</b> at 50 (bunching just below would mean manipulation); or balance on other pre-determined traits; or placebo cutoffs (e.g. 40, 60) where nothing should jump.</p></div></div></details>
+
+  <!-- ================= Q11 ================= -->
+  <h3>(11) Does going to lecture raise exam scores? Four designs, one question</h3>
+  <div class="tw"><table><tr><th>Student 4</th><th>Lectures 2024</th><th>Lectures 2025</th><th>Score 2024</th><th>Score 2025</th></tr>
+  <tr><td>Section A (attendance counts from 2025)</td><td class="num">15.1</td><td class="num">21.8</td><td class="num">63.1</td><td class="num">64.1</td></tr>
+  <tr><td>Section B (never)</td><td class="num">13.9</td><td class="num">14.4</td><td class="num">61.1</td><td class="num">60.5</td></tr></table></div>
+  <div class="tw"><table><tr><th>Part</th><th>Concept being tested</th><th>Where taught</th><th>Formulas / tools</th></tr>
+  <tr><td>(a)</td><td>OLS and selection; direction of bias</td><td><a href="#l10">L10</a></td><td>Motivation in u</td></tr>
+  <tr><td>(b)</td><td>Student FE across courses: what's removed, what isn't</td><td><a href="#l16">L16</a></td><td>Fixed per student vs varying across a student's courses</td></tr>
+  <tr><td>(c)</td><td>IV with a lottery-based instrument; Wald ratio</td><td><a href="#l14">L14</a></td><td>\(\hat\beta^{IV}=\hat\gamma_1/\hat\pi_1\)</td></tr>
+  <tr><td>(d)</td><td>DiD in X and in Y; DiD as an IV ("Wald DiD")</td><td><a href="#l17">L17</a>, <a href="#l14">L14</a></td><td>effect per lecture = DiD(score) ÷ DiD(attendance)</td></tr>
+  <tr><td>(e)</td><td>Judging designs by their assumptions</td><td>all</td><td>Which estimates rest on the weakest assumptions?</td></tr></table></div>
+  <details><summary>Answer</summary><div class="body"><div class="ans">
+    <p>(a) Students who attend one more lecture score <b>1.23 points higher</b> on average. Not causal: motivated, organized students attend more and study more, so motivation is in u and positively correlated with attend: biased <b>upward</b>.</p>
+    <p>(b) The same student in courses where they attended more vs less than their own average. Removes everything fixed about the student (ability, general motivation, major). Still biased by things that vary across a student's courses: interest in the subject (attend more <i>and</i> study more for the course you like), course difficulty (no course FE here), and reverse causality (doing badly early → stop going).</p>
+    <p>(c) <b>Relevance:</b> −0.371 lectures per extra minute of walking, t = −14.8 (F ≈ 220): strong. <b>Exogeneity:</b> dorms are assigned by lottery, so walking time is as good as random. <b>Exclusion</b> is the weak spot: distance could affect scores in other ways (time to study or sleep, library access, study groups with classmates, which dorm and peers you get). Estimate = −0.117 / −0.371 = <b>0.32 points per lecture</b> (SE roughly 0.061/0.371 ≈ 0.16, so only marginally significant).</p>
+    <p>(d) Attendance: (21.8 − 15.1) − (14.4 − 13.9) = 6.7 − 0.5 = <b>6.2 lectures</b>. Scores: (64.1 − 63.1) − (60.5 − 61.1) = 1.0 + 0.6 = <b>1.6 points</b>. Per lecture: 1.6 / 6.2 ≈ <b>0.26</b>. Assumptions: parallel trends in attendance and scores between the sections without the policy, and the policy affects scores only through attendance (counting attendance toward the grade shouldn't change how hard students study). Regression: t = 1.63/0.88 = 1.85 &lt; 1.96: <b>not significant</b> at 5% (significant at 10%).</p>
+    <p>(e) 1.23 (OLS) → 0.52 (student FE) → 0.32 (IV) → 0.26 (DiD-IV). The two designs with as-good-as-random variation (3 and 4) <b>agree, around 0.3 per lecture</b>, about a quarter of the OLS number. Believe 3 and 4: attending helps, modestly (about 8 points for all 26 lectures), and most of the raw association is selection. Both are imprecise, which is the price of credibility.</p></div></div></details>
+
+  <h3 style="margin-top:44px">Questions from past quizzes and finals</h3>
+
+  <!-- ================= Q12 ================= -->
+  <h3>(12) 401(k) accounts and savings: controls, interactions, quadratics</h3>
+  <p class="small">nettfa in $1,000s. (a) p401k 26.81 (1.71), cons 11.67. (b) with controls: p401k 14.22, pira 31.48, age −1.798, agesq 0.02974, fsize −0.47 (n.s.), inc −0.517, incsq 0.0107, male 0.98 (n.s.), marr −3.37. (c) 1.p401k 15.19, p401k#marr −1.45 (3.58).</p>
+  <div class="tw"><table><tr><th>Part</th><th>Concept being tested</th><th>Where taught</th><th>Formulas / tools</th></tr>
+  <tr><td>(a)</td><td>Dummy regression = difference in means; selection</td><td><a href="#l6">L6</a>, <a href="#l5">L5</a></td><td>Units: $1,000s</td></tr>
+  <tr><td>(b)</td><td>Multiple regression; OVB from the change in the coefficient</td><td><a href="#l11">L11</a>, <a href="#l10">L10</a></td><td>short − long = bias</td></tr>
+  <tr><td>(c)</td><td>Dummy × dummy interaction</td><td><a href="#l12">L12</a> Stop 3</td><td>Effect when W = 1 is β₁ + β₃</td></tr>
+  <tr><td>(d)</td><td>Quadratic: marginal effect, turning point, linearity test</td><td><a href="#l12">L12</a> (polynomials)</td><td>\(\hat\beta_1+\hat\beta_2(2a+1)\); min at \(-\hat\beta_1/(2\hat\beta_2)\); t-test on agesq</td></tr></table></div>
+  <details><summary>Answer</summary><div class="body"><div class="ans">
+    <p>(a) 401(k) participants have net financial assets <b>$26,806 higher</b> on average ($38,473 vs $11,667). Not causal: participants differ in income, job type (eligibility depends on the employer) and taste for saving, all of which raise assets anyway.</p>
+    <p>(b) Holding the rest fixed: IRA participants have <b>$31,481 more</b>; married people <b>$3,375 less</b> (significant at 5%); age and income enter as quadratics (assets fall then rise with age, and rise faster with income at high incomes: incsq &gt; 0); family size and male are insignificant. p401k <b>falls to $14,222</b>: the 12.6k drop was positive OVB, mostly income and IRA participation. Still not causal: the <b>taste for saving</b> isn't measured and drives both participation and assets.</p>
+    <p>(c) The 401(k) association is <b>$1,454 smaller</b> for married than unmarried people, not significant (p = 0.68). For married people: 15.19 − 1.45 = <b>$13.74 thousand</b>.</p>
+    <p>(d) 30 → 31: −1.7983 + 0.029736 × 61 = <b>+0.016</b> (about $16). 60 → 61: −1.7983 + 0.029736 × 121 = <b>+1.80</b> (about $1,800). Lowest at age = 1.7983 / (2 × 0.029736) ≈ <b>30.2 years</b>. Test linearity with the t-test on agesq: t = 4.46, reject: the relationship is <b>not linear</b>.</p></div></div></details>
+
+  <!-- ================= Q13 ================= -->
+  <h3>(13) House prices and neighborhood incomes: drawing an interaction</h3>
+  <p class="small">(a) \(\widehat{\ln h}=3.31+0.82\ln y+0.28\,CBD+0.11\,CBD\times\ln y\). (b) \(\widehat{\ln h}=3.80+0.90\ln y+0.28\,CBD\).</p>
+  <div class="tw"><table><tr><th>Part</th><th>Concept being tested</th><th>Where taught</th><th>Formulas / tools</th></tr>
+  <tr><td>(a)</td><td>Log-log elasticity; dummy × continuous = different intercepts and slopes</td><td><a href="#l8">L8</a>, <a href="#l12">L12</a></td><td>CBD line: \((3.31+0.28)+(0.82+0.11)\ln y\)</td></tr>
+  <tr><td>(b)</td><td>Dummy only = parallel lines; log-point gap</td><td><a href="#l8">L8</a>, <a href="#l12">L12</a></td><td>\(e^{0.28}-1\) for the exact %</td></tr></table></div>
+  <details><summary>Answer</summary><div class="body"><div class="ans">
+    <p>(a) ln(y): <b>outside</b> the CBD, 1% higher median income ↔ 0.82% higher average house prices (an elasticity). CBD: the gap in log prices between CBD and non-CBD zip codes when ln(y) = 0 (an income of $1): only an intercept shift, not meaningful by itself. CBD × ln(y): the elasticity is <b>0.11 higher in the CBD</b>, i.e. 0.93 there. Lines: non-CBD 3.31 + 0.82 ln y; CBD 3.59 + 0.93 ln y: the CBD line is higher and steeper (left panel).</p>
+    <p>(b) ln(y): holding CBD fixed, 1% more income ↔ <b>0.90%</b> higher prices, in both areas. CBD: at the same income, CBD houses cost about <b>28 log points more</b> (exactly \(e^{0.28}-1\approx32\%\)). Two <b>parallel</b> lines, the CBD one 0.28 higher (right panel).</p>
+    <svg viewBox="0 0 560 210" width="560" height="210" role="img" aria-label="Left: two lines of log house price on log income, the CBD line above and steeper. Right: two parallel lines, CBD above by 0.28." style="max-width:100%;height:auto">
+      <g font-family="Public Sans, sans-serif" font-size="11" fill="currentColor">
+        <g transform="translate(30,10)">
+          <line x1="0" y1="170" x2="230" y2="170" stroke="currentColor"/><line x1="0" y1="0" x2="0" y2="170" stroke="currentColor"/>
+          <line x1="0" y1="135" x2="220" y2="55" stroke="var(--muted)" stroke-width="2"/>
+          <line x1="0" y1="122" x2="220" y2="20" stroke="var(--accent)" stroke-width="2.5"/>
+          <text x="150" y="40" fill="var(--accent)">CBD: slope 0.93</text><text x="150" y="98" fill="var(--muted)">non-CBD: 0.82</text>
+          <text x="80" y="188">ln(y)</text><text x="-26" y="10">ln(h)</text><text x="60" y="205" font-weight="600">(a) with interaction</text>
+        </g>
+        <g transform="translate(310,10)">
+          <line x1="0" y1="170" x2="230" y2="170" stroke="currentColor"/><line x1="0" y1="0" x2="0" y2="170" stroke="currentColor"/>
+          <line x1="0" y1="140" x2="220" y2="55" stroke="var(--muted)" stroke-width="2"/>
+          <line x1="0" y1="115" x2="220" y2="30" stroke="var(--accent)" stroke-width="2.5"/>
+          <text x="120" y="50" fill="var(--accent)">CBD</text><text x="150" y="100" fill="var(--muted)">non-CBD</text>
+          <text x="80" y="188">ln(y)</text><text x="-26" y="10">ln(h)</text><text x="40" y="205" font-weight="600">(b) parallel, gap 0.28</text>
+        </g>
+      </g>
+    </svg></div></div></details>
+
+  <!-- ================= Q14 ================= -->
+  <h3>(14) Going to graduate school: LPM, probit, logit by hand</h3>
+  <p class="small">LPM: −0.03 + 0.005 grade + 0.02 cumGPA + 0.17 econ. Probit: −1.11 + 0.01 grade + 0.01 cumGPA + 0.45 econ. Logit: −1.92 + 0.009 grade + 0.25 cumGPA + 0.73 econ. Means: grade 80, cumGPA 3.11.</p>
+  <div class="tw"><table><tr><th>Part</th><th>Concept being tested</th><th>Where taught</th><th>Formulas / tools</th></tr>
+  <tr><td>(a)</td><td>Predicted probabilities in each model</td><td><a href="#l13">L13</a></td><td>LPM: index; probit: Φ(index) from the table; logit: \(1/(1+e^{-index})\)</td></tr>
+  <tr><td>(b)–(d)</td><td>Effect of a dummy in a nonlinear model: difference of two predicted probabilities</td><td><a href="#l13">L13</a></td><td>Compute the index at econ = 1 and econ = 0, transform, subtract</td></tr>
+  <tr><td>(e)</td><td>Why nonlinear effects depend on where you evaluate</td><td><a href="#l13">L13</a></td><td>Φ and the logistic are steepest at p = 0.5</td></tr></table></div>
+  <details><summary>Answer</summary><div class="body"><div class="ans">
+    <p>(a) Econ major, grade 90, cumGPA 3.5. (i) LPM: −0.03 + 0.45 + 0.07 + 0.17 = <b>0.66</b>. (ii) Probit index: −1.11 + 0.90 + 0.035 + 0.45 = 0.275, Φ(0.275) ≈ (0.6064 + 0.6103)/2 ≈ <b>0.608</b>. (iii) Logit index: −1.92 + 0.81 + 0.875 + 0.73 = 0.495, \(1/(1+e^{-0.495})=1/1.610\approx\) <b>0.621</b>.</p>
+    <p>(b) Probit, at the means: non-econ index = −1.11 + 0.80 + 0.0311 = −0.279, Φ ≈ 1 − 0.6099 = 0.390. Econ index = 0.171, Φ ≈ 0.568. Difference ≈ <b>0.178</b>.</p>
+    <p>(c) Logit: non-econ index = −1.92 + 0.72 + 0.7775 = −0.4225 → 0.396. Econ = 0.3075 → 0.576. Difference ≈ <b>0.180</b>.</p>
+    <p>(d) LPM: the coefficient, <b>0.17</b>, at any values of the other variables.</p>
+    <p>(e) The <b>LPM</b> is lowest here. Not always: the probit/logit effect of a dummy is biggest when the predicted probabilities sit near 0.5, where the S-curve is steepest; here they're 0.39–0.58, right there. For a student far in the tails (say p ≈ 0.05), the nonlinear models would give a much smaller change than the LPM's constant 0.17.</p></div></div></details>
+
+  <!-- ================= Q15 ================= -->
+  <h3>(15) Job training and unemployment: balance, LPM vs probit</h3>
+  <p class="small">445 men, 185 trained. Balance: OLS F(7, 437) = 1.60, p = 0.133; probit χ²(7) = 10.28, p = 0.173. unem78 on train: LPM −0.1106 (0.0434), cons 0.354; probit −0.321 (0.129), cons −0.375. With controls: LPM −0.1117, probit −0.337; probit marginal effect at means −0.1165 (0.0452); R's average marginal effect −0.1132.</p>
+  <div class="tw"><table><tr><th>Part</th><th>Concept being tested</th><th>Where taught</th><th>Formulas / tools</th></tr>
+  <tr><td>(a)</td><td>Reading <code>tab</code> / <code>summ</code></td><td>Recitations</td><td>Freq. of train = 1; max of mostrn</td></tr>
+  <tr><td>(b)–(d)</td><td>Balance as a joint test; what it says about exogeneity</td><td><a href="#l5">L5</a>, <a href="#l12">L12</a>, <a href="#l13">L13</a></td><td>H₀: all 7 coefficients = 0; read the p-value (the sheet's F table stops at 5 restrictions)</td></tr>
+  <tr><td>(e)</td><td>LPM coefficient in percentage points</td><td><a href="#l13">L13</a></td><td>t vs 1.96</td></tr>
+  <tr><td>(f)–(g)</td><td>Probit coefficients are on the index scale; with one dummy both models fit the two group means</td><td><a href="#l13">L13</a></td><td>Φ(−0.375) and Φ(−0.375 − 0.321)</td></tr>
+  <tr><td>(h)–(i)</td><td>Marginal effects; MEM vs AME</td><td><a href="#l13">L13</a></td><td><code>margins, dydx(train) atmeans</code> vs average over everyone</td></tr></table></div>
+  <details><summary>Answer</summary><div class="body"><div class="ans">
+    <p>(a) <b>185</b> men trained; the most months anyone participated is <b>24</b>.</p>
+    <p>(b) F = 1.60, p = 0.133 &gt; 0.05: <b>not jointly significant</b>. (The R output tests only 6 restrictions, leaving out married; that's why it shows F = 1.67, p = 0.126. Same conclusion.)</p>
+    <p>(c) H₀: all seven probit coefficients (unem74 … married) = 0. χ²(7) = 10.28, p = 0.173: <b>fail to reject</b>.</p>
+    <p>(d) <b>Yes</b>, it's consistent with exogeneity: pre-training characteristics don't predict who was trained, as expected in an experiment. Caveat: this checks <b>observables</b> only; randomization is what makes us believe the unobservables are balanced too.</p>
+    <p>(e) \(\widehat{unem78}=0.354-0.111\,train\), SEs (0.030) and (0.043). Training lowers the probability of being unemployed in 1978 by <b>11.1 percentage points</b>; t = −2.55, p = 0.011: <b>significant</b> at 5%.</p>
+    <p>(f) <b>No.</b> −0.321 is a change in the probit index (z-units), not in a probability. Compare signs and significance (both negative, z = −2.50 vs t = −2.55), or compare the LPM coefficient with the probit's <b>marginal effect</b>.</p>
+    <p>(g) Both give 0.354 for the untrained and 0.243 for the trained: Φ(−0.375) = 0.354, Φ(−0.696) = 0.243. With a <b>single binary regressor</b> each model has two parameters for two groups, so both fit the two group means exactly. Use the <b>LPM</b>: its coefficient is the effect (−11.1 points) with its SE directly.</p>
+    <p>(h) <b>Not identical</b> (differences up to −0.064 and 0.027) but extremely close: correlation <b>0.993</b>. With continuous controls the probit's curve and the LPM's line no longer have to agree everywhere.</p>
+    <p>(i) Probit marginal effect at the means: <b>−0.117</b> (SE 0.045); R's average marginal effect −0.113; OLS −0.112. All say training cuts unemployment by about <b>11–12 points</b>. (Wording trap: "setting the covariates to their means" is the marginal effect <i>at the means</i>; an <i>average</i> marginal effect averages over every person, which is what R reports.)</p></div></div></details>
+
+  <!-- ================= Q16 ================= -->
+  <h3>(16) Returns to education: siblings, then birth order, as instruments</h3>
+  <p class="small">2SLS: \(\widehat{lwage}=5.130+0.1224\,educ\) (SE 0.0246), instrument sibs. First stage: sibs −0.23.</p>
+  <div class="tw"><table><tr><th>Part</th><th>Concept being tested</th><th>Where taught</th><th>Formulas / tools</th></tr>
+  <tr><td>(a)</td><td>Log-level interpretation; predicting and undoing the log</td><td><a href="#l8">L8</a>, <a href="#l15">L15</a></td><td>\(e^{\hat\beta_0+12\hat\beta_1}\)</td></tr>
+  <tr><td>(b)–(d)</td><td>Relevance, exogeneity; a first stage; exclusion threats</td><td><a href="#l14">L14</a></td><td>cov(sibs, educ) ≠ 0; cov(sibs, u) = 0</td></tr>
+  <tr><td>(e)–(f)</td><td>An instrument valid only conditional on a control</td><td><a href="#l15">L15</a> Stops 5–6</td><td>cov(brthord, educ | sibs) ≠ 0; cov(brthord, u | sibs) = 0</td></tr></table></div>
+  <details><summary>Answer</summary><div class="body"><div class="ans">
+    <p>(a) One more year of school raises monthly earnings by about <b>12%</b> (exactly \(e^{0.122}-1\approx13\%\)). At 12 years: 5.130 + 0.1224 × 12 = <b>6.599</b>, i.e. \(e^{6.599}\approx\) <b>$734 per month</b> (1980 dollars).</p>
+    <p>(b) <b>Relevance:</b> sibs is correlated with educ. <b>Exogeneity:</b> sibs is uncorrelated with u, so it affects wages only through education.</p>
+    <p>(c) Each extra sibling ↔ <b>0.23 fewer years</b> of schooling. Resource dilution: parents' money and time are split among more children.</p>
+    <p>(d) <b>Family background / socioeconomic status</b>: larger families are on average poorer, and family income, parental education and connections affect wages directly. Parental time also shapes ability, which is in u.</p>
+    <p>(e) Controlling for sibs: birth order must still predict education (<b>relevance</b>: later-born children get less schooling) and be uncorrelated with u <b>given</b> the number of siblings (<b>exogeneity</b>).</p>
+    <p>(f) It deals with family-size differences: comparing people <b>with the same number of siblings</b>, the SES channel in (d) that runs through family size is held fixed. It doesn't deal with channels that run through birth order itself: first-borns may get more parental attention early on (raising ability, which is in u), and a family's income differs at the time each child grows up.</p></div></div></details>
+
+  <!-- ================= Q17 ================= -->
+  <h3>(17) School vouchers in Milwaukee: a lottery as an instrument</h3>
+  <p class="small">990 students. choiceyrs on selectyrs: 0.767 (0.019), F = 1,665. mnce on choiceyrs: −1.84 (0.50); with black, hispanic, female: −0.57 (0.49). IV: −0.24 (0.59). Adding mnce90 (n = 328): OLS 0.41 (0.75), IV 1.80 (0.94, p = 0.055).</p>
+  <div class="tw"><table><tr><th>Part</th><th>Concept being tested</th><th>Where taught</th><th>Formulas / tools</th></tr>
+  <tr><td>(a)</td><td>Reading <code>tab</code></td><td>Recitations</td><td>Rows 0 and 4</td></tr>
+  <tr><td>(b)</td><td>First stage; relevance and strength</td><td><a href="#l14">L14</a>, <a href="#l15">L15</a></td><td>F vs 10</td></tr>
+  <tr><td>(c)</td><td>OVB from adding controls</td><td><a href="#l10">L10</a>, <a href="#l11">L11</a></td><td>How did the coefficient move, and why?</td></tr>
+  <tr><td>(d)–(e)</td><td>Endogeneity of take-up; IV with controls</td><td><a href="#l15">L15</a></td><td>Controls appear in both stages</td></tr>
+  <tr><td>(f)–(g)</td><td>A control that changes the sample; selection from missing data</td><td><a href="#l15">L15</a>, external validity</td><td>Compare n across specifications</td></tr></table></div>
+  <details><summary>Answer</summary><div class="body"><div class="ans">
+    <p>(a) <b>468</b> never got a voucher; <b>108</b> had one for all four years; <b>56</b> attended a choice school all four years. (The second Stata <code>display</code> line is mislabeled; the count is what matters.)</p>
+    <p>(b) Positive, as expected: each year selected ↔ <b>0.77 more years</b> in a choice school. Very strong (t = 40.8, F = 1,665, R² = 0.79). Sensible IV: selection was by lottery among applicants, and it drives attendance.</p>
+    <p>(c) Each year in a choice school ↔ <b>1.84 percentile points lower</b> math score, significant. Surprising if vouchers help, but it's selection: the program targeted low-income families. Adding race and sex shrinks it to −0.57, insignificant: much of the raw gap was <b>composition</b> (Black and Hispanic students are more likely to use vouchers and, on average, score lower in this sample).</p>
+    <p>(d) Families <b>choose</b> whether to apply and whether to use a voucher, based on things in u: motivation, prior achievement, income. Also, attrition from the public district is likely related to both.</p>
+    <p>(e) <b>No</b>: −0.24, insignificant. Black (−16.3) and Hispanic (−13.8) are large, significant conditional gaps in percentile score; female is insignificant. These are controls, not causal effects, and they barely change from OLS.</p>
+    <p>(f) OLS 0.41 (insignificant), IV <b>1.80</b> (p = 0.055). Each year in a choice school ≈ +1.8 percentile points, about 7 over four years. Per year that's modest; over four years it's practically meaningful, but the estimate is only marginally significant.</p>
+    <p>(g) The sample falls from <b>990 to 328</b>: only students with a 1990 score are kept (younger students weren't tested yet, and students who entered or left the district are missing). That subsample is selected, not drawn by the lottery, so it may differ from the full group in ways related to both vouchers and scores; and the estimate applies only to them.</p></div></div></details>
+
+  <!-- ================= Q18 ================= -->
+  <h3>(18) Revolving-door lobbyists: OLS, then lobbyist FE, then two-way FE</h3>
+  <p class="small">R = log earnings. (b) Pooled: NCongress 0.12 (0.04), NSenate 0.03 (0.06). (c) Lobbyist FE: −0.23 (0.05), −0.10 (0.10). (d) Lobbyist + time FE: 0.09 (0.05), 0.23 (0.07). Figure: average log revenue per lobbyist rises from about 12.5 (1998) to about 13.4 (2008).</p>
+  <div class="tw"><table><tr><th>Part</th><th>Concept being tested</th><th>Where taught</th><th>Formulas / tools</th></tr>
+  <tr><td>(a)</td><td>Comparing distributions; OVB</td><td><a href="#l10">L10</a></td><td>Which curve has more mass at high revenue?</td></tr>
+  <tr><td>(b)</td><td>Log-level coefficients; pooled OLS confounders</td><td><a href="#l8">L8</a>, <a href="#l11">L11</a></td><td>100 × β ≈ %</td></tr>
+  <tr><td>(c)</td><td>Entity FE; a regressor that only falls + an outcome that trends up</td><td><a href="#l16">L16</a></td><td>Use the hint figure</td></tr>
+  <tr><td>(d)</td><td>Two-way FE as DiD; parallel trends</td><td><a href="#l18">L18</a> Stop 4</td><td>Treated = lobbyists whose politician leaves</td></tr></table></div>
+  <details><summary>Answer</summary><div class="body"><div class="ans">
+    <p>(a) <b>Ex-staffers</b> earn more on average: their distribution has less mass at low revenue and a fatter right tail. Not causal: ex-staffers differ in <b>policy expertise and experience</b>, <b>education</b> (law degrees), age/seniority, ambition and networks beyond their old boss.</p>
+    <p>(b) One more former boss still in the House ↔ about <b>12% higher</b> earnings (t = 3); one more in the Senate ↔ 3%, not significant. Not causal: lobbyists with more connections in office may be more <b>senior or skilled</b>, and politicians who stay in office longer are more powerful, so their staffers may be better hires anyway.</p>
+    <p>(c) Comparing the same lobbyist over time: one more former boss in the House ↔ <b>23% lower</b> earnings; Senate −10%, insignificant. Lobbyist FE remove anything fixed about a lobbyist: ability, education, party, gender, which politicians they worked for. The sign flips because N only <b>falls</b> over time (bosses retire or lose), while revenue for <b>everyone</b> rises over 1998–2008 (the figure). Within a lobbyist, fewer connections coincide with later years and higher industry-wide revenue: a spurious negative from the time trend.</p>
+    <p>(d) With time FE: one more connected House member in office ↔ <b>9% higher</b> earnings (t = 1.8, not quite significant at 5%); one more Senator ↔ <b>23% higher</b> (t = 3.3, significant). Senators are more powerful, so connections to them are worth more. Time FE absorb anything common to all lobbyists in a period: the growth of lobbying spending, elections, the business cycle, new disclosure rules. Assumption: <b>parallel trends</b>: lobbyists whose former boss leaves would have had the same earnings path as those whose boss stays. Fairly plausible because exits come from retirements and election losses, which the lobbyist doesn't control; worries: retirements can be anticipated (and a boss's power may fade before leaving), and election losses come in party waves (e.g. 2006) that also shift demand for lobbyists of that party.</p></div></div></details>
+
+  <!-- ================= Q19 ================= -->
+  <h3>(19) A wealth tax in Denmark: from a time series to DiD</h3>
+  <p class="small">Figure 1: Denmark's top 1% share rises from about 13% (mid-1980s) to about 19–20% after 1989; the US rises steadily from about 23% to 38% over 1980–2012. Figure 2: couples (treated, rate 2.2% → 0) and singles (control, 2.2% → 1%) move together through 1988, then couples' log wealth pulls ahead. β̂ = 0.05.</p>
+  <div class="tw"><table><tr><th>Part</th><th>Concept being tested</th><th>Where taught</th><th>Formulas / tools</th></tr>
+  <tr><td>(a)</td><td>The ideal experiment</td><td><a href="#l5">L5</a></td><td>Randomize the treatment variable itself</td></tr>
+  <tr><td>(b)</td><td>Why a two-country before/after comparison isn't causal</td><td><a href="#l17">L17</a></td><td>Is the US a valid control?</td></tr>
+  <tr><td>(c)</td><td>Parallel trends; what α<sub>i</sub> and η<sub>t</sub> absorb; reading a pre-trend figure</td><td><a href="#l17">L17</a>, <a href="#l18">L18</a></td><td>Pre-1989 lines should move together</td></tr>
+  <tr><td>(d)</td><td>Log outcome × DiD dummy; clustering</td><td><a href="#l8">L8</a>, <a href="#l16">L16</a> Stop 7</td><td>100 × β ≈ %</td></tr></table></div>
+  <details><summary>Answer</summary><div class="body"><div class="ans">
+    <p>(a) Take a large representative group and <b>randomly assign different marginal wealth-tax rates</b> (several levels, for several years), then compare log wealth across groups. Random assignment makes log(1 − τ) independent of u, so regressing log W on log(1 − τ) gives the causal elasticity β.</p>
+    <p>(b) Denmark's top share jumps after 1989 while the US keeps rising at its own pace, which looks like an effect, but it isn't compelling: the US is a poor counterfactual (different trends, economy, asset markets), there are only two units, and other things changed in Denmark around 1989 (financial liberalization, stock and housing prices) that raise top wealth shares on their own.</p>
+    <p>(c) <b>Parallel trends</b>: without the reform, couples' and singles' log wealth in that band would have grown at the same rate. Individual FE absorb fixed traits: saving preferences, inherited wealth, education, the level difference between couples and singles. Time FE absorb shocks common to everyone in a year: stock and housing price movements, interest rates, other tax changes. Figure 2 <b>helps</b>: the two lines track each other closely from 1980 to 1988 and only separate after the reform.</p>
+    <p>(d) Cutting the marginal rate to 0% (vs 1% for the control) raised treated couples' wealth by about <b>5%</b> (0.05 log points) after the reform. <b>Cluster by taxpayer</b> because each taxpayer appears in many years and their errors are serially correlated; robust SEs treat those years as independent and come out too small.</p></div></div></details>
+
+  <!-- ================= Q20 ================= -->
+  <h3>(20) Three short questions (2024 final)</h3>
+  <div class="tw"><table><tr><th>Part</th><th>Concept being tested</th><th>Where taught</th><th>Formulas / tools</th></tr>
+  <tr><td>(a)</td><td>IV conditions as equations</td><td><a href="#l14">L14</a></td><td>\(cov(Z,X)\neq0\); \(cov(Z,u)=0\)</td></tr>
+  <tr><td>(b)</td><td>First differencing with T = 2</td><td><a href="#l16">L16</a></td><td>Subtract period 1 from period 2</td></tr>
+  <tr><td>(c)</td><td>Quasi-experiment and DiD in words</td><td><a href="#l17">L17</a></td><td>Treated: women with children; control: without</td></tr></table></div>
+  <details><summary>Answer</summary><div class="body"><div class="ans">
+    <p>(a) <b>Relevance:</b> \(cov(Z_i,X_i)\neq0\), i.e. \(\pi_1\neq0\) in \(X_i=\pi_0+\pi_1Z_i+v_i\) (checked with the first-stage F &gt; 10). <b>Exogeneity:</b> \(cov(Z_i,u_i)=0\): Z is as good as randomly assigned and affects Y only through X (exclusion). Then \(\beta_1=cov(Z,Y)/cov(Z,X)=\gamma_1/\pi_1\).</p>
+    <p>(b) \(Y_{i2}-Y_{i1}=(\delta_2-\delta_1)+\beta_1(X_{i2}-X_{i1})+(\varepsilon_{i2}-\varepsilon_{i1})\). α<sub>i</sub> cancels, so this is \(\Delta Y_i=\beta_0+\beta_1\Delta X_i+u_i\) with <b>\(\beta_0=\delta_2-\delta_1\)</b> (the common time effect) and \(u_i=\Delta\varepsilon_i\). Same β₁.</p>
+    <p>(c) The 1986 expansion changed the incentive to work only for women with children, as if a policy were assigned to one group. Compare the change in labor force participation of mothers (before 1984–86 vs after 1988–90) with the change for women without children: the second change removes trends common to all women (the economy), and the group difference removes fixed differences between mothers and non-mothers. Causal under parallel trends: without the EITC expansion, both groups' participation would have changed equally.</p></div></div></details>
+
+  <!-- ================= Q21 ================= -->
+  <h3>(21) Five short questions (2025 final)</h3>
+  <div class="tw"><table><tr><th>Part</th><th>Concept being tested</th><th>Where taught</th><th>Formulas / tools</th></tr>
+  <tr><td>(a)</td><td>Clustered vs robust SEs</td><td><a href="#l16">L16</a> Stop 7</td><td>Correlation within a cluster, independence across clusters</td></tr>
+  <tr><td>(b)</td><td>DiD arithmetic (watch which country is treated)</td><td><a href="#l17">L17</a></td><td>(A after − A before) − (B after − B before)</td></tr>
+  <tr><td>(c)</td><td>Sharp vs fuzzy RD</td><td><a href="#l19">L19</a></td><td>Jump in P(treat) = 1 vs &lt; 1</td></tr>
+  <tr><td>(d)</td><td>Why probit/logit</td><td><a href="#l13">L13</a></td><td>Predictions in [0, 1]</td></tr>
+  <tr><td>(e)</td><td>IV conditions in words: weather as an instrument</td><td><a href="#l14">L14</a></td><td>Relevance and exogeneity</td></tr></table></div>
+  <details><summary>Answer</summary><div class="body"><div class="ans">
+    <p>(a) In a panel, the same unit's errors are correlated across periods (and units in a group may share shocks). Robust SEs fix heteroskedasticity but still treat every row as independent, so they're too small. Clustering groups the observations by unit (e.g. all years of one state), allows any correlation within a cluster, and assumes independence only <b>across</b> clusters; the SE is built from cluster-level sums, so the effective sample size is the number of clusters.</p>
+    <p>(b) (4.23 − 12.12) − (9.58 − 16.17) = −7.89 − (−6.59) = <b>−1.30 percentage points</b>.</p>
+    <p>(c) <b>Sharp:</b> treatment is fully determined by which side of the cutoff you're on (probability jumps from 0 to 1); the jump in Y is the effect. <b>Fuzzy:</b> the probability of treatment jumps but by less than 1; divide the jump in Y by the jump in the probability (IV).</p>
+    <p>(d) The LPM can predict probabilities below 0 or above 1 and forces a constant effect of X; probit and logit keep predictions in [0, 1] and let the effect shrink in the tails.</p>
+    <p>(e) <b>Relevance:</b> rain on April 15, 2009 lowers rally attendance. <b>Exogeneity:</b> rain that day is as good as random with respect to local political preferences (conditional on the area's usual rainfall), and it affects later Tea Party support and Republican votes <b>only through</b> rally attendance.</p></div></div></details>
+
+  <div class="tip"><p>Recurring traps in this packet: <b>(1)</b> insignificant individual t's but a significant joint F (Q1, Q3); <b>(2)</b> a probit coefficient is not a probability change (Q14, Q15); <b>(3)</b> a coefficient that flips sign when you add fixed effects is telling you which confounder was there (Q7, Q8, Q18); <b>(4)</b> adding a weak instrument can hurt (Q5); <b>(5)</b> spillovers onto the control group bias DiD (Q9); <b>(6)</b> a control that's only observed for some people changes the sample (Q17).</p></div>
+</section>
 
 <section class="block" id="finalprac">
   <p class="eyebrow">Practice · Final · built on PS5 <span class="pill">New</span></p>
