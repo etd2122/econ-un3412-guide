@@ -619,6 +619,7 @@ Residuals 17868 1.2812e+13 7.1702e+08</code></pre>
 #map .cm-panel .mh{margin-top:12px}
 #map .cm-panel p{margin:2px 0}
 #map .cm-empty{color:var(--muted)}
+#map .cm-rule{border-left:4px solid var(--fixc);background:var(--fix-soft);padding:10px 14px;margin:10px 0}
 #map .cm-ps5 td{vertical-align:middle}
 #map .cm-ps5 .cm-xbtn{margin:2px 0}
 #map .cm-panel .tw table{font-size:.85rem}
@@ -675,6 +676,7 @@ Residuals 17868 1.2812e+13 7.1702e+08</code></pre>
 <tr><th>β₃</th><td>How the race gap differs for women</td><td><b>DiD</b></td><td>How the age gap differs for graduates</td></tr>
 <tr><th>β₁ + β₃</th><td>Race gap for women</td><td>Treated − control after</td><td>Age gap for graduates</td></tr>
 </table></div>
+<p class="cm-rule"><b>The interaction in one line:</b> β₃ = (A gap when B = 1) − (A gap when B = 0), a <b>difference between two gaps</b>. DiD version: (treated − control after) − (treated − control before). Résumé version: (race gap for women) − (race gap for men).<br><b>Common mistake:</b> conditioning on Y. Y is the outcome you're measuring; it's never the switch. Only the dummies (A, B, or D) get set to 0 and 1.</p>
 <p><b>Any interaction, five steps:</b> (1) plug in 0 and 1 for each dummy; (2) name the reference group (β₀); (3) each main coefficient = its effect when the other is 0; (4) the interaction = how much that effect differs when the other is 1; (5) the "1" group's effect = main + interaction.</p>
 <h4>Differences in differences (L17 Stop 5)</h4>
 <p>\(Y=\beta_0+\beta_1Treat+\beta_2Post+\beta_3(Treat\times Post)+u\)</p>
