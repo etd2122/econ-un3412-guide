@@ -655,6 +655,17 @@ Residuals 17868 1.2812e+13 7.1702e+08</code></pre>
 </div>
 <div class="cm-panel" id="cm-panel" aria-live="polite"><p class="cm-empty">Click a box or a numbered connection to see the details here.</p></div>
 
+<h3 id="map-pictures">Pictures to know (L12–L19)</h3>
+<p class="lede">The drawings an exam can ask you to sketch, each in its lecture. Every one is the same move: plug 0s and 1s into the regression and mark where each β lives on the graph.</p>
+<ul>
+<li><span class="cm-lec">L12</span> <a href="#fig-interaction">Interaction: two implied lines (β₂ intercept gap, β₃ slope gap)</a></li>
+<li><span class="cm-lec">L17</span> <a href="#fig-did-betas">DiD regression: every β on the 2×2 picture, with the counterfactual</a></li>
+<li><span class="cm-lec">L17 · PS5 2.4</span> <a href="#fig-spillover">Spillover onto the control: why the DiD overstates</a></li>
+<li><span class="cm-lec">L19 · PS5 4.3</span> <a href="#fig-rd-slopes">RD slopes: β₂ on the untreated side, β₂ + β₃ on the treated side</a></li>
+<li><span class="cm-lec">L19 · PS5 4.4</span> <a href="#fig-rd-bandwidth">Bandwidth: how a wide window can fake a jump</a></li>
+<li><span class="cm-lec">L19 · PS5 4.5</span> <a href="#fig-rd-first-stage">First stage: β₀ and β₀ + β₁ are take-up on each side; β₁ is the jump</a></li>
+<li><span class="cm-lec">L19 · PS5 4.6</span> <a href="#fig-rd-wald">Fuzzy RD = IV: jump in Y ÷ jump in take-up</a></li>
+</ul>
 <h3 id="map-beta">β decoder: what every coefficient means</h3>
 <p class="lede">Both PS5 designs are L12 regressions in disguise. DiD is <em>two dummies interacted</em> (β₃ = a difference in gaps). RD is <em>a dummy × a continuous X</em> (β₃ = a difference in slopes). The rule for any coefficient is to plug in 0s and 1s, one cell at a time, and write what's left.</p>
 <h4>Any interaction: the general rule (L12)</h4>
@@ -1588,6 +1599,29 @@ linearHypothesis(fit, c("mt = 0", "ms = 0"), white.adjust = "hc1")
     <details><summary>Slide question: (1) What is the regression line (intercept and slope) for workers without a degree? With a degree? (2) Which term changes the intercept? Which changes the slope?</summary><div class="body"><div class="ans">
       <p>(1) Plug in D. <b>No degree</b> (D = 0): intercept β₀, slope β₁. <b>Degree</b> (D = 1): intercept β₀ + β₂, slope β₁ + β₃.</p>
       <p>(2) <b>β₂</b> (on D) shifts the <b>intercept</b>; <b>β₃</b> (on X × D) changes the <b>slope</b>. Without the interaction, the two lines would be parallel.</p></div></div></details>
+<figure id="fig-interaction" style="margin:12px 0">
+<svg viewBox="0 0 580 270" width="580" height="270" role="img" aria-label="Two implied regression lines. D = 0: intercept beta 0, slope beta 1. D = 1: intercept beta 0 plus beta 2, slope beta 1 plus beta 3. The gap is beta 2 at X = 0 and grows with X when beta 3 is positive." style="max-width:100%;height:auto">
+<g font-size="11" fill="var(--muted)">
+<line x1="90" y1="235" x2="490" y2="235" stroke="var(--rule)" stroke-width="1.4"/>
+<line x1="90" y1="30" x2="90" y2="235" stroke="var(--rule)" stroke-width="1.4"/>
+<text x="90" y="252" text-anchor="middle">X = 0</text>
+<text x="490" y="252" text-anchor="end">X</text>
+<text x="96" y="26">Y</text>
+</g>
+<line x1="90" y1="205" x2="480" y2="145" stroke="var(--ink)" stroke-width="2.6"/>
+<line x1="90" y1="165" x2="480" y2="55" stroke="var(--accent)" stroke-width="2.6"/>
+<circle cx="90" cy="205" r="4" fill="var(--ink)"/><circle cx="90" cy="165" r="4" fill="var(--accent)"/>
+<text x="82" y="209" text-anchor="end" font-size="11" fill="var(--ink)" font-weight="700">β₀</text>
+<text x="82" y="169" text-anchor="end" font-size="11" fill="var(--accent)" font-weight="700">β₀ + β₂</text>
+<line x1="102" y1="170" x2="102" y2="199" stroke="var(--fixc)" stroke-width="1.6"/><path d="M98,178 L102,170 L106,178" fill="none" stroke="var(--fixc)" stroke-width="1.6"/><path d="M98,191 L102,199 L106,191" fill="none" stroke="var(--fixc)" stroke-width="1.6"/>
+<text x="110" y="190" font-size="11" fill="var(--fixc)" font-weight="700">β₂</text>
+<line x1="492" y1="60" x2="492" y2="141" stroke="var(--fixc)" stroke-width="1.6"/><path d="M488,68 L492,60 L496,68" fill="none" stroke="var(--fixc)" stroke-width="1.6"/><path d="M488,133 L492,141 L496,133" fill="none" stroke="var(--fixc)" stroke-width="1.6"/>
+<text x="500" y="98" font-size="11" fill="var(--fixc)" font-weight="700">gap at X:</text>
+<text x="500" y="113" font-size="11" fill="var(--fixc)" font-weight="700">β₂ + β₃X</text>
+<text x="290" y="84" text-anchor="middle" font-size="11" fill="var(--accent)" font-weight="700">D = 1: slope β₁ + β₃</text>
+<text x="380" y="185" text-anchor="middle" font-size="11" fill="var(--ink)" font-weight="700">D = 0: slope β₁</text>
+</svg>
+<figcaption class="small">Y = β₀ + β₁X + β₂D + β₃(X × D). Plug in D: the D = 0 line has intercept β₀ and slope β₁; the D = 1 line has intercept β₀ + β₂ and slope β₁ + β₃. <b>β₂ is the gap at X = 0 only</b> (in the pay example that is age 0, outside the data), and <b>β₃ is the difference in slopes</b>. With β₃ = 0 the lines are parallel. This is the "draw the two implied regression lines" picture from the review session (CBD × ln income), and it is exactly the RD regression once X is centered at the cutoff.</figcaption></figure>
 <pre><code>. regress pay age college age_college if age &lt;= 45, robust      n = 3,681
 -------------+----------------------------------------------------------------
          age |   21.52126   5.184852    4.15   0.000     11.35579    31.68673
@@ -2656,6 +2690,25 @@ ck[ck$store %in% c(9, 10, 184, 185), 1:5]</code></pre>
 </svg>
     <figcaption class="small">A sketch of the slide's two hypothetical panels. The last two periods are identical, so the DiD estimate is the same in both.</figcaption></figure>
     <details><summary>Slide question: the last two periods are the same in both panels, so the estimate is the same. In which panel do you believe it?</summary><div class="body"><div class="ans"><p><b>The left one.</b> The groups moved together before the policy, so the control group's change is a believable counterfactual. On the right, the treated group was <b>already catching up</b> before the policy. Some of the post-policy gain would have happened anyway, and DiD would wrongly credit it to the policy.</p></div></div></details>
+    <p><b>Spillovers break it too.</b> Parallel trends also fails if the policy changes the <b>control</b> group's outcome. Then the control's change is no longer what the treated group would have done without the policy (PS5 2.4: thieves walking to the next block).</p>
+<figure id="fig-spillover" style="margin:12px 0">
+<svg viewBox="0 0 680 270" width="680" height="270" role="img" aria-label="Spillover onto the control group. Protected blocks: thefts fall. Other blocks: without spillover thefts rise a little, but thieves move next door so observed thefts rise more. Subtracting the bigger control change makes the DiD too negative." style="max-width:100%;height:auto">
+<g font-size="11" fill="var(--muted)">
+<line x1="80" y1="230" x2="470" y2="230" stroke="var(--rule)" stroke-width="1.4"/>
+<line x1="80" y1="30" x2="80" y2="230" stroke="var(--rule)" stroke-width="1.4"/>
+<text x="140" y="250" text-anchor="middle">before the attack</text>
+<text x="400" y="250" text-anchor="middle">after the guards</text>
+<text x="86" y="26">thefts per block</text>
+</g>
+<line x1="140" y1="120" x2="400" y2="190" stroke="var(--accent)" stroke-width="2.6"/>
+<line x1="140" y1="150" x2="400" y2="135" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="6 4"/>
+<line x1="140" y1="150" x2="400" y2="100" stroke="var(--fixc)" stroke-width="2.6"/>
+<text x="412" y="104" font-size="11" fill="var(--fixc)" font-weight="700">other blocks, observed (thefts pushed in)</text>
+<text x="412" y="139" font-size="11" fill="var(--muted)">other blocks without the spillover</text>
+<text x="412" y="194" font-size="11" fill="var(--accent)" font-weight="700">protected blocks</text>
+<line x1="410" y1="108" x2="410" y2="131" stroke="var(--fixc)" stroke-width="1.6"/><path d="M406,116 L410,108 L414,116" fill="none" stroke="var(--fixc)" stroke-width="1.6"/><path d="M406,123 L410,131 L414,123" fill="none" stroke="var(--fixc)" stroke-width="1.6"/>
+</svg>
+<figcaption class="small">DiD = (change on protected blocks) − (change on other blocks). If guards push thefts onto nearby blocks, the comparison group's rise is partly <b>caused by the guards</b>, so the subtracted change is too big and the DiD comes out <b>too negative: too large in absolute value</b>, overstating the effect. Work out the sign every time: which way does the spillover move the control's change, and what does that do to (treated change) − (control change)? The fix in PS5 2.4 is to give nearby blocks their own Post × distance terms, so the comparison group is far-away blocks. Schematic.</figcaption></figure>
   </div>
 
   <div class="stop"><p class="sl">Stop 5 · DiD as a regression: two dummies and their product</p>
@@ -2668,6 +2721,33 @@ ck[ck$store %in% c(9, 10, 184, 185), 1:5]</code></pre>
       <tr><td>After (Post = 1)</td><td>β₀ + β₁ + β₂ + β₃</td><td>β₀ + β₂</td><td>β₁ + β₃</td></tr>
       <tr><td>Change</td><td>β₂ + β₃</td><td>β₂</td><td><b>β₃</b></td></tr></table></div>
       <p>The coefficient on the product, <b>β₃, is the DiD estimate</b>: the change in NJ minus the change in PA (or the gap after minus the gap before).</p></div></div></details>
+<figure id="fig-did-betas" style="margin:12px 0">
+<svg viewBox="0 0 640 290" width="640" height="290" role="img" aria-label="DiD regression drawn on a before and after plot. Control starts at beta 0 and ends at beta 0 plus beta 2. Treated starts at beta 0 plus beta 1. A dashed counterfactual line moves parallel to the control and ends at beta 0 plus beta 1 plus beta 2. The treated group actually ends at beta 0 plus beta 1 plus beta 2 plus beta 3. The gap between actual and counterfactual is beta 3, the DiD." style="max-width:100%;height:auto">
+<g font-size="11" fill="var(--muted)">
+<line x1="80" y1="245" x2="470" y2="245" stroke="var(--rule)" stroke-width="1.4"/>
+<line x1="140" y1="245" x2="140" y2="251" stroke="var(--rule)"/><line x1="400" y1="245" x2="400" y2="251" stroke="var(--rule)"/>
+<text x="140" y="266" text-anchor="middle">Before (Post = 0)</text>
+<text x="400" y="266" text-anchor="middle">After (Post = 1)</text>
+</g>
+<line x1="80" y1="30" x2="104" y2="30" stroke="var(--ink)" stroke-width="2.6"/><text x="110" y="34" font-size="11" fill="var(--ink)">control (Treat = 0)</text>
+<line x1="240" y1="30" x2="264" y2="30" stroke="var(--accent)" stroke-width="2.6"/><text x="270" y="34" font-size="11" fill="var(--accent)">treated (Treat = 1)</text>
+<line x1="390" y1="30" x2="414" y2="30" stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="6 4"/><text x="420" y="34" font-size="11" fill="var(--accent)">treated without the policy</text>
+<line x1="140" y1="100" x2="400" y2="140" stroke="var(--ink)" stroke-width="2.6"/>
+<line x1="140" y1="170" x2="400" y2="210" stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="6 4"/>
+<line x1="140" y1="170" x2="400" y2="150" stroke="var(--accent)" stroke-width="2.6"/>
+<circle cx="140" cy="100" r="4" fill="var(--ink)"/><circle cx="140" cy="170" r="4" fill="var(--accent)"/>
+<circle cx="400" cy="140" r="4" fill="var(--ink)"/><circle cx="400" cy="150" r="4" fill="var(--accent)"/><circle cx="400" cy="210" r="4" fill="none" stroke="var(--accent)" stroke-width="1.6"/>
+<text x="130" y="104" text-anchor="end" font-size="11" fill="var(--ink)" font-weight="700">β₀</text>
+<text x="130" y="174" text-anchor="end" font-size="11" fill="var(--accent)" font-weight="700">β₀ + β₁</text>
+<line x1="150" y1="106" x2="150" y2="164" stroke="var(--muted)" stroke-width="1.6"/><path d="M146,114 L150,106 L154,114" fill="none" stroke="var(--muted)" stroke-width="1.6"/><path d="M146,156 L150,164 L154,156" fill="none" stroke="var(--muted)" stroke-width="1.6"/>
+<text x="158" y="140" font-size="11" fill="var(--muted)">β₁ = gap before</text>
+<text x="420" y="134" font-size="11" fill="var(--ink)" font-weight="700">β₀ + β₂</text>
+<text x="420" y="160" font-size="11" fill="var(--accent)" font-weight="700">β₀ + β₁ + β₂ + β₃ (actual)</text>
+<text x="420" y="218" font-size="11" fill="var(--accent)">β₀ + β₁ + β₂ (counterfactual)</text>
+<line x1="410" y1="156" x2="410" y2="204" stroke="var(--fixc)" stroke-width="1.6"/><path d="M406,164 L410,156 L414,164" fill="none" stroke="var(--fixc)" stroke-width="1.6"/><path d="M406,196 L410,204 L414,196" fill="none" stroke="var(--fixc)" stroke-width="1.6"/>
+<text x="420" y="190" font-size="11" fill="var(--fixc)" font-weight="700">β₃ = DiD</text>
+</svg>
+<figcaption class="small">FTE = β₀ + β₁Treat + β₂Post + β₃(Treat × Post). The control moves by β₂; parallel trends says the treated group would have moved by the same β₂ (dashed line). β₃ is the gap between where the treated group actually ended and where the dashed line ends. Card &amp; Krueger: β₀ = 23.33 (PA before), β₁ = −2.89, β₂ = −2.17, β₃ = 2.75, so NJ after = 21.03 and the counterfactual is 18.27. Schematic: the slopes are not to scale.</figcaption></figure>
 <pre><code>* Stata
 generate nj_post = nj*post
 regress fte nj post nj_post, vce(cluster store)
@@ -3284,6 +3364,35 @@ coeftest(fe, vcov = vc)["facebook", ]</code></pre>
     <tr><td><b>β₁</b></td><td><b>the jump at the cutoff</b>: the effect of winning a voucher. Paper: −0.367 (SE 0.104)</td></tr>
     <tr><td>β₂</td><td>slope <b>above</b> the cutoff (non-winners)</td></tr>
     <tr><td>β₃</td><td>how much the slope <b>differs</b> below the cutoff; the winners' slope is β₂ + β₃ (difference in slopes, <a href="#l12">L12</a>)</td></tr></table></div>
+<figure id="fig-rd-slopes" style="margin:12px 0">
+<svg viewBox="0 0 520 300" width="520" height="300" role="img" aria-label="Interacted RD for Romania. Winners are to the left of the cutoff, D = 1, with slope beta 2 plus beta 3. Other applicants are to the right, D = 0, with slope beta 2. At the cutoff the other applicants' line is at beta 0 and the winners' line at beta 0 plus beta 1; the gap is the jump beta 1." style="max-width:100%;height:auto">
+<rect x="65" y="30" width="160" height="220" fill="var(--accent)" opacity="0.07"/>
+<g font-size="11" fill="var(--muted)">
+<line x1="65" y1="250" x2="465" y2="250" stroke="var(--rule)" stroke-width="1.4"/>
+<text x="65" y="268" text-anchor="middle">−60</text><text x="145" y="268" text-anchor="middle">−30</text>
+<text x="225" y="268" text-anchor="middle">0</text><text x="305" y="268" text-anchor="middle">30</text>
+<text x="385" y="268" text-anchor="middle">60</text><text x="465" y="268" text-anchor="middle">90</text>
+<text x="265" y="290" text-anchor="middle">X̃ = income per person minus 62.58 (RON)</text>
+<text x="70" y="24">grade (schematic)</text>
+</g>
+<line x1="225" y1="30" x2="225" y2="250" stroke="var(--fixc)" stroke-width="1.2" stroke-dasharray="6 4"/>
+<line x1="65" y1="140" x2="225" y2="175" stroke="var(--accent)" stroke-width="2.6"/>
+<line x1="225" y1="96" x2="465" y2="86" stroke="var(--ink)" stroke-width="2.6"/>
+<line x1="105" y1="148.75" x2="185" y2="148.75" stroke="var(--accent)" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="185" y1="148.75" x2="185" y2="166.25" stroke="var(--accent)" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="300" y1="92.9" x2="420" y2="92.9" stroke="var(--ink)" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="420" y1="92.9" x2="420" y2="87.9" stroke="var(--ink)" stroke-width="1" stroke-dasharray="3 3"/>
+<circle cx="225" cy="175" r="4" fill="var(--accent)"/><circle cx="225" cy="96" r="4" fill="var(--ink)"/>
+<text x="75" y="128" font-size="11" fill="var(--accent)" font-weight="700">winners: D = 1 (left)</text>
+<text x="135" y="216" text-anchor="middle" font-size="11" fill="var(--accent)" font-weight="700">slope = β₂ + β₃</text>
+<text x="460" y="70" text-anchor="end" font-size="11" fill="var(--ink)" font-weight="700">other applicants: D = 0 (right)</text>
+<text x="360" y="114" text-anchor="middle" font-size="11" fill="var(--ink)" font-weight="700">slope = β₂</text>
+<text x="215" y="194" text-anchor="end" font-size="11" fill="var(--accent)">β₀ + β₁</text>
+<text x="240" y="90" font-size="11" fill="var(--ink)">β₀</text>
+<line x1="233" y1="102" x2="233" y2="170" stroke="var(--fixc)" stroke-width="1.6"/><path d="M229,110 L233,102 L237,110" fill="none" stroke="var(--fixc)" stroke-width="1.6"/><path d="M229,162 L233,170 L237,162" fill="none" stroke="var(--fixc)" stroke-width="1.6"/>
+<text x="241" y="142" font-size="11" fill="var(--fixc)" font-weight="700">β₁ = jump</text>
+</svg>
+<figcaption class="small">Y = β₀ + β₁D + β₂X̃ + β₃(D × X̃), with D = Winner = 1 when X̃ ≤ 0. Plug in D: the untreated side (right) has slope <b>β₂</b>; the treated side (left) has slope <b>β₂ + β₃</b>. So β₃ is the <b>difference in slopes</b>, and "the two slopes are equal" is H₀: β₃ = 0, a t-test on the D × X̃ row. Watch the side: in Romania D = 1 is on the <b>left</b>; for the drinking age, Over21 = 1 is on the <b>right</b>, so there the right-hand slope is β₂ + β₃. Shape is schematic.</figcaption></figure>
     <details><summary>Slide question: why subtract the cutoff c from income?</summary><div class="body"><div class="ans"><p>So that <b>"X − c = 0" is the cutoff</b>. With an interaction, the coefficient on Winner is the gap between the two lines where the other regressors equal zero. If you used raw income, β₁ would be the gap at income = 0 RON, far from the cutoff and outside the comparison you trust. Centering makes β₁ the gap <b>at</b> the cutoff, which is the jump. (Same idea as the L12 "gap at age 0" trap.)</p></div></div></details>
     <p><b>Testing the jump:</b> t = −0.367 / 0.104 ≈ <b>−3.5</b>, |t| &gt; 1.96, so reject "no effect of winning" at 5% (and at 1%). 95% CI: −0.367 ± 1.96 × 0.104 = [−0.571, −0.163].</p>
 <pre><code>* Stata
@@ -3307,6 +3416,26 @@ rd15 &lt;- lm(grade ~ winner * x, data = subset(d, abs(x) &lt;= 15))</code></pre
       <tr><td>Shape of the fitted line</td><td>matters a lot (a wrong straight line far away can fake or hide a jump)</td><td>matters little (any smooth curve is close to a line over a short range)</td></tr>
       <tr><td>Standard error</td><td>small (many families)</td><td>large (few families)</td></tr></table></div>
       <p>Narrow = <b>less bias, more noise</b>. Wide = <b>more precision, more risk of bias</b>. It's the bias–variance trade-off.</p></div></div></details>
+<figure id="fig-rd-bandwidth" style="margin:12px 0">
+<svg viewBox="0 0 600 300" width="600" height="300" role="img" aria-label="Why a narrow bandwidth reduces bias. The true average outcome is a smooth curve with no jump at the cutoff. Straight lines fitted over a wide range miss the curve and meet the cutoff at different heights, a fake jump. Lines fitted only near the cutoff meet, so no jump." style="max-width:100%;height:auto">
+<rect x="260" y="50" width="80" height="190" fill="var(--accent)" opacity="0.08"/>
+<g font-size="11" fill="var(--muted)">
+<line x1="60" y1="240" x2="540" y2="240" stroke="var(--rule)" stroke-width="1.4"/>
+<text x="300" y="258" text-anchor="middle">cutoff c</text>
+</g>
+<line x1="300" y1="50" x2="300" y2="240" stroke="var(--fixc)" stroke-width="1.2" stroke-dasharray="6 4"/>
+<path d="M60,215 C180,215 240,200 300,150 C360,100 420,85 540,82" fill="none" stroke="var(--muted)" stroke-width="2.4"/>
+<line x1="60" y1="222" x2="300" y2="180" stroke="var(--tip)" stroke-width="2.2" stroke-dasharray="7 4"/>
+<line x1="300" y1="120" x2="540" y2="78" stroke="var(--tip)" stroke-width="2.2" stroke-dasharray="7 4"/>
+<line x1="262" y1="180" x2="300" y2="151" stroke="var(--accent)" stroke-width="2.6"/>
+<line x1="300" y1="149" x2="338" y2="122" stroke="var(--accent)" stroke-width="2.6"/>
+<line x1="306" y1="124" x2="306" y2="176" stroke="var(--tip)" stroke-width="1.6"/><path d="M302,132 L306,124 L310,132" fill="none" stroke="var(--tip)" stroke-width="1.6"/><path d="M302,168 L306,176 L310,168" fill="none" stroke="var(--tip)" stroke-width="1.6"/>
+<text x="314" y="200" font-size="11" fill="var(--tip)" font-weight="700">fake jump</text>
+<text x="60" y="36" font-size="11" fill="var(--tip)" font-weight="700">wide bandwidth: straight lines over the whole range miss the curve</text>
+<text x="430" y="66" text-anchor="middle" font-size="11" fill="var(--muted)">true average Y: smooth, no jump</text>
+<text x="300" y="282" text-anchor="middle" font-size="11" fill="var(--accent)" font-weight="700">narrow bandwidth (shaded): the lines meet at c, no jump</text>
+</svg>
+<figcaption class="small">Bias side of the trade-off: far from the cutoff a straight line can be the wrong shape, and two wrong lines can <b>fake (or hide) a jump</b>. Close to c, any smooth curve looks like a line, so the fit is right where it matters. Noise side: the narrow window keeps fewer observations, so the SE grows. Narrow = <b>less bias, more noise</b>; wide = <b>more precision, more risk of bias</b>. Report several bandwidths: an estimate that stays put while the SE grows is reassuring. Made-up curve.</figcaption></figure>
     <ul>
       <li>Software picks a bandwidth that balances the two (<code>rdrobust</code> in Stata and R).</li>
       <li>Researchers also report several bandwidths. In Romania the jump in Romanian grades is <b>negative in all eight specifications</b> of the paper, from −0.328 to −1.118. A result that survives a narrower bandwidth is more believable.</li>
@@ -3327,12 +3456,66 @@ rd15 &lt;- lm(grade ~ winner * x, data = subset(d, abs(x) &lt;= 15))</code></pre
     <tr><td>Just above (no voucher)</td><td>about 0.34</td></tr>
     <tr><td><b>Jump = first stage</b></td><td><b>0.533</b> (SE 0.038), t = 14.0</td></tr></table></div>
     <p>The voucher clearly moves computer ownership: 53 more families in 100 have a computer just because they won.</p>
+<figure id="fig-rd-first-stage" style="margin:12px 0">
+<svg viewBox="0 0 520 300" width="520" height="300" role="img" aria-label="First stage in Romania. Share of families with a computer against income minus the cutoff. Winners, left of zero, reach about 0.87 at the cutoff, which is beta 0 plus beta 1. Other applicants, right of zero, start at about 0.34, which is beta 0. The jump, beta 1 = 0.533, is the first stage." style="max-width:100%;height:auto">
+<rect x="65" y="30" width="160" height="220" fill="var(--accent)" opacity="0.07"/>
+<g font-size="11" fill="var(--muted)">
+<line x1="65" y1="250" x2="465" y2="250" stroke="var(--rule)" stroke-width="1.4"/>
+<line x1="65" y1="140" x2="465" y2="140" stroke="var(--rule)" stroke-width="0.6" stroke-dasharray="2 4"/>
+<line x1="65" y1="30" x2="465" y2="30" stroke="var(--rule)" stroke-width="0.6" stroke-dasharray="2 4"/>
+<text x="60" y="254" text-anchor="end">0</text><text x="60" y="144" text-anchor="end">0.5</text><text x="60" y="34" text-anchor="end">1</text>
+<text x="65" y="268" text-anchor="middle">−60</text><text x="145" y="268" text-anchor="middle">−30</text>
+<text x="225" y="268" text-anchor="middle">0</text><text x="305" y="268" text-anchor="middle">30</text>
+<text x="385" y="268" text-anchor="middle">60</text><text x="465" y="268" text-anchor="middle">90</text>
+<text x="265" y="290" text-anchor="middle">income per person minus 62.58 (RON)</text>
+<text x="70" y="22">share with a computer at home</text>
+</g>
+<line x1="225" y1="30" x2="225" y2="250" stroke="var(--fixc)" stroke-width="1.2" stroke-dasharray="6 4"/>
+<line x1="65" y1="47.6" x2="225" y2="58.6" stroke="var(--accent)" stroke-width="2.6"/>
+<line x1="225" y1="175.2" x2="465" y2="162" stroke="var(--ink)" stroke-width="2.6"/>
+<circle cx="225" cy="58.6" r="4" fill="var(--accent)"/><circle cx="225" cy="175.2" r="4" fill="var(--ink)"/>
+<text x="215" y="80" text-anchor="end" font-size="11" fill="var(--accent)" font-weight="700">β₀ + β₁ ≈ 0.87</text>
+<text x="75" y="105" font-size="11" fill="var(--accent)">winners (Z = 1)</text>
+<text x="240" y="196" font-size="11" fill="var(--ink)" font-weight="700">β₀ ≈ 0.34</text>
+<text x="460" y="150" text-anchor="end" font-size="11" fill="var(--ink)">no voucher (Z = 0)</text>
+<line x1="233" y1="64" x2="233" y2="169" stroke="var(--fixc)" stroke-width="1.6"/><path d="M229,72 L233,64 L237,72" fill="none" stroke="var(--fixc)" stroke-width="1.6"/><path d="M229,161 L233,169 L237,161" fill="none" stroke="var(--fixc)" stroke-width="1.6"/>
+<text x="242" y="112" font-size="11" fill="var(--fixc)" font-weight="700">β₁ = 0.533</text>
+<text x="242" y="127" font-size="11" fill="var(--fixc)">= first stage</text>
+</svg>
+<figcaption class="small">The same RD regression with <b>Computer</b> as Y: Computer = β₀ + β₁Winner + β₂X̃ + β₃(Winner × X̃). At the cutoff, β₀ is the share with a computer just on the no-voucher side and β₀ + β₁ the share just on the winners' side, so <b>β₁ is the jump in take-up</b>. If every winner had a computer and nobody else did, the dots would sit at 1 and 0 and β₁ = 1 (sharp). Here β₁ = 0.533 &lt; 1, so the design is <b>fuzzy</b>. Notation: winning is the instrument <b>Z</b>; having a computer is the treatment (often written D or X). Numbers are the paper's; line shapes are schematic.</figcaption></figure>
     <p><b>Two jumps at the cutoff.</b> Run the RD regression twice, with the same right-hand side:</p>
     \[\text{First stage: }Computer_i=\pi_0+\pi_1Winner_i+\dots\quad\hat\pi_1=0.533\]
     \[\text{Reduced form: }Grade_i=\gamma_0+\gamma_1Winner_i+\dots\quad\hat\gamma_1=-0.367\]
     <details><summary>Slide question: what is the effect of a computer at home on the grade in Romanian?</summary><div class="body"><div class="ans">
       \[\hat\beta^{IV}=\frac{\hat\gamma_1}{\hat\pi_1}=\frac{-0.367}{0.533}\approx\mathbf{-0.69}\]
       <p>Only 53% of the jump in winning turned into a jump in computers, so the whole −0.367 drop in grades came from those 0.533 extra computers. Scale it up: per computer, grades fall about <b>0.69 points</b>. This is the IV formula from <a href="#l14">L14</a> (reduced form ÷ first stage), the same as the "effect of the offer ÷ take-up" idea from Lecture 5.</p></div></div></details>
+<figure id="fig-rd-wald" style="margin:12px 0">
+<svg viewBox="0 0 640 250" width="640" height="250" role="img" aria-label="Two jumps at the same cutoff. Left: reduced form, grades fall by 0.367 at the cutoff for winners. Right: first stage, computer ownership rises by 0.533. The effect of a computer is the ratio, minus 0.367 divided by 0.533, about minus 0.69." style="max-width:100%;height:auto">
+<g font-size="11" fill="var(--muted)">
+<line x1="40" y1="200" x2="290" y2="200" stroke="var(--rule)" stroke-width="1.4"/>
+<line x1="350" y1="200" x2="600" y2="200" stroke="var(--rule)" stroke-width="1.4"/>
+<text x="165" y="216" text-anchor="middle">X̃ = 0</text><text x="475" y="216" text-anchor="middle">X̃ = 0</text>
+</g>
+<text x="165" y="22" text-anchor="middle" font-size="12" fill="var(--ink)" font-weight="700">Reduced form: Y = grade</text>
+<text x="475" y="22" text-anchor="middle" font-size="12" fill="var(--ink)" font-weight="700">First stage: Y = has a computer</text>
+<line x1="165" y1="34" x2="165" y2="200" stroke="var(--fixc)" stroke-width="1.2" stroke-dasharray="6 4"/>
+<line x1="475" y1="34" x2="475" y2="200" stroke="var(--fixc)" stroke-width="1.2" stroke-dasharray="6 4"/>
+<line x1="50" y1="140" x2="165" y2="160" stroke="var(--accent)" stroke-width="2.6"/>
+<line x1="165" y1="100" x2="280" y2="96" stroke="var(--ink)" stroke-width="2.6"/>
+<line x1="360" y1="55" x2="475" y2="62" stroke="var(--accent)" stroke-width="2.6"/>
+<line x1="475" y1="175" x2="590" y2="168" stroke="var(--ink)" stroke-width="2.6"/>
+<text x="55" y="178" font-size="11" fill="var(--accent)">winners</text>
+<text x="280" y="86" text-anchor="end" font-size="11" fill="var(--ink)">others</text>
+<text x="365" y="45" font-size="11" fill="var(--accent)">winners</text>
+<text x="590" y="190" text-anchor="end" font-size="11" fill="var(--ink)">others</text>
+<line x1="173" y1="106" x2="173" y2="154" stroke="var(--fixc)" stroke-width="1.6"/><path d="M169,114 L173,106 L177,114" fill="none" stroke="var(--fixc)" stroke-width="1.6"/><path d="M169,146 L173,154 L177,146" fill="none" stroke="var(--fixc)" stroke-width="1.6"/>
+<text x="181" y="134" font-size="11" fill="var(--fixc)" font-weight="700">γ₁ = −0.367</text>
+<line x1="483" y1="68" x2="483" y2="169" stroke="var(--fixc)" stroke-width="1.6"/><path d="M479,76 L483,68 L487,76" fill="none" stroke="var(--fixc)" stroke-width="1.6"/><path d="M479,161 L483,169 L487,161" fill="none" stroke="var(--fixc)" stroke-width="1.6"/>
+<text x="491" y="122" font-size="11" fill="var(--fixc)" font-weight="700">π₁ = 0.533</text>
+<text x="320" y="128" text-anchor="middle" font-size="26" fill="var(--muted)">÷</text>
+<text x="320" y="240" text-anchor="middle" font-size="13" fill="var(--ink)" font-weight="700">effect of a computer = γ₁ ÷ π₁ = −0.367 ÷ 0.533 ≈ −0.69 grade points</text>
+</svg>
+<figcaption class="small">Fuzzy RD is IV with Z = the side-of-cutoff dummy. Run the RD regression twice with the same right-hand side: the jump in grades (reduced form, the effect of <b>winning</b>) and the jump in computers (first stage). Only 0.533 of a computer per winner moved, so the whole −0.367 came from that 0.533: scale up by dividing. Because π₁ &lt; 1, the effect of a computer is <b>larger in absolute value</b> than the effect of the voucher. 2SLS gives the same number, with X̃ and Winner × X̃ as controls in both stages. Valid only if winning changes grades <b>only through the computer</b> (exclusion).</figcaption></figure>
     <p><b>The voucher is an instrument</b> for having a computer:</p>
     <div class="tw"><table><tr><th>IV condition</th><th>In Romania</th></tr>
     <tr><td><b>Relevance</b></td><td>winning raises computer ownership by 0.533 (t = 14, far above F = 10)</td></tr>
